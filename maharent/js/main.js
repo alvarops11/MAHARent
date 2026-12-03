@@ -316,6 +316,7 @@
     const tableBody = document.querySelector('[data-vehicle-body]');
     let editingRow = null;
     let menuRow = null;
+    let menuTrigger = null;
     let requestButton = null;
 
     function showToast(message, type) {
@@ -404,6 +405,8 @@
       const top = rect.bottom + 4 + rowMenu.offsetHeight > window.innerHeight ? rect.top - rowMenu.offsetHeight - 4 : rect.bottom + 4;
       rowMenu.style.setProperty('--row-menu-top', Math.max(8, top) + 'px');
       rowMenu.style.setProperty('--row-menu-left', Math.max(8, rect.right - rowMenu.offsetWidth) + 'px');
+      menuTrigger = trigger;
+      rowMenu.querySelector('button').focus();
     }
 
     function openVehicleForm(row) {
@@ -607,7 +610,12 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeMenus();
+      if (event.key !== 'Escape') return;
+      const desplegable = document.querySelector('[data-dropdown-toggle][aria-expanded="true"]');
+      const menuFilaAbierto = !rowMenu.hidden;
+      closeMenus();
+      if (desplegable) desplegable.focus();
+      else if (menuFilaAbierto && menuTrigger) menuTrigger.focus();
     });
     window.addEventListener('wheel', function () { rowMenu.hidden = true; }, { passive: true });
     window.addEventListener('touchmove', function () { rowMenu.hidden = true; }, { passive: true });
