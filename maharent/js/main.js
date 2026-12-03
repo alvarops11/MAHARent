@@ -58,11 +58,60 @@
     });
   });
 
-  // Formularios de demostración: evitan el envío real y muestran el mensaje de confirmación
+  // Formularios de demostración: validan los campos obligatorios, muestran mensajes de error
+  // accesibles (<p class="field__error" id="id-del-campo-error">) y evitan el envío real.
+  function mensajeError(field) {
+    const validity = field.validity;
+    if (validity.valueMissing) return field.dataset.msgRequired || 'Este campo es obligatorio.';
+    if (validity.typeMismatch) return field.dataset.msgFormat || 'El valor no tiene el formato correcto.';
+    return field.validationMessage;
+  }
+
+  function validarCampo(field) {
+    const errorEl = document.getElementById(field.id + '-error');
+    const valido = field.checkValidity();
+
+    if (errorEl) {
+      errorEl.textContent = valido ? '' : mensajeError(field);
+      errorEl.hidden = valido;
+    }
+
+    if (valido) field.removeAttribute('aria-invalid');
+    else field.setAttribute('aria-invalid', 'true');
+
+    return valido;
+  }
+
   document.querySelectorAll('[data-demo-form]').forEach(function (form) {
+    const status = form.querySelector('[data-form-status]');
+    const campos = Array.from(form.querySelectorAll('[required]'));
+
+    // Tras el primer intento de envío, cada campo se revalida en cuanto cambia su valor.
+    campos.forEach(function (field) {
+      field.addEventListener('input', function () {
+        if (form.dataset.submitted) validarCampo(field);
+      });
+      field.addEventListener('change', function () {
+        if (form.dataset.submitted) validarCampo(field);
+      });
+    });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      const status = form.querySelector('[data-form-status]');
+      form.dataset.submitted = 'true';
+
+      let primerCampoInvalido = null;
+      campos.forEach(function (field) {
+        const valido = validarCampo(field);
+        if (!valido && !primerCampoInvalido) primerCampoInvalido = field;
+      });
+
+      if (primerCampoInvalido) {
+        if (status) status.hidden = true;
+        primerCampoInvalido.focus();
+        return;
+      }
+
       if (status) status.hidden = false;
     });
   });

@@ -1021,6 +1021,9 @@ b {
 .field__control--error {
   box-shadow: 0 0 0 2px #ba1a1a;
 }
+.field__control[aria-invalid=true] {
+  box-shadow: 0 0 0 2px #ba1a1a;
+}
 .field__icon {
   position: absolute;
   left: 0.875rem;
@@ -1056,11 +1059,18 @@ b {
   font-weight: 400;
 }
 .field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
   color: #ba1a1a;
   font-size: 0.75rem;
   line-height: 1.125rem;
   letter-spacing: 0.01em;
   font-weight: 400;
+}
+.field__error::before {
+  content: "⚠";
+  flex-shrink: 0;
 }
 
 .checkbox {
@@ -1075,6 +1085,10 @@ b {
   height: 1rem;
   accent-color: #0051d5;
   cursor: pointer;
+}
+.checkbox__input[aria-invalid=true] {
+  outline: 2px solid #ba1a1a;
+  outline-offset: 2px;
 }
 .checkbox__label {
   color: #44474c;

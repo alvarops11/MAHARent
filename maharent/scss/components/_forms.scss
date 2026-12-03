@@ -91,6 +91,10 @@
     &--error {
       box-shadow: 0 0 0 2px $color-error;
     }
+
+    &[aria-invalid='true'] {
+      box-shadow: 0 0 0 2px $color-error;
+    }
   }
 
   &__icon {
@@ -122,8 +126,16 @@
   }
 
   &__error {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-xs;
     color: $color-error;
     @include type('body-sm');
+
+    &::before {
+      content: '⚠';
+      flex-shrink: 0;
+    }
   }
 }
 
@@ -140,6 +152,11 @@
     height: 1rem;
     accent-color: $color-secondary;
     cursor: pointer;
+
+    &[aria-invalid='true'] {
+      outline: 2px solid $color-error;
+      outline-offset: 2px;
+    }
   }
 
   &__label {

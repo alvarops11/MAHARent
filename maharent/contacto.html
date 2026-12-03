@@ -54,15 +54,18 @@
       <div class="grid">
         <section class="grid__item grid__item--lg-span-7 contact__form-card" aria-labelledby="contact-form-title">
           <h2 class="contact__heading" id="contact-form-title">Envíanos un mensaje</h2>
-          <form class="form" action="#" method="post" data-demo-form>
+          <form class="form" action="#" method="post" data-demo-form novalidate>
             <div class="contact__row">
               <div class="field">
                 <label class="field__label" for="contact-name">Nombre completo</label>
                 <input class="field__control" id="contact-name" name="name" type="text" autocomplete="name"
-                  placeholder="Tu nombre y apellidos" required>
+                  placeholder="Tu nombre y apellidos" required
+                  aria-describedby="contact-name-error"
+                  data-msg-required="Escribe tu nombre y apellidos.">
+                <p class="field__error" id="contact-name-error" hidden></p>
               </div>
               <div class="field">
-                <label class="field__label" for="contact-phone">Teléfono</label>
+                <label class="field__label" for="contact-phone">Teléfono (opcional)</label>
                 <input class="field__control" id="contact-phone" name="phone" type="tel" autocomplete="tel"
                   placeholder="+34 600 000 000">
               </div>
@@ -71,13 +74,19 @@
             <div class="field">
               <label class="field__label" for="contact-email">Correo electrónico</label>
               <input class="field__control" id="contact-email" name="email" type="email" autocomplete="email"
-                placeholder="nombre@empresa.com" required>
+                placeholder="nombre@empresa.com" required
+                aria-describedby="contact-email-error"
+                data-msg-required="Escribe tu correo electrónico."
+                data-msg-format="El correo no es válido. Escríbelo así: nombre@empresa.com">
+              <p class="field__error" id="contact-email-error" hidden></p>
             </div>
 
             <div class="field">
               <label class="field__label" for="contact-subject">Motivo de la consulta</label>
               <div class="field__wrapper">
-                <select class="field__control field__control--select" id="contact-subject" name="subject" required>
+                <select class="field__control field__control--select" id="contact-subject" name="subject" required
+                  aria-describedby="contact-subject-error"
+                  data-msg-required="Elige el motivo de tu consulta.">
                   <option value="" selected disabled>Selecciona una opción</option>
                   <option value="particular">Renting para particulares</option>
                   <option value="empresa">Flotas y empresas</option>
@@ -86,18 +95,27 @@
                 </select>
                 <svg class="icon icon--md field__icon field__icon--end" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
               </div>
+              <p class="field__error" id="contact-subject-error" hidden></p>
             </div>
 
             <div class="field">
               <label class="field__label" for="contact-message">Mensaje</label>
               <textarea class="field__control field__control--textarea" id="contact-message" name="message" rows="5"
-                placeholder="¿En qué podemos ayudarte?" required></textarea>
+                placeholder="¿En qué podemos ayudarte?" required
+                aria-describedby="contact-message-error"
+                data-msg-required="Escribe tu mensaje para que podamos ayudarte."></textarea>
+              <p class="field__error" id="contact-message-error" hidden></p>
             </div>
 
-            <label class="checkbox">
-              <input class="checkbox__input" name="privacy" type="checkbox" required>
-              <span class="checkbox__label">He leído y acepto la política de privacidad</span>
-            </label>
+            <div class="field">
+              <label class="checkbox">
+                <input class="checkbox__input" id="contact-privacy" name="privacy" type="checkbox" required
+                  aria-describedby="contact-privacy-error"
+                  data-msg-required="Debes aceptar la política de privacidad para enviar el mensaje.">
+                <span class="checkbox__label">He leído y acepto la política de privacidad</span>
+              </label>
+              <p class="field__error" id="contact-privacy-error" hidden></p>
+            </div>
 
             <button class="btn btn--cta btn--lg btn--full" type="submit">
               Enviar mensaje
