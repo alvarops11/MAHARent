@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+// Enlace "Saltar al contenido principal": oculto hasta que recibe el foco (Tab).
+.skip-link {
+  position: fixed;
+  top: $space-sm;
+  left: $space-sm;
+  z-index: $z-modal;
+  padding: $space-sm $space-md;
+  color: $color-on-primary;
+  background-color: $color-primary-container;
+  border-radius: $radius-lg;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
