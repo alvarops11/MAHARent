@@ -1,14 +1,14 @@
 
 
-# MEMORIA DEL PROYECTO INTERMODULAR
+# Memoria del proyecto intermodular
 
 Ciclo Formativo de Grado Superior en DAW
 
 ---
 
-# MAHARent
+## MAHARent
 
-## Plataforma SaaS y Marketplace para la Gestión y Contratación de Flotas de Renting
+### Plataforma SaaS y Marketplace para la Gestión y Contratación de Flotas de Renting
 
 ---
 
@@ -36,53 +36,41 @@ Manuel Granados López
 Que la presente memoria titulada **"MAHARent: Plataforma SaaS y Marketplace para la Gestión y Contratación de Flotas de Renting"**, así como el código fuente y artefactos asociados, corresponden a un trabajo original desarrollado de forma grupal para el módulo 0492 – Proyecto Intermodular.
 
 Que todas las fuentes consultadas, librerías de terceros y referencias externas utilizadas han sido debidamente citadas según el estándar IEEE.  
-En Sevilla, a Febrero de 2027\.
+En Sevilla, a febrero de 2027.
 
 ***Firma del alumnado***
 
-**RESUMEN EJECUTIVO**  
-\[ESPACIO RESUMEN\]  
-\[ESPACIO ABSTRACT\]
+### Marco de calidad y cumplimiento normativo
 
-Marco de Calidad Software y Cumplimiento Normativo (ISO/IEC 25010 y RGPD) 
+**MAHARent** se diseña bajo la norma **ISO/IEC 25010** para garantizar altos estándares de usabilidad, mantenibilidad y seguridad, integrando además el principio de **Privacidad desde el Diseño (Art. 25 del RGPD).** Esto se traduce en la minimización proactiva de datos personales, transparencia en la gestión de contratos y protección técnica mediante cifrado y control de acceso por roles (RBAC), consolidando un producto software seguro, escalable y respetuoso con la normativa vigente.
 
-**MAHARent** se diseña bajo la norma **ISO/IEC 25010** para garantizar altos estándares de usabilidad, mantenibilidad y seguridad, integrando además el principio de **Privacidad desde el Diseño (Art. 25 del RGPD).** Esto se traduce en la minimización proactiva de datos personales, transparencia en la gestión de contratos y protección técnica mediante cifrado y control de acceso por roles (RBAC), consolidando un producto software seguro, escalable y respetuoso con la normativa vigente. 
+## Índice
 
-**Palabras clave:** 
+- [1. Introducción](#sec-1)
+  - [1.1. Contexto del proyecto e idea general](#sec-1-1)
+  - [1.2. Problema o necesidad detectada](#sec-1-2)
+  - [1.3. Propuesta de solución](#sec-1-3)
+  - [1.4. Objetivos del proyecto](#sec-1-4)
+    - [1.4.1. Objetivo general](#sec-1-4-1)
+    - [1.4.2. Objetivos específicos](#sec-1-4-2)
+  - [1.5. Alcance del proyecto](#sec-1-5)
+  - [1.6. Limitaciones y exclusiones](#sec-1-6)
+  - [1.7. Estructura del capítulo](#sec-1-7)
 
-# Índice
+<a id="sec-1"></a>
+## 1. Introducción
 
-**[1\. INTRODUCCIÓN	5](#introducción)**
+<a id="sec-1-1"></a>
+### 1.1. Contexto del proyecto e idea general
 
-[1.1. Contexto del proyecto e idea general	5](#1.1.-contexto-del-proyecto-e-idea-general)
-
-[1.2. Problema o necesidad detectada (Justificación)	5](#1.2.-problema-o-necesidad-detectada-\(justificación\))
-
-[1.3. Propuesta de solución (Plataforma MAHARent)	6](#1.3.-propuesta-de-solución-\(plataforma-maharent\))
-
-[1.4. Objetivos del proyecto	7](#1.4.-objetivos-del-proyecto)
-
-[1.4.1. Objetivo general	7](#1.4.1.-objetivo-general)
-
-[1.4.2. Objetivos específicos	7](#1.4.2.-objetivos-específicos)
-
-[1.5. Alcance del proyecto (SaaS y Marketplace)	7](#1.5.-alcance-del-proyecto-\(saas-y-marketplace\))
-
-[1.6. Limitaciones y exclusiones	8](#1.6.-limitaciones-y-exclusiones)
-
-[1.7. Estructura de la memoria	9](#1.7.-estructura-de-la-memoria)
-
-1. #  INTRODUCCIÓN {#introducción}
-
-## 1.1. Contexto del proyecto e idea general {#1.1.-contexto-del-proyecto-e-idea-general}
-
-El sector del automóvil en España atraviesa una transición acelerada desde la propiedad del vehículo (*ownership*) hacia modelos de pago por uso (*usership*), superando el millón de unidades de renting en circulación gracias al impulso creciente de particulares, autónomos y PYMEs. [\[1\]](https://www.zotero.org/google-docs/?rEAULy)
+El sector del automóvil en España atraviesa una transición acelerada desde la propiedad del vehículo (*ownership*) hacia modelos de pago por uso (*usership*), superando el millón de unidades de renting en circulación gracias al impulso creciente de particulares, autónomos y PYMEs. [1]
 
 Sin embargo, las pequeñas empresas y concesionarios independientes de renting afrontan una barrera tecnológica crítica. Al carecer de recursos para desarrollar plataformas propias, gestionan sus flotas mediante procesos manuales e ineficientes (hojas de cálculo y llamadas), lo que provoca errores de programación y tiempos muertos con vehículos inmovilizados en stock.
 
 Para resolver esta brecha y democratizar la tecnología en el sector, surge **MAHARent**: una solución web híbrida que combina un panel **SaaS B2B** para que las PYMEs digitalicen la gestión de sus flotas y un **Marketplace B2C** centralizado donde los clientes pueden explorar el catálogo, consultar la disponibilidad en tiempo real e interactuar con visores 3D y contratación flexible.
 
-## 1.2. Problema o necesidad detectada (Justificación) {#1.2.-problema-o-necesidad-detectada-(justificación)}
+<a id="sec-1-2"></a>
+### 1.2. Problema o necesidad detectada (Justificación)
 
 El estudio comparativo de benchmarking realizado sobre las plataformas actuales de movilidad identifica tres categorías principales de competidores:
 
@@ -92,9 +80,10 @@ El estudio comparativo de benchmarking realizado sobre las plataformas actuales 
 
 * **Comparadores Rent-A-Car** (ej. Rentalcars, Pepecar): Están orientados exclusivamente al alquiler vacacional de muy corta duración (de 1 a 15 días), con precios diarios elevados y asignación de vehículos mediante categorías genéricas («o similar») que no garantizan el modelo exacto.
 
-Estas limitaciones dejan una doble brecha no resuelta en el mercado: por un lado, la falta de flexibilidad para usuarios que buscan horizontes temporales intermedios sin compromisos multianuales rígidos; por otro, la carencia de herramientas software autónomas que permitan a las PYMEs y concesionarios locales digitalizar su oferta y gestionar sus flotas en igualdad de condiciones. [\[2\]](https://www.zotero.org/google-docs/?7qwQNe)
+Estas limitaciones dejan una doble brecha no resuelta en el mercado: por un lado, la falta de flexibilidad para usuarios que buscan horizontes temporales intermedios sin compromisos multianuales rígidos; por otro, la carencia de herramientas software autónomas que permitan a las PYMEs y concesionarios locales digitalizar su oferta y gestionar sus flotas en igualdad de condiciones. [2]
 
-## 1.3. Propuesta de solución (Plataforma MAHARent) {#1.3.-propuesta-de-solución-(plataforma-maharent)}
+<a id="sec-1-3"></a>
+### 1.3. Propuesta de solución (Plataforma MAHARent)
 
 Para dar respuesta a las limitaciones identificadas en el mercado, **MAHARent** articula una plataforma web híbrida (SaaS B2B y Marketplace B2C) fundamentada en **cinco ejes de valor diferenciador**, jerarquizados por su impacto estructural y comercial:
 
@@ -104,17 +93,20 @@ Para dar respuesta a las limitaciones identificadas en el mercado, **MAHARent** 
 
 3. **Indicador Dinámico de Liberación en Tiempo Real:** Elimina la opacidad del stock tradicional mostrando un contador dinámico con los días restantes para que un vehículo vuelva a estar disponible, permitiendo reservas anticipadas transparentes.
 
-4. **Búsqueda Semántica y Asistente Virtual :** Supera los sistemas de filtrado rígidos mediante un motor de Procesamiento de Lenguaje Natural capaz de interpretar intenciones de búsqueda (ej. *«SUV económico para viajar en familia»*) y un *chatbot* conversacional inteligente.
+4. **Búsqueda semántica y asistente virtual:** Supera los sistemas de filtrado rígidos mediante un motor de Procesamiento de Lenguaje Natural capaz de interpretar intenciones de búsqueda (ej. *«SUV económico para viajar en familia»*) y un *chatbot* conversacional inteligente.
 
 5. **Visualización 3D Inmersiva con IA (Diferenciador Visual):** Transforma las galerías fotográficas estáticas en modelos 3D interactivos en 360°, generados automáticamente por inteligencia artificial a partir de las imágenes subidas por las empresas desde su panel.
 
-## 1.4. Objetivos del proyecto {#1.4.-objetivos-del-proyecto}
+<a id="sec-1-4"></a>
+### 1.4. Objetivos del proyecto
 
-### 1.4.1. Objetivo general {#1.4.1.-objetivo-general}
+<a id="sec-1-4-1"></a>
+#### 1.4.1. Objetivo general
 
 Desarrollar una **plataforma web integral** para la gestión y contratación de flotas de renting, fundamentada en un diseño **Mobile-First** y servicios web **API REST**, automatizando las operaciones de las empresas y simplificando la contratación para los usuarios.
 
-### 1.4.2. Objetivos específicos {#1.4.2.-objetivos-específicos}
+<a id="sec-1-4-2"></a>
+#### 1.4.2. Objetivos específicos
 
 1. **Diseñar y normalizar el modelo de datos relacional** para la gestión de usuarios, empresas, vehículos y solicitudes de alquiler.
 
@@ -132,7 +124,8 @@ Desarrollar una **plataforma web integral** para la gestión y contratación de 
 
 8. **Aplicar los estándares de calidad ISO/IEC 25010 y el cumplimiento normativo del RGPD** de forma transversal en todo el desarrollo.
 
-## 1.5. Alcance del proyecto (SaaS y Marketplace) {#1.5.-alcance-del-proyecto-(saas-y-marketplace)}
+<a id="sec-1-5"></a>
+### 1.5. Alcance del proyecto (SaaS y Marketplace)
 
 El Producto Mínimo Viable (MVP) de **MAHARent** comprende la concepción, diseño, desarrollo y fase de pruebas de una plataforma concebida para operar a **nivel nacional en España**, conectando en un único punto neutro la oferta de PYMEs y concesionarios de todo el territorio peninsular e insular con clientes de cualquier provincia. Sus áreas funcionales principales son:
 
@@ -144,7 +137,8 @@ El Producto Mínimo Viable (MVP) de **MAHARent** comprende la concepción, dise�
 
 * **Tramitación y seguimiento de solicitudes:** Módulo operativo para la gestión completa del flujo de alquiler sin barreras geográficas, permitiendo a usuarios de todo el país solicitar vehículos en cualquier ubicación y a las empresas gestionar la aprobación y seguimiento del contrato.
 
-## 1.6. Limitaciones y exclusiones {#1.6.-limitaciones-y-exclusiones}
+<a id="sec-1-6"></a>
+### 1.6. Limitaciones y exclusiones
 
 Para delimitar el desarrollo a la carga horaria del módulo intermodular y garantizar su culminación dentro del curso académico, se establecen las siguientes exclusiones:
 
@@ -152,11 +146,11 @@ Para delimitar el desarrollo a la carga horaria del módulo intermodular y garan
 
 * **Dispositivos de telemetría / GPS en tiempo real:** No se contempla el seguimiento IoT de la ubicación física o estado mecánico del vehículo durante la circulación.
 
-* **Evaluación automatizada de solvencia crediticia ( Scoring bancario)**: El análisis de riesgo financiero se delega como proceso manual en las empresas de renting.
+* **Evaluación automatizada de solvencia crediticia (*scoring* bancario):** El análisis de riesgo financiero se delega como proceso manual en las empresas de renting.
 
-* **Alcance geográfico nacional:** Orientado inicialmente al mercado español, permitiendo que empresas de renting de cualquier comunidad autónoma gestionen y publiquen sus vehículos en un Marketplace común, facilitando la conexión entre proveedores y clientes a nivel nacional. 
 
-## 1.7. Estructura de la memoria {#1.7.-estructura-de-la-memoria}
+<a id="sec-1-7"></a>
+### 1.7. Estructura del capítulo
 
 A continuación se esquematiza el desglose de contenidos que componen este capítulo introductorio:
 
@@ -208,7 +202,7 @@ A continuación se esquematiza el desglose de contenidos que componen este capí
 
   * Guía esquemática del mapa conceptual de la introducción.
 
-### REFERENCIAS
+## Referencias
 
 Asociación Española de Renting de Vehículos (AER), «Estadísticas del sector del renting y datos de matriculaciones en España», *AER Prensa*, 2026\. \[En línea\]. Disponible en: [https\://ae-renting.es/prensa-noticias/notas-de-prensa/](https://ae-renting.es/prensa-noticias/notas-de-prensa/) \[Accedido: 29-sep-2026\].
 
@@ -224,10 +218,8 @@ Supabase Open Source, «Supabase Documentation, Storage Buckets, and PostgreSQL 
 
 Khronos Group, «glTF 2.0 Specification and WebGL Rendering Ecosystem for 3D Commerce», *Khronos Open Standards Documentation*, 2026\. \[En línea\]. Disponible en: [https\://www\.khronos.org/gltf/](https://www.khronos.org/gltf/) \[Accedido: 29-sep-2026\].
 
-Nielsen Norman Group (NN/g), «Ecommerce User Experience (UX) Research and Design Guidelines», *NN/g Reports*, 2025\. \[En línea\]. Disponible en: [https\://www\.nngroup.com/category/ecommerce/](https://www.google.com/search?q=https://www.nngroup.com/category/ecommerce/) \[Accedido: 29-sep-2026\].
+Nielsen Norman Group (NN/g), «Ecommerce User Experience (UX) Research and Design Guidelines», *NN/g Reports*, 2025\. \[En línea\]. Disponible en: [https\://www\.nngroup.com/category/ecommerce/](https://www.nngroup.com/category/ecommerce/) \[Accedido: 29-sep-2026\].
 
-Deloitte Global, «Vehicle-as-a-Service: Shifting Customer Demand from Ownership to Usage-Based Models», *Deloitte Automotive Insights*, 2025\. \[En línea\]. Disponible en: [https\://www\.deloitte.com/perspectives/vehicle-as-a-service.html](https://www.google.com/search?q=https://www.deloitte.com/perspectives/vehicle-as-a-service.html) \[Accedido: 29-sep-2026\].
+Deloitte Global, «Vehicle-as-a-Service: Shifting Customer Demand from Ownership to Usage-Based Models», *Deloitte Automotive Insights*, 2025\. \[En línea\]. Disponible en: [https\://www\.deloitte.com/perspectives/vehicle-as-a-service.html](https://www.deloitte.com/perspectives/vehicle-as-a-service.html) \[Accedido: 29-sep-2026\].
 
 McKinsey Center for Future Mobility, «How Consumers Are Reshaping the Future of Mobility: Flexible Car Subscriptions and User Trends», *McKinsey & Company Insights*, jul. 2026\. \[En línea\]. Disponible en: [https\://www\.mckinsey.com/features/mckinsey-center-for-future-mobility/our-insights/](https://www.mckinsey.com/features/mckinsey-center-for-future-mobility/our-insights/) \[Accedido: 29-sep-2026\].
-
-## 

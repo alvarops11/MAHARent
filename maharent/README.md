@@ -62,6 +62,10 @@ Los iconos son SVG de **Material Symbols Outlined** (licencia Apache 2.0), desca
 
 También funciona **Live Sass** (`glenn2223.live-sass`) con la configuración de `.vscode/settings.json` abriendo la carpeta `maharent` como espacio de trabajo.
 
+## Modelo 3D
+
+La atribución del modelo incluido en `assets/3d/` está documentada en [`assets/3d/README.md`](assets/3d/README.md).
+
 ## Convenciones
 
 - **BEM**: `bloque__elemento--modificador`, en minúsculas y con guiones simples (`vehicle-card__price--highlight`). Sin elementos anidados (`a__b__c`).
