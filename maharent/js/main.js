@@ -45,11 +45,16 @@
     }
 
     button.addEventListener('click', function () {
-      setOpen(!nav.classList.contains('nav--open'));
+      const open = !nav.classList.contains('nav--open');
+      setOpen(open);
+      if (open) nav.querySelector('a, button')?.focus();
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape' && nav.classList.contains('nav--open')) {
+        setOpen(false);
+        button.focus();
+      }
     });
   });
 
