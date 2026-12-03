@@ -1072,6 +1072,9 @@ b {
   content: "⚠";
   flex-shrink: 0;
 }
+.field__error[hidden] {
+  display: none;
+}
 
 .checkbox {
   display: inline-flex;
