@@ -136,6 +136,10 @@
       content: '⚠';
       flex-shrink: 0;
     }
+
+    &[hidden] {
+      display: none;
+    }
   }
 }
 
