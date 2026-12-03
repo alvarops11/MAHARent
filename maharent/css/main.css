@@ -483,9 +483,11 @@ b {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
   padding: 0.625rem 1rem;
   color: #44474c;
   border-radius: 0.5rem;
+  text-align: left;
   white-space: nowrap;
   font-size: 0.875rem;
   line-height: 1.25rem;

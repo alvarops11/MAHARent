@@ -39,9 +39,11 @@
     display: flex;
     align-items: center;
     gap: $space-sm;
+    width: 100%;
     padding: 0.625rem $space-md;
     color: $color-on-surface-variant;
     border-radius: $radius-lg;
+    text-align: left;
     white-space: nowrap;
     @include type('label-lg');
     @include interactive($hover-bg: $color-surface-container-high, $hover-color: $color-on-surface);
