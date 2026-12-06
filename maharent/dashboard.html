@@ -15,7 +15,7 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#panel">Saltar al contenido principal</a>
+  <a class="skip-link" tabindex="0" href="#panel">Saltar al contenido principal</a>
   <header class="header">
     <div class="header__inner">
       <a class="header__brand" href="index.html">
@@ -415,7 +415,7 @@
                     <li><button class="icon-button" type="button" aria-label="Ver ficha del vehículo"
                         data-vehicle-preview><svg class="icon icon--md"
                           aria-hidden="true"><use href="assets/icons/sprite.svg#icon-visibility"></use></svg></button></li>
-                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true"
+                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false"
                         data-row-menu-toggle><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-more-vert"></use></svg></button>
                     </li>
                   </ul>
@@ -455,7 +455,7 @@
                     <li><button class="icon-button" type="button" aria-label="Ver ficha del vehículo"
                         data-vehicle-preview><svg class="icon icon--md"
                           aria-hidden="true"><use href="assets/icons/sprite.svg#icon-visibility"></use></svg></button></li>
-                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true"
+                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false"
                         data-row-menu-toggle><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-more-vert"></use></svg></button>
                     </li>
                   </ul>
@@ -496,7 +496,7 @@
                     <li><button class="icon-button" type="button" aria-label="Ver ficha del vehículo"
                         data-vehicle-preview><svg class="icon icon--md"
                           aria-hidden="true"><use href="assets/icons/sprite.svg#icon-visibility"></use></svg></button></li>
-                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true"
+                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false"
                         data-row-menu-toggle><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-more-vert"></use></svg></button>
                     </li>
                   </ul>
@@ -537,7 +537,7 @@
                     <li><button class="icon-button" type="button" aria-label="Ver ficha del vehículo"
                         data-vehicle-preview><svg class="icon icon--md"
                           aria-hidden="true"><use href="assets/icons/sprite.svg#icon-visibility"></use></svg></button></li>
-                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true"
+                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false"
                         data-row-menu-toggle><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-more-vert"></use></svg></button>
                     </li>
                   </ul>
@@ -578,7 +578,7 @@
                     <li><button class="icon-button" type="button" aria-label="Ver ficha del vehículo"
                         data-vehicle-preview><svg class="icon icon--md"
                           aria-hidden="true"><use href="assets/icons/sprite.svg#icon-visibility"></use></svg></button></li>
-                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true"
+                    <li><button class="icon-button" type="button" aria-label="Más opciones" aria-haspopup="true" aria-expanded="false"
                         data-row-menu-toggle><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-more-vert"></use></svg></button>
                     </li>
                   </ul>
@@ -950,22 +950,22 @@
     </footer>
   </dialog>
 
-  <ul class="row-menu" id="row-menu" hidden>
-    <li>
-      <button class="row-menu__item" type="button" data-menu-action="pause">
+  <ul class="row-menu" id="row-menu" role="menu" hidden>
+    <li role="none">
+      <button class="row-menu__item" role="menuitem" type="button" data-menu-action="pause">
         <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-pause-circle"></use></svg>
         <span data-menu-pause-label>Pausar publicación</span>
       </button>
     </li>
-    <li>
-      <button class="row-menu__item" type="button" data-menu-action="duplicate">
+    <li role="none">
+      <button class="row-menu__item" role="menuitem" type="button" data-menu-action="duplicate">
         <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-content-copy"></use></svg>
         Duplicar vehículo
       </button>
     </li>
     <li class="row-menu__divider" aria-hidden="true"></li>
-    <li>
-      <button class="row-menu__item row-menu__item--danger" type="button" data-menu-action="delete">
+    <li role="none">
+      <button class="row-menu__item row-menu__item--danger" role="menuitem" type="button" data-menu-action="delete">
         <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-delete"></use></svg>
         Eliminar
       </button>
