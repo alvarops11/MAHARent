@@ -1,0 +1,8 @@
+# robots.txt de MAHARent
+# Permite rastrear todo el sitio. Las páginas privadas (login y panel de empresa)
+# no se bloquean aquí: llevan la etiqueta meta robots con noindex, follow,
+# y si se bloquearan, el buscador no podría leer esa etiqueta.
+User-agent: *
+Allow: /
+
+Sitemap: https://maharent.vercel.app/sitemap.xml

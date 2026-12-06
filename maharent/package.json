@@ -6,7 +6,7 @@
   "scripts": {
     "sass": "sass --style=expanded --source-map scss/main.scss css/main.css",
     "sass:watch": "sass --watch --style=expanded --source-map scss/main.scss css/main.css",
-    "serve": "python -m http.server 8000",
+    "serve": "npx --yes serve -l 8000 .",
     "icons": "node scripts/build-icons.mjs"
   },
   "devDependencies": {

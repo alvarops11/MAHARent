@@ -58,7 +58,7 @@ Los iconos son SVG de **Material Symbols Outlined** (licencia Apache 2.0), desca
 - **Añadir un icono**: guarda su SVG en `assets/svg-src/icons/nombre.svg` (y `nombre-fill.svg` si necesita versión rellena) y ejecuta `npm run icons`. El id será `icon-nombre`.
 - `business.svg` es una copia de `domain.svg`: en Material Symbols, `business` es un alias de ese icono.
 - **Desde JavaScript**: `createIcon('check-circle', 'sm')` y `setIcon(elemento, 'visibility-off')` en `js/main.js`.
-- El sprite se carga como archivo externo, así que las páginas deben abrirse desde un servidor (`npm run serve` o Live Server). Abriendo el HTML con doble clic (`file://`), el navegador bloquea el sprite y los iconos no se ven.
+- El sprite se carga como archivo externo, así que las páginas deben abrirse desde un servidor con `npm run serve` (no con Live Server, porque no entiende las URLs sin `.html` y los enlaces internos darían 404). Abriendo el HTML con doble clic (`file://`), el navegador bloquea el sprite y los iconos no se ven.
 
 También funciona **Live Sass** (`glenn2223.live-sass`) con la configuración de `.vscode/settings.json` abriendo la carpeta `maharent` como espacio de trabajo.
 
