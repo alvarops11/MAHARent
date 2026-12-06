@@ -2025,6 +2025,9 @@ b {
   height: 20rem;
   background-color: rgba(255, 185, 95, 0.12);
 }
+.cta .btn:focus-visible {
+  outline-color: #ffb95f;
+}
 .cta__eyebrow {
   display: inline-flex;
   align-items: center;

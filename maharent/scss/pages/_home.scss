@@ -726,6 +726,11 @@ $home-section-space-lg: 6rem;
     background-color: rgba($color-tertiary-fixed-dim, 0.12);
   }
 
+  // Foco visible sobre el fondo marino: el azul por defecto solo da 2,56:1 y WCAG 1.4.11 pide 3:1
+  .btn:focus-visible {
+    outline-color: $color-tertiary-fixed-dim;
+  }
+
   &__eyebrow {
     display: inline-flex;
     align-items: center;
