@@ -350,7 +350,17 @@
         toggle.setAttribute('aria-expanded', 'false');
         document.getElementById(toggle.getAttribute('aria-controls')).hidden = true;
       });
+      closeRowMenu(false);
+    }
+
+    // Cierra el menú ⋮ de la fila y actualiza aria-expanded en su botón.
+    // Con devolverFoco = true, el foco vuelve al botón ⋮ que abrió el menú.
+    function closeRowMenu(devolverFoco) {
+      if (rowMenu.hidden) return;
       rowMenu.hidden = true;
+      if (!menuTrigger) return;
+      menuTrigger.setAttribute('aria-expanded', 'false');
+      if (devolverFoco && menuTrigger.isConnected) menuTrigger.focus();
     }
 
     function setField(scope, name, value) {
@@ -406,6 +416,7 @@
       rowMenu.style.setProperty('--row-menu-top', Math.max(8, top) + 'px');
       rowMenu.style.setProperty('--row-menu-left', Math.max(8, rect.right - rowMenu.offsetWidth) + 'px');
       menuTrigger = trigger;
+      menuTrigger.setAttribute('aria-expanded', 'true');
       rowMenu.querySelector('button').focus();
     }
 
@@ -458,7 +469,7 @@
     }
 
     function handleRowMenuAction(action) {
-      rowMenu.hidden = true;
+      closeRowMenu(false);
       if (!menuRow) return;
       const plate = menuRow.dataset.plate;
       if (action === 'pause') {
@@ -476,10 +487,18 @@
         showToast('Vehículo duplicado con nueva matrícula ' + newPlate, 'success');
       } else if (action === 'delete') {
         if (window.confirm('¿Seguro que deseas eliminar el vehículo ' + menuRow.dataset.model + ' (' + plate + ') de la flota?')) {
+          // La fila desaparece, así que el foco pasa al botón ⋮ de la fila siguiente (o de la anterior).
+          const vecina = menuRow.nextElementSibling || menuRow.previousElementSibling;
           menuRow.remove();
           showToast('Vehículo ' + plate + ' eliminado correctamente', 'warn');
+          const destino = vecina && vecina.querySelector('[data-row-menu-toggle]');
+          if (destino) destino.focus();
+          else document.getElementById('panel').focus();
+          return;
         }
       }
+      // El menú ya está oculto: sin esto, el foco se quedaría en un botón invisible.
+      if (menuTrigger && menuTrigger.isConnected) menuTrigger.focus();
     }
 
     vehicleForm.addEventListener('submit', function (event) {
@@ -617,8 +636,30 @@
       if (desplegable) desplegable.focus();
       else if (menuFilaAbierto && menuTrigger) menuTrigger.focus();
     });
-    window.addEventListener('wheel', function () { rowMenu.hidden = true; }, { passive: true });
-    window.addEventListener('touchmove', function () { rowMenu.hidden = true; }, { passive: true });
+
+    // Tab desde la última opción (o Shift+Tab desde la primera) cierra el menú.
+    // Como el menú está al final del body, sin esto el foco saltaría al final
+    // de la página en vez de seguir por la tabla.
+    rowMenu.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      const opciones = rowMenu.querySelectorAll('button');
+      const primera = opciones[0];
+      const ultima = opciones[opciones.length - 1];
+      if (event.shiftKey && document.activeElement === primera) {
+        event.preventDefault();
+        closeRowMenu(true);
+      } else if (!event.shiftKey && document.activeElement === ultima) {
+        // Sin preventDefault: el foco vuelve al botón ⋮ y el navegador avanza desde ahí al siguiente elemento.
+        closeRowMenu(true);
+      }
+    });
+
+    // Al hacer scroll el menú se cierra; si el foco estaba dentro, vuelve al botón ⋮.
+    function closeRowMenuOnScroll() {
+      closeRowMenu(rowMenu.contains(document.activeElement));
+    }
+    window.addEventListener('wheel', closeRowMenuOnScroll, { passive: true });
+    window.addEventListener('touchmove', closeRowMenuOnScroll, { passive: true });
     window.addEventListener('resize', function () { closeMenus(); });
   })();
 })();
