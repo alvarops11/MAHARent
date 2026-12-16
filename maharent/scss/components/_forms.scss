@@ -147,6 +147,8 @@
 .checkbox {
   display: inline-flex;
   align-items: center;
+  // INC-11 (WCAG 2.5.8): filas de 24 px; la casilla cumple por la excepción de espaciado
+  min-height: 1.5rem;
   gap: $space-sm;
   cursor: pointer;
   user-select: none;

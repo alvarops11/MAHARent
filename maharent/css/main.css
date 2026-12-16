@@ -986,7 +986,7 @@ b {
   padding: 0.75rem 1rem;
   background-color: #ffffff;
   color: #0b1c30;
-  border: 0;
+  border: 1px solid #75777d;
   border-radius: 0.75rem;
   box-shadow: 0 1px 3px 0 rgba(11, 28, 48, 0.06);
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -996,7 +996,7 @@ b {
   font-weight: 400;
 }
 .field__control::placeholder {
-  color: rgba(117, 119, 125, 0.7);
+  color: #44474c;
 }
 .field__control:focus {
   outline: none;
@@ -1079,6 +1079,7 @@ b {
 .checkbox {
   display: inline-flex;
   align-items: center;
+  min-height: 1.5rem;
   gap: 0.5rem;
   cursor: pointer;
   user-select: none;
@@ -2483,6 +2484,7 @@ b {
 .filters__option {
   display: flex;
   align-items: center;
+  min-height: 1.5rem;
   justify-content: space-between;
   gap: 0.5rem;
   color: #0b1c30;
@@ -2799,7 +2801,7 @@ b {
   background-color: #0e1c2f;
 }
 .pagination__link--disabled {
-  color: #75777d;
+  color: #44474c;
   box-shadow: none;
   cursor: not-allowed;
 }

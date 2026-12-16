@@ -121,7 +121,8 @@
   padding: 0.75rem $space-md;
   background-color: $color-surface-container-lowest;
   color: $color-on-surface;
-  border: 0;
+  // INC-08 (WCAG 1.4.11): borde de 1 px con 4,48:1 sobre blanco (mínimo 3:1)
+  border: 1px solid $color-outline;
   border-radius: $radius-xl;
   box-shadow: $shadow-field;
   transition:
@@ -130,7 +131,8 @@
   @include type('body-md');
 
   &::placeholder {
-    color: rgba($color-outline, 0.7);
+    // INC-09 (WCAG 1.4.3): 9,33:1 sobre blanco; $color-outline se queda en 4,48:1
+    color: $color-on-surface-variant;
   }
 
   &:focus {

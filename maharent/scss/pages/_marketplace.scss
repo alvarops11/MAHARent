@@ -335,6 +335,8 @@
   &__option {
     display: flex;
     align-items: center;
+    // INC-11 (WCAG 2.5.8): filas de 24 px; la casilla cumple por la excepción de espaciado
+    min-height: 1.5rem;
     justify-content: space-between;
     gap: $space-sm;
     color: $color-on-surface;
@@ -638,7 +640,8 @@
     }
 
     &--disabled {
-      color: $color-outline;
+      // INC-10 (WCAG 1.4.3): 9,33:1; se distingue por no tener sombra y por el cursor
+      color: $color-on-surface-variant;
       box-shadow: none;
       cursor: not-allowed;
 
