@@ -1,0 +1,5 @@
+# Dependencias: se recuperan con npm install
+node_modules/
+
+# Variables de entorno reales: pueden llevar contraseñas
+.env

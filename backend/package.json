@@ -1,0 +1,20 @@
+{
+  "name": "maharent-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MAHARent - API REST con Node.js y Express",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "src/servidor.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node src/servidor.js",
+    "dev": "node --env-file=.env --watch src/servidor.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}
