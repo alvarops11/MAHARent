@@ -207,6 +207,7 @@
               data-filter="empresa">Empresas</button>
           </div>
         </header>
+        <p class="u-visually-hidden" role="status" data-filter-status="offers-list"></p>
         <ul class="offers__list" id="offers-list">
           <li class="offers__item" data-category="electrico">
             <article class="vehicle-card">
@@ -220,11 +221,11 @@
                 <h3 class="vehicle-card__title">SUV Premium E-Tech</h3>
                 <p class="vehicle-card__specs">Automático · 450 km autonomía</p>
                 <footer class="offer-bar">
-                  <p class="offer-bar__price">
+                  <p class="offer-bar__price" id="precio-suv-premium">
                     <strong class="offer-bar__amount">349 €</strong>
                     <span class="offer-bar__unit">/mes + IVA</span>
                   </p>
-                  <a class="btn btn--primary" href="vehiculo">Ver ficha</a>
+                  <a class="btn btn--primary" href="vehiculo" aria-describedby="precio-suv-premium">Ver ficha<span class="u-visually-hidden"> SUV Premium E-Tech</span></a>
                 </footer>
               </div>
             </article>
@@ -241,11 +242,11 @@
                 <h3 class="vehicle-card__title">Sedán Business Line</h3>
                 <p class="vehicle-card__specs">Híbrido autorrecargable · 150 CV</p>
                 <footer class="offer-bar">
-                  <p class="offer-bar__price">
+                  <p class="offer-bar__price" id="precio-sedan-business">
                     <strong class="offer-bar__amount">299 €</strong>
                     <span class="offer-bar__unit">/mes + IVA</span>
                   </p>
-                  <a class="btn btn--primary" href="vehiculo">Ver ficha</a>
+                  <a class="btn btn--primary" href="vehiculo" aria-describedby="precio-sedan-business">Ver ficha<span class="u-visually-hidden"> Sedán Business Line</span></a>
                 </footer>
               </div>
             </article>
@@ -262,11 +263,11 @@
                 <h3 class="vehicle-card__title">Van Cargo Professional</h3>
                 <p class="vehicle-card__specs">Diésel Eficiente · 12 m³ volumen</p>
                 <footer class="offer-bar">
-                  <p class="offer-bar__price">
+                  <p class="offer-bar__price" id="precio-van-cargo">
                     <strong class="offer-bar__amount">385 €</strong>
                     <span class="offer-bar__unit">/mes + IVA</span>
                   </p>
-                  <a class="btn btn--primary" href="vehiculo">Ver ficha</a>
+                  <a class="btn btn--primary" href="vehiculo" aria-describedby="precio-van-cargo">Ver ficha<span class="u-visually-hidden"> Van Cargo Professional</span></a>
                 </footer>
               </div>
             </article>

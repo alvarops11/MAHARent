@@ -49,7 +49,6 @@ $menu-width: 14rem;
     gap: $space-xl;
     min-width: 0;
     padding: $margin-sm;
-    scroll-margin-top: $header-height;
 
     @include respond-to('md') {
       padding: $margin;
@@ -344,7 +343,6 @@ $menu-width: 14rem;
   background-color: $color-surface-container-lowest;
   border-radius: $radius-xl;
   box-shadow: $shadow-field;
-  scroll-margin-top: $header-height + $space-md;
 
   @include respond-to('md') {
     padding: $space-lg;

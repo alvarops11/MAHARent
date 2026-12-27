@@ -132,6 +132,12 @@
         list.querySelectorAll('[data-category]').forEach(function (item) {
           item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter;
         });
+        // Aviso para lectores de pantalla: cuántos elementos quedan tras filtrar.
+        const status = document.querySelector('[data-filter-status="' + list.id + '"]');
+        if (status) {
+          const total = list.querySelectorAll('[data-category]:not([hidden])').length;
+          status.textContent = button.textContent.trim() + ': ' + total + (total === 1 ? ' oferta' : ' ofertas');
+        }
       });
     });
   });
@@ -169,6 +175,8 @@
       if (!target) return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      // El foco también pasa a la sección (tabindex="-1"): el siguiente Tab sigue desde ahí.
+      target.focus({ preventScroll: true });
     });
   });
 
@@ -265,7 +273,9 @@
     const template = range.dataset.rangeTemplate || '{value}';
 
     function sync() {
-      output.textContent = template.replace('{value}', range.value);
+      const texto = template.replace('{value}', range.value);
+      output.textContent = texto;
+      range.setAttribute('aria-valuetext', texto);
     }
 
     range.addEventListener('input', sync);
@@ -347,8 +357,11 @@
     function closeMenus(except) {
       document.querySelectorAll('[data-dropdown-toggle][aria-expanded="true"]').forEach(function (toggle) {
         if (toggle === except) return;
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+        // Si el foco está dentro del menú, vuelve a su botón: al ocultarlo se perdería.
+        if (menu.contains(document.activeElement)) toggle.focus();
         toggle.setAttribute('aria-expanded', 'false');
-        document.getElementById(toggle.getAttribute('aria-controls')).hidden = true;
+        menu.hidden = true;
       });
       closeRowMenu(false);
     }
@@ -375,6 +388,23 @@
       badge.classList.add('status--' + (STATUS_MODIFIERS[status] || 'available'));
     }
 
+    // Los botones de cada fila dicen de qué vehículo son, y «Ver ficha» añade su estado y su cuota.
+    let filasNombradas = 0;
+    function nombrarBotones(row) {
+      const vehiculo = row.dataset.model + ', matrícula ' + row.dataset.plate;
+      const ficha = row.querySelector('[data-vehicle-preview]');
+      const estado = row.querySelector('[data-field="status"]');
+      const precio = row.querySelector('[data-field="price"]').parentElement;
+      filasNombradas += 1;
+      estado.id = 'fila-' + filasNombradas + '-estado';
+      precio.id = 'fila-' + filasNombradas + '-cuota';
+      ficha.setAttribute('aria-describedby', estado.id + ' ' + precio.id);
+      ficha.setAttribute('aria-label', 'Ver ficha de ' + vehiculo);
+      row.querySelector('[data-vehicle-edit]').setAttribute('aria-label', 'Editar ' + vehiculo);
+      row.querySelector('[data-row-menu-toggle]').setAttribute('aria-label', 'Más opciones de ' + vehiculo);
+    }
+    document.querySelectorAll('[data-vehicle-row]').forEach(nombrarBotones);
+
     function fillRow(row, vehicle) {
       Object.keys(vehicle).forEach(function (key) { row.dataset[key] = vehicle[key]; });
       setField(row, 'model', vehicle.model);
@@ -385,6 +415,7 @@
       setField(row, 'status', vehicle.status);
       setStatus(row.querySelector('.status'), vehicle.status);
       row.querySelector('[data-field="image"]').alt = 'Fotografía de ' + vehicle.model;
+      nombrarBotones(row);
     }
 
     function applyFilter(status) {
@@ -454,12 +485,16 @@
     }
 
     function approveRequest(button) {
-      if (button.disabled) return;
+      if (button.getAttribute('aria-disabled') === 'true') return;
       const item = button.closest('[data-request]');
-      button.disabled = true;
+      // aria-disabled en vez de disabled: el botón deja de actuar, pero conserva el foco.
+      button.setAttribute('aria-disabled', 'true');
       button.classList.remove('btn--cta');
       button.classList.add('activity__button--approved');
-      button.replaceChildren(createIcon('check-circle', 'sm'), 'Aprobado');
+      const solicitante = document.createElement('span');
+      solicitante.className = 'u-visually-hidden';
+      solicitante.textContent = ': estudio de ' + item.dataset.applicant;
+      button.replaceChildren(createIcon('check-circle', 'sm'), 'Aprobado', solicitante);
       const counter = document.querySelector('[data-stat="pending"]');
       const badge = document.querySelector('[data-pending-badge]');
       const pending = Math.max(0, parseInt(counter.textContent, 10) - 1);
@@ -483,6 +518,7 @@
         const newPlate = Math.floor(1000 + Math.random() * 9000) + ' CPX';
         clone.dataset.plate = newPlate;
         setField(clone, 'plate', newPlate);
+        nombrarBotones(clone);
         menuRow.after(clone);
         showToast('Vehículo duplicado con nueva matrícula ' + newPlate, 'success');
       } else if (action === 'delete') {
@@ -575,7 +611,8 @@
         document.querySelector('[data-greeting]').textContent = 'Buenos días, ' + company.dataset.company;
         document.querySelectorAll('[data-company]').forEach(function (option) {
           const current = option === company;
-          option.toggleAttribute('aria-current', current);
+          if (current) option.setAttribute('aria-current', 'true');
+          else option.removeAttribute('aria-current');
           option.querySelector('.dropdown__check').classList.toggle('dropdown__check--on', current);
         });
         showToast('Cambiado a cuenta corporativa: ' + company.dataset.company, 'success');
@@ -626,6 +663,15 @@
 
       const closeTrigger = target.closest('[data-modal-close]');
       if (closeTrigger) closeTrigger.closest('dialog').close();
+    });
+
+    // Al salir de un desplegable con Tab, se cierra para que no tape el contenido.
+    document.querySelectorAll('.dropdown').forEach(function (dropdown) {
+      dropdown.addEventListener('focusout', function (event) {
+        if (!event.relatedTarget || dropdown.contains(event.relatedTarget)) return;
+        dropdown.querySelector('[data-dropdown-toggle]').setAttribute('aria-expanded', 'false');
+        dropdown.querySelector('.dropdown__menu').hidden = true;
+      });
     });
 
     document.addEventListener('keydown', function (event) {

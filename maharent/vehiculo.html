@@ -111,7 +111,7 @@
 
         <ul class="gallery__thumbs">
           <li>
-            <button class="gallery__thumb gallery__thumb--active" type="button" aria-label="Ver foto 1 de 5"
+            <button class="gallery__thumb gallery__thumb--active" type="button" aria-label="Ver foto 1 de 5: vista frontal en tres cuartos"
               aria-pressed="true" data-gallery-thumb
               data-gallery-src="assets/img/vehiculo/bmw-x1-principal.jpg"
               data-gallery-alt="BMW X1 sDrive18d en azul metalizado oscuro, vista tres cuartos en un estudio fotográfico minimalista con reflejos suaves en el suelo">
@@ -122,7 +122,7 @@
             </button>
           </li>
           <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 2 de 5" aria-pressed="false"
+            <button class="gallery__thumb" type="button" aria-label="Ver foto 2 de 5: parrilla y faros LED" aria-pressed="false"
               data-gallery-thumb>
               <img class="gallery__thumb-image"
                 alt="Detalle frontal de la parrilla doble y los faros LED adaptativos del BMW X1"
@@ -131,7 +131,7 @@
             </button>
           </li>
           <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 3 de 5" aria-pressed="false"
+            <button class="gallery__thumb" type="button" aria-label="Ver foto 3 de 5: parte trasera" aria-pressed="false"
               data-gallery-thumb>
               <img class="gallery__thumb-image"
                 alt="Vista trasera aerodinámica del BMW X1 con pilotos modernos y paragolpes xLine"
@@ -140,7 +140,7 @@
             </button>
           </li>
           <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 4 de 5" aria-pressed="false"
+            <button class="gallery__thumb" type="button" aria-label="Ver foto 4 de 5: puesto de conducción" aria-pressed="false"
               data-gallery-thumb>
               <img class="gallery__thumb-image"
                 alt="Puesto de conducción del BMW X1 con doble pantalla BMW Curved Display e iluminación ambiental azul"
@@ -149,7 +149,7 @@
             </button>
           </li>
           <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 5 de 5" aria-pressed="false"
+            <button class="gallery__thumb" type="button" aria-label="Ver foto 5 de 5: llantas de 18 pulgadas" aria-pressed="false"
               data-gallery-thumb>
               <img class="gallery__thumb-image"
                 alt="Detalle de las llantas de aleación de 18 pulgadas con neumáticos Michelin del BMW X1"
@@ -232,7 +232,7 @@
         <aside class="booking" aria-label="Cuota de renting y solicitud">
           <header class="booking__header">
             <p class="booking__label">Cuota de renting mensual</p>
-            <p class="booking__price">
+            <p class="booking__price" id="vehicle-price">
               <strong class="booking__amount">449&nbsp;€</strong>
               <span class="booking__period">/ mes</span>
             </p>
@@ -278,7 +278,7 @@
           </section>
 
           <form class="booking__form" action="#" method="post" data-demo-form>
-            <button class="btn btn--cta btn--lg booking__submit" type="submit" data-request-cta
+            <button class="btn btn--cta btn--lg booking__submit" type="submit" aria-describedby="vehicle-title vehicle-price" data-request-cta
               data-request-message="Solicitud iniciada para el BMW X1 sDrive18d. Un asesor comercial de MAHARent se pondrá en contacto contigo en breve para verificar viabilidad.">
               Solicitar renting
               <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>
@@ -448,7 +448,7 @@
       </section>
     </section>
 
-    <section class="viewer" id="vehicle-3d" aria-labelledby="viewer-title" data-viewer>
+    <section class="viewer" id="vehicle-3d" tabindex="-1" aria-labelledby="viewer-title" data-viewer>
       <header class="viewer__header">
         <hgroup class="viewer__heading">
           <p class="viewer__eyebrow">Visualizador Virtual</p>
@@ -464,7 +464,9 @@
       <figure class="viewer__stage" data-viewer-stage>
         <model-viewer class="viewer__model" data-viewer-model src="assets/3d/car.glb"
           poster="assets/img/vehiculo/bmw-x1-render-3d.jpg"
-          alt="Modelo 3D interactivo del BMW X1" camera-controls touch-action="pan-y"
+          alt="Modelo 3D interactivo del BMW X1"
+          a11y='{"interaction-prompt": "Usa las flechas del teclado, el ratón o el dedo para girarlo.", "upper-front": "Vista frontal desde arriba", "upper-right": "Vista del lado derecho desde arriba", "upper-back": "Vista trasera desde arriba", "upper-left": "Vista del lado izquierdo desde arriba", "front": "Vista frontal", "right": "Vista del lado derecho", "back": "Vista trasera", "left": "Vista del lado izquierdo", "lower-front": "Vista frontal desde abajo", "lower-right": "Vista del lado derecho desde abajo", "lower-back": "Vista trasera desde abajo", "lower-left": "Vista del lado izquierdo desde abajo"}'
+          camera-controls touch-action="pan-y"
           interaction-prompt="auto" camera-orbit="0deg 70deg 105%"
           min-camera-orbit="auto auto 70%" max-camera-orbit="auto auto 150%"
           shadow-intensity="1" exposure="1" loading="eager"></model-viewer>
@@ -530,7 +532,7 @@
         </ul>
       </header>
       <div class="request__actions">
-        <button class="btn btn--cta btn--lg request__cta" type="button" data-request-cta
+        <button class="btn btn--cta btn--lg request__cta" type="button" aria-describedby="vehicle-title vehicle-price" data-request-cta
           data-request-message="Solicitud iniciada para el BMW X1 sDrive18d. Un asesor comercial de MAHARent se pondrá en contacto contigo en breve para verificar viabilidad.">
           Solicitar renting ahora
           <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>

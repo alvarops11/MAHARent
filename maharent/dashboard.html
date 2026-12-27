@@ -142,11 +142,12 @@
           </li>
 
           <li class="dropdown">
-            <button class="dropdown__toggle dropdown__toggle--icon" type="button" aria-label="Notificaciones"
+            <button class="dropdown__toggle dropdown__toggle--icon" type="button"
               aria-expanded="false" aria-controls="notif-menu" data-dropdown-toggle>
               <svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-notifications"></use></svg>
+              <span class="u-visually-hidden">Notificaciones</span>
               <span class="dropdown__badge" data-notif-badge>
-                <span class="u-visually-hidden">Tienes notificaciones sin leer</span>
+                <span class="u-visually-hidden">(hay avisos sin leer)</span>
               </span>
             </button>
             <section class="dropdown__menu dropdown__menu--wide dropdown__menu--end" id="notif-menu"
@@ -729,16 +730,16 @@
                 <strong class="activity__applicant">Logística TransIberia S.L.</strong>
                 <span class="badge activity__type activity__type--company">Empresa</span>
               </p>
-              <p class="activity__meta">
+              <p class="activity__meta" id="solicitud-1-datos">
                 <span class="activity__meta-item">Mercedes-Benz GLA 200d</span>
                 <strong class="activity__meta-item">520 €/mes</strong>
                 <span class="activity__meta-item activity__meta-item--today">Hoy, 09:42</span>
               </p>
               <ul class="activity__actions">
-                <li><button class="btn btn--outline activity__button" type="button" data-request-detail>Ver
-                    detalle</button></li>
-                <li><button class="btn btn--cta activity__button" type="button" data-approve>Aprobar
-                    estudio</button></li>
+                <li><button class="btn btn--outline activity__button" type="button" aria-describedby="solicitud-1-datos"
+                    data-request-detail>Ver detalle<span class="u-visually-hidden"> de la solicitud de Logística TransIberia S.L.</span></button></li>
+                <li><button class="btn btn--cta activity__button" type="button" aria-describedby="solicitud-1-datos"
+                    data-approve>Aprobar estudio<span class="u-visually-hidden"> de Logística TransIberia S.L.</span></button></li>
               </ul>
             </li>
             <li class="activity__item" data-request data-applicant="Carlos Mendoza Valls" data-cif="47289104-K"
@@ -748,16 +749,16 @@
                 <strong class="activity__applicant">Carlos Mendoza Valls</strong>
                 <span class="badge activity__type">Particular</span>
               </p>
-              <p class="activity__meta">
+              <p class="activity__meta" id="solicitud-2-datos">
                 <span class="activity__meta-item">Cupra Formentor 1.5 TSI</span>
                 <strong class="activity__meta-item">385 €/mes</strong>
                 <span class="activity__meta-item activity__meta-item--today">Hoy, 10:15</span>
               </p>
               <ul class="activity__actions">
-                <li><button class="btn btn--outline activity__button" type="button" data-request-detail>Ver
-                    detalle</button></li>
-                <li><button class="btn btn--cta activity__button" type="button" data-approve>Aprobar
-                    estudio</button></li>
+                <li><button class="btn btn--outline activity__button" type="button" aria-describedby="solicitud-2-datos"
+                    data-request-detail>Ver detalle<span class="u-visually-hidden"> de la solicitud de Carlos Mendoza Valls</span></button></li>
+                <li><button class="btn btn--cta activity__button" type="button" aria-describedby="solicitud-2-datos"
+                    data-approve>Aprobar estudio<span class="u-visually-hidden"> de Carlos Mendoza Valls</span></button></li>
               </ul>
             </li>
             <li class="activity__item" data-request data-applicant="Consultoría Innova Madrid" data-cif="B-28994312"
@@ -767,16 +768,16 @@
                 <strong class="activity__applicant">Consultoría Innova Madrid</strong>
                 <span class="badge activity__type activity__type--company">Empresa</span>
               </p>
-              <p class="activity__meta">
+              <p class="activity__meta" id="solicitud-3-datos">
                 <span class="activity__meta-item">BMW X1 sDrive18d</span>
                 <strong class="activity__meta-item">449 €/mes</strong>
                 <span class="activity__meta-item">Ayer, 18:30</span>
               </p>
               <ul class="activity__actions">
-                <li><button class="btn btn--outline activity__button" type="button" data-request-detail>Ver
-                    detalle</button></li>
-                <li><button class="btn btn--cta activity__button" type="button" data-approve>Aprobar
-                    estudio</button></li>
+                <li><button class="btn btn--outline activity__button" type="button" aria-describedby="solicitud-3-datos"
+                    data-request-detail>Ver detalle<span class="u-visually-hidden"> de la solicitud de Consultoría Innova Madrid</span></button></li>
+                <li><button class="btn btn--cta activity__button" type="button" aria-describedby="solicitud-3-datos"
+                    data-approve>Aprobar estudio<span class="u-visually-hidden"> de Consultoría Innova Madrid</span></button></li>
               </ul>
             </li>
           </ul>

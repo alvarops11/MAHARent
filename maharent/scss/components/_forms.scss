@@ -6,6 +6,18 @@
   flex-direction: column;
   gap: $space-md;
 
+  // Mensaje tras enviar el formulario
+  &__status {
+    padding: $space-md;
+    background-color: $color-secondary-fixed;
+    color: $color-on-secondary-fixed;
+    border-radius: $radius-lg;
+    @include type('body-md');
+
+    &[hidden] {
+      display: none;
+    }
+  }
 }
 
 // Separador con texto central ("o")
@@ -38,13 +50,6 @@
   flex-direction: column;
   gap: $space-xs;
 
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $space-sm;
-  }
-
   &__label {
     color: $color-on-surface;
     @include type('label-lg');
@@ -57,6 +62,10 @@
 
     &:hover {
       text-decoration: underline;
+    }
+
+    &--end {
+      align-self: flex-end;
     }
   }
 

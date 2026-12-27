@@ -11,6 +11,8 @@
 
 html {
   scroll-behavior: smooth;
+  // Deja libre el alto de la cabecera fija: así no tapa el elemento con el foco (WCAG 2.4.11).
+  scroll-padding-top: $header-height + $space-md;
   -webkit-text-size-adjust: 100%;
 }
 

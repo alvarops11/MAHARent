@@ -131,10 +131,7 @@
             </div>
 
             <div class="field">
-              <div class="field__header">
-                <label class="field__label" for="login-password">Contraseña</label>
-                <a class="field__link" href="#">¿Has olvidado tu contraseña?</a>
-              </div>
+              <label class="field__label" for="login-password">Contraseña</label>
               <div class="field__wrapper">
                 <svg class="icon icon--md field__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-lock"></use></svg>
                 <input class="field__control field__control--icon-start field__control--icon-end" id="login-password"
@@ -148,6 +145,7 @@
                 </button>
               </div>
               <p class="field__error" id="login-password-error" hidden></p>
+              <a class="field__link field__link--end" href="#">¿Has olvidado tu contraseña?</a>
             </div>
 
             <label class="checkbox">
@@ -159,6 +157,10 @@
               Iniciar sesión
               <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>
             </button>
+
+            <p class="form__status" role="status" data-form-status hidden>
+              Datos correctos. Esto es una demostración: el acceso real todavía no está disponible.
+            </p>
           </form>
 
           <p class="divider" role="separator">
