@@ -1,5 +1,9 @@
+import cors from 'cors';
 import express from 'express';
+import helmet from 'helmet';
+import morgan from 'morgan';
 
+import { entorno } from './comun/config/entorno.js';
 import { manejadorErrores } from './comun/middlewares/manejadorErrores.js';
 import { rutaNoEncontrada } from './comun/middlewares/rutaNoEncontrada.js';
 import { rutasAutenticacion } from './modulos/autenticacion/autenticacion.rutas.js';
@@ -13,6 +17,15 @@ const PREFIJO_API = '/api/v1';
 
 // Construye la aplicación, pero no la arranca: de eso se encarga servidor.js.
 export const app = express();
+
+// Cabeceras de seguridad en todas las respuestas.
+app.use(helmet());
+
+// Solo la web de MAHARent puede leer las respuestas y enviar cookies.
+app.use(cors({ origin: entorno.urlFrontend, credentials: true }));
+
+// Una línea por petición en la consola: método, ruta, código y tiempo.
+app.use(morgan('dev'));
 
 // Convierte el cuerpo JSON de las peticiones en un objeto (req.body).
 app.use(express.json());

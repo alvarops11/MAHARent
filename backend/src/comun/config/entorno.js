@@ -12,7 +12,17 @@ if (!uriMongo) {
   throw new Error('Falta la variable MONGODB_URI. Revisa el archivo .env.');
 }
 
+// Un origen es protocolo, dominio y puerto, sin barra final: http://localhost:8000
+const urlFrontend = process.env.FRONTEND_URL;
+
+if (!URL.canParse(urlFrontend) || new URL(urlFrontend).origin !== urlFrontend) {
+  throw new Error(
+    'Falta la variable FRONTEND_URL o no es un origen válido, como http://localhost:8000. Revisa el archivo .env.',
+  );
+}
+
 export const entorno = {
   puerto,
   uriMongo,
+  urlFrontend,
 };
