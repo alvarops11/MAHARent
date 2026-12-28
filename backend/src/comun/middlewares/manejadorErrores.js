@@ -1,9 +1,14 @@
+import mongoose from 'mongoose';
+
 import {
   DatosNoValidos,
   ErrorApi,
   ReglaIncumplida,
+  ServicioNoDisponible,
   TipoNoAdmitido,
 } from '../errores/errores.js';
+
+const { MongoNetworkError, MongoServerSelectionError } = mongoose.mongo;
 
 // Convierte los errores propios de Express y de las librerías en los nuestros (T-16, 10.2).
 function traducir(err) {
@@ -18,6 +23,10 @@ function traducir(err) {
   }
   if (err instanceof URIError) {
     return new DatosNoValidos(undefined, 'La dirección no está bien escrita.');
+  }
+  if (err instanceof MongoServerSelectionError || err instanceof MongoNetworkError) {
+    console.error(`MongoDB no responde: ${err.message}`);
+    return new ServicioNoDisponible();
   }
   return err;
 }
