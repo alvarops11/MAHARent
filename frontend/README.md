@@ -26,7 +26,7 @@ frontend/
 │   ├── layout/     grid (CSS Grid 4/8/12), header, navigation, sidebar, footer (Flexbox)
 │   ├── components/ buttons, cards, badges, forms, tabs-toggles, tables, modals, avatar
 │   └── pages/      un parcial por página
-├── js/             main.js (interacciones) y tailwind.config.js
+├── js/             main.js (interacciones), tailwind.config.js y api/ (llamadas a la API)
 ├── scripts/        build-icons.mjs (genera el sprite de iconos)
 ├── svgo.config.js  configuración de SVGO (optimización de SVG)
 └── assets/
