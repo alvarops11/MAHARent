@@ -1,12 +1,16 @@
 import mongoose from 'mongoose';
 
 import {
+  Conflicto,
   DatosNoValidos,
   ErrorApi,
   ReglaIncumplida,
   ServicioNoDisponible,
   TipoNoAdmitido,
 } from '../errores/errores.js';
+
+// Código con el que MongoDB avisa de que se repite un valor único, como el correo.
+const DATO_REPETIDO = 11000;
 
 const { MongoNetworkError, MongoServerSelectionError } = mongoose.mongo;
 
@@ -23,6 +27,9 @@ function traducir(err) {
   }
   if (err instanceof URIError) {
     return new DatosNoValidos(undefined, 'La dirección no está bien escrita.');
+  }
+  if (err?.code === DATO_REPETIDO) {
+    return new Conflicto('Ese dato ya existe.');
   }
   if (err instanceof MongoServerSelectionError || err instanceof MongoNetworkError) {
     console.error(`MongoDB no responde: ${err.message}`);
