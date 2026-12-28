@@ -1,10 +1,10 @@
 # MAHARent
 
-Repositorio del proyecto MAHARent. La aplicación web se encuentra en [`maharent/`](maharent/README.md); la API, en [`backend/`](backend/); la documentación del proyecto y la memoria se encuentran en [`docs/`](docs/README.md).
+Repositorio del proyecto MAHARent. La aplicación web se encuentra en [`frontend/`](frontend/README.md); la API, en [`backend/`](backend/); la documentación del proyecto y la memoria se encuentran en [`docs/`](docs/README.md).
 
 ## Contenido
 
-- [`maharent/`](maharent/README.md): páginas web, estilos, recursos y comandos del frontend.
+- [`frontend/`](frontend/README.md): páginas web, estilos, recursos y comandos del frontend.
 - [`backend/`](backend/): API REST con Node.js, Express y MongoDB.
 - [`docs/`](docs/README.md): memoria del proyecto y documentación organizada por sprint.
 
