@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 
 import { entorno } from './comun/config/entorno.js';
+import { comprobarOrigen } from './comun/middlewares/comprobarOrigen.js';
 import { manejadorErrores } from './comun/middlewares/manejadorErrores.js';
 import { rutaNoEncontrada } from './comun/middlewares/rutaNoEncontrada.js';
 import { rutasAutenticacion } from './modulos/autenticacion/autenticacion.rutas.js';
@@ -26,6 +27,9 @@ app.use(cors({ origin: entorno.urlFrontend, credentials: true }));
 
 // Una línea por petición en la consola: método, ruta, código y tiempo.
 app.use(morgan('dev'));
+
+// Rechaza las peticiones que modifican datos si no vienen de la web (CSRF).
+app.use(comprobarOrigen);
 
 // Convierte el cuerpo JSON de las peticiones en un objeto (req.body).
 app.use(express.json());
