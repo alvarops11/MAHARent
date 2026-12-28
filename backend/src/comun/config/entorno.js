@@ -21,8 +21,18 @@ if (!URL.canParse(urlFrontend) || new URL(urlFrontend).origin !== urlFrontend) {
   );
 }
 
+// HS256 necesita una clave de al menos 32 bytes (RFC 7518, apartado 3.2).
+const claveJwt = process.env.JWT_SECRET;
+
+if (!claveJwt || Buffer.byteLength(claveJwt) < 32) {
+  throw new Error(
+    'Falta la variable JWT_SECRET o tiene menos de 32 caracteres. Revisa el archivo .env.',
+  );
+}
+
 export const entorno = {
   puerto,
   uriMongo,
   urlFrontend,
+  claveJwt,
 };

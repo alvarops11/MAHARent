@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -33,6 +34,9 @@ app.use(comprobarOrigen);
 
 // Convierte el cuerpo JSON de las peticiones en un objeto (req.body).
 app.use(express.json());
+
+// Deja las cookies de la petición en req.cookies; autenticar lee ahí el token.
+app.use(cookieParser());
 
 // Cada módulo define sus rutas a partir del prefijo; por ejemplo, '/vehicles'.
 app.use(PREFIJO_API, [
