@@ -2937,6 +2937,7 @@ b {
   margin-top: auto;
 }
 .vehicle-card__price {
+  grid-column: 1/-1;
   margin-top: 0;
 }
 .vehicle-card__amount {
@@ -3751,7 +3752,7 @@ b {
 }
 @media (min-width: 640px) {
   .booking__form {
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: stretch;
   }
 }
@@ -3759,6 +3760,7 @@ b {
   flex: 1;
 }
 .booking__favorite {
+  flex-grow: 1;
   background-color: #e5eeff;
   color: #0b1c30;
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;

@@ -605,7 +605,7 @@ $on-dark-soft: rgba($color-on-primary, 0.1);
     padding-top: $space-xs;
 
     @include respond-to('sm') {
-      flex-direction: row;
+      flex-flow: row wrap;
       align-items: stretch;
     }
   }
@@ -614,7 +614,9 @@ $on-dark-soft: rgba($color-on-primary, 0.1);
     flex: 1;
   }
 
+  // Si no cabe junto al botón de solicitar, pasa a otra línea y la ocupa entera
   &__favorite {
+    flex-grow: 1;
     background-color: $color-surface-container;
     color: $color-on-surface;
     @include interactive($hover-bg: $color-surface-container-high);
