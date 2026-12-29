@@ -941,6 +941,19 @@ b {
   flex-direction: column;
   gap: 1rem;
 }
+.form__group {
+  min-width: 0;
+  border: 0;
+}
+.form__row {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .form__status {
   padding: 1rem;
   background-color: #dbe1ff;

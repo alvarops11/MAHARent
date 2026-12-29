@@ -48,7 +48,7 @@
         <!-- js/cabecera.js enseña un bloque u otro según haya sesión o no. -->
         <div class="header__session" data-cabecera-invitado>
           <a class="header__link header__link--secondary" href="login" aria-current="page">Iniciar sesión</a>
-          <a class="btn btn--dark" href="login">Registrarse</a>
+          <a class="btn btn--dark" href="registro">Registrarse</a>
         </div>
         <div class="header__session" data-cabecera-usuario hidden>
           <span class="header__user" data-usuario-nombre></span>
@@ -124,6 +124,10 @@
             </p>
           </header>
 
+          <p class="form__status" id="account-created" role="status" hidden>
+            Cuenta creada. Ya puedes iniciar sesión.
+          </p>
+
           <form class="form" id="login-form" method="post" data-api-form novalidate>
             <div class="field">
               <label class="field__label" for="login-email">Correo electrónico</label>
@@ -166,7 +170,7 @@
           <footer class="login__footer">
             <p class="login__signup">
               ¿Todavía no tienes una cuenta?
-              <a class="login__signup-link" href="#">
+              <a class="login__signup-link" href="registro">
                 Regístrate gratis
                 <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg>
               </a>

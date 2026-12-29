@@ -10,6 +10,7 @@ Frontend de renting de coches con **HTML5 semántico**, **SASS (arquitectura 7-1
 | `marketplace.html` | Listado de vehículos de la API, con filtros y vista cuadrícula/lista |
 | `vehiculo.html` | Ficha de un vehículo de la API (`vehiculo?id=…`): galería, características, condiciones y visor 3D de ejemplo |
 | `dashboard.html` | Panel de empresa, solo con la sesión de una empresa: KPIs, flota, publicaciones y solicitudes |
+| `registro.html` | Alta de clientes y empresas con la API |
 | `login.html` | Inicio de sesión con la API |
 | `contacto.html` | Formulario de contacto |
 

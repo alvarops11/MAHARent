@@ -149,6 +149,34 @@ createServer(async (peticion, respuesta) => {
       else fallo(401, 'UNAUTHENTICATED', 'El correo o la contraseña no son correctos.');
       return;
     }
+    case 'POST /api/v1/auth/register/client':
+    case 'POST /api/v1/auth/register/company': {
+      const datos = await leerJson(peticion);
+      const email = datos.email?.toLowerCase();
+      const cif = datos.cif?.toUpperCase();
+
+      if ((datos.password ?? '').length < 8) {
+        const campo = { field: 'password', message: 'La contraseña debe tener al menos 8 caracteres.' };
+        fallo(400, 'INVALID_BODY', 'Revisa los campos marcados.', [campo]);
+      } else if (usuarios.some((u) => u.email === email)) {
+        fallo(409, 'CONFLICT', 'Ya existe una cuenta con ese correo.');
+      } else if (cif && empresas.some((e) => e.cif === cif)) {
+        fallo(409, 'CONFLICT', 'Ya existe una cuenta con ese CIF.');
+      } else {
+        // El rol lo decide la ruta, nunca los datos enviados (T-14, apartado 4.1).
+        const cuenta = { id: randomUUID(), email, password: datos.password, telefono: datos.telefono };
+        if (pathname.endsWith('/company')) {
+          const empresa = { id: randomUUID(), nombreComercial: datos.nombreComercial, cif };
+          empresas.push(empresa);
+          Object.assign(cuenta, { rol: 'empresa', empresaId: empresa.id });
+        } else {
+          Object.assign(cuenta, { rol: 'cliente', nombre: datos.nombre, apellidos: datos.apellidos });
+        }
+        usuarios.push(cuenta);
+        responder(201, { success: true, data: sinPassword(cuenta) });
+      }
+      return;
+    }
     case 'POST /api/v1/auth/refresh': {
       const cuenta = renovaciones.get(cookies.token_renovacion);
       // Cada token de renovación vale una sola vez (T-14, apartado 5.2).

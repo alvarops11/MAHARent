@@ -64,7 +64,7 @@
   function mensajeError(field) {
     const validity = field.validity;
     if (validity.valueMissing) return field.dataset.msgRequired || 'Este campo es obligatorio.';
-    if (validity.typeMismatch) return field.dataset.msgFormat || 'El valor no tiene el formato correcto.';
+    if (validity.typeMismatch || validity.patternMismatch) return field.dataset.msgFormat || 'El valor no tiene el formato correcto.';
     return field.validationMessage;
   }
 
@@ -85,7 +85,7 @@
 
   document.querySelectorAll('[data-demo-form], [data-api-form]').forEach(function (form) {
     const status = form.querySelector('[data-form-status]');
-    const campos = Array.from(form.querySelectorAll('[required]'));
+    const campos = Array.from(form.querySelectorAll('[required], [pattern]'));
 
     // Tras el primer intento de envío, cada campo se revalida en cuanto cambia su valor.
     campos.forEach(function (field) {
