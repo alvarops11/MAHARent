@@ -7,6 +7,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -2740,6 +2744,14 @@ b {
 .results__item {
   display: flex;
 }
+.results__message {
+  margin-bottom: 1rem;
+  color: #44474c;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
 .results__footer {
   display: flex;
   flex-direction: column;
@@ -2893,7 +2905,7 @@ b {
 }
 .vehicle-card__features {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.25rem;
   padding: 0.25rem;
   background-color: #eff4ff;
@@ -3268,6 +3280,23 @@ b {
 .vehicle__share:focus-visible {
   outline: 2px solid #0051d5;
   outline-offset: 2px;
+}
+.vehicle__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.vehicle__status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-height: 40vh;
+  color: #44474c;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.005em;
+  font-weight: 400;
 }
 .vehicle__layout {
   align-items: stretch;
@@ -3890,7 +3919,7 @@ b {
 }
 @media (min-width: 1024px) {
   .conditions__list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

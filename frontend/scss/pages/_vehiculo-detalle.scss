@@ -153,6 +153,23 @@ $on-dark-soft: rgba($color-on-primary, 0.1);
     @include interactive($hover-bg: $color-surface-container, $hover-color: $color-on-surface);
   }
 
+  // Mismo ritmo vertical que la página, para la parte que aparece al cargar los datos
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xl;
+  }
+
+  &__status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-md;
+    min-height: 40vh;
+    color: $color-on-surface-variant;
+    @include type('body-lg');
+  }
+
   &__layout {
     align-items: stretch;
   }
@@ -739,7 +756,7 @@ $on-dark-soft: rgba($color-on-primary, 0.1);
     }
 
     @include respond-to('lg') {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 }

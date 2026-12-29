@@ -70,55 +70,27 @@
           </p>
         </header>
 
-        <form class="search-box" role="search" aria-label="Buscar vehículos" action="marketplace"
-          data-demo-form>
+        <form class="search-box" id="search-form" role="search" aria-label="Buscar vehículos"
+          action="marketplace">
           <div class="search-box__row">
             <label class="search-box__field" for="main-vehicle-search">
               <svg class="icon icon--lg search-box__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-search"></use></svg>
               <span class="u-visually-hidden">Buscar vehículo</span>
               <input class="search-box__input" id="main-vehicle-search" name="q" type="search"
-                placeholder="¿Qué vehículo estás buscando? (ej. Audi A4, SUV híbrido...)">
+                placeholder="¿Qué vehículo estás buscando? (marca o modelo, ej. Audi A4)">
             </label>
             <button class="btn btn--cta search-box__submit" type="submit">
               Buscar vehículos
               <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>
             </button>
           </div>
-          <div class="search-box__suggestions">
-            <p class="search-box__hint" id="search-suggestions-label">
-              <svg class="icon icon--xs" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-bolt"></use></svg>
-              Sugerencias:
-            </p>
-            <ul class="search-box__list" aria-labelledby="search-suggestions-label">
-              <li><button class="chip chip--soft" type="button" data-fill-input="main-vehicle-search">SUV automático
-                  para viajar</button></li>
-              <li><button class="chip chip--soft" type="button" data-fill-input="main-vehicle-search">Híbrido
-                  etiqueta ECO para ciudad</button></li>
-              <li><button class="chip chip--soft" type="button" data-fill-input="main-vehicle-search">Furgoneta
-                  empresa entrega inmediata</button></li>
-            </ul>
-          </div>
         </form>
-
-        <ul class="chip-rail" aria-label="Filtros rápidos" data-chip-group>
-          <li><button class="chip chip--glass" type="button" aria-pressed="true" data-chip-all>Todos</button></li>
-          <li><button class="chip chip--glass" type="button" aria-pressed="false">
-              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-electric-car"></use></svg>100% Eléctricos</button></li>
-          <li><button class="chip chip--glass" type="button" aria-pressed="false">
-              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-eco"></use></svg>Híbridos enchufables</button></li>
-          <li><button class="chip chip--glass" type="button" aria-pressed="false">
-              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-schedule"></use></svg>Entrega inmediata</button></li>
-          <li><button class="chip chip--glass" type="button" aria-pressed="false">
-              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-payments"></use></svg>Menos de 400€/mes</button></li>
-          <li><button class="chip chip--glass" type="button" aria-pressed="false">
-              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-domain"></use></svg>Empresas y Autónomos</button></li>
-        </ul>
       </div>
     </section>
 
     <div class="marketplace__layout grid">
       <aside class="marketplace__sidebar grid__item grid__item--lg-span-3" aria-labelledby="filters-title">
-        <form class="filters" action="marketplace" data-demo-form>
+        <form class="filters" id="filters-form" action="marketplace">
           <header class="filters__header">
             <h2 class="filters__title" id="filters-title">
               <svg class="icon icon--lg filters__title-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-tune"></use></svg>
@@ -132,30 +104,14 @@
           </header>
 
           <div class="filters__body" id="filters-body">
-            <fieldset class="filters__group">
+            <!-- Las marcas las pone js/paginas/marketplace.js con los vehículos que devuelve la API. -->
+            <fieldset class="filters__group" id="filter-brands" hidden>
               <legend class="filters__legend">Marca</legend>
-              <ul class="filters__options">
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca" value="bmw"
-                      checked><span class="checkbox__label">BMW (4)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca" value="audi"
-                      checked><span class="checkbox__label">Audi (5)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca"
-                      value="mercedes" checked><span class="checkbox__label">Mercedes (3)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca" value="tesla"
-                      checked><span class="checkbox__label">Tesla (3)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca" value="cupra"><span
-                      class="checkbox__label">Cupra (4)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca"
-                      value="volkswagen"><span class="checkbox__label">Volkswagen (3)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca"
-                      value="renault"><span class="checkbox__label">Renault (2)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca"
-                      value="peugeot"><span class="checkbox__label">Peugeot (2)</span></label></li>
-              </ul>
+              <ul class="filters__options"></ul>
             </fieldset>
 
             <div class="field filters__group">
-              <label class="filters__legend" for="filter-model">Modelo específico</label>
+              <label class="filters__legend" for="filter-model">Modelo</label>
               <span class="field__wrapper">
                 <input class="field__control field__control--icon-end" id="filter-model" name="modelo"
                   type="search" placeholder="Ej. X1, Model Y, Formentor...">
@@ -166,111 +122,40 @@
             <div class="filters__group filters__group--panel">
               <p class="filters__row">
                 <label class="filters__legend" for="price-range">Cuota mensual</label>
-                <output class="filters__output" id="price-display" for="price-range">Hasta 650 €/mes</output>
+                <output class="filters__output" id="price-display" for="price-range">Sin límite</output>
               </p>
               <input class="filters__range" id="price-range" name="cuota" type="range" min="250" max="1400" step="25"
-                value="650" aria-valuetext="Hasta 650 €/mes" data-range-output="price-display" data-range-template="Hasta {value} €/mes">
+                value="1400" aria-valuetext="Sin límite" data-range-output="price-display" data-range-template="Hasta {value} €/mes"
+                data-range-max-text="Sin límite">
               <p class="filters__scale"><span>250 €</span><span>1.400 €</span></p>
             </div>
 
-            <fieldset class="filters__group">
-              <legend class="filters__legend">Tipo de vehículo</legend>
-              <ul class="filters__chips">
-                <li><label class="filters__chip"><input class="filters__chip-input" type="checkbox" name="carroceria"
-                      value="suv" checked><span class="filters__chip-text">SUV</span></label></li>
-                <li><label class="filters__chip"><input class="filters__chip-input" type="checkbox" name="carroceria"
-                      value="sedan"><span class="filters__chip-text">Sedán</span></label></li>
-                <li><label class="filters__chip"><input class="filters__chip-input" type="checkbox" name="carroceria"
-                      value="compacto"><span class="filters__chip-text">Compacto</span></label></li>
-                <li><label class="filters__chip"><input class="filters__chip-input" type="checkbox" name="carroceria"
-                      value="deportivo"><span class="filters__chip-text">Deportivo</span></label></li>
-                <li><label class="filters__chip"><input class="filters__chip-input" type="checkbox" name="carroceria"
-                      value="furgoneta"><span class="filters__chip-text">Furgoneta</span></label></li>
-              </ul>
-            </fieldset>
-
-            <fieldset class="filters__group">
-              <legend class="filters__legend">Distintivo ambiental</legend>
-              <ul class="filters__options">
-                <li><label class="filters__option"><span class="filters__option-text"><span
-                        class="filters__dot filters__dot--zero" aria-hidden="true"></span>0 Emisiones
-                      (Eléctrico)</span><input class="filters__input" type="checkbox" name="distintivo" value="cero"
-                      checked></label></li>
-                <li><label class="filters__option"><span class="filters__option-text"><span
-                        class="filters__dot filters__dot--eco" aria-hidden="true"></span>Etiqueta ECO
-                      (Híbrido)</span><input class="filters__input" type="checkbox" name="distintivo" value="eco"
-                      checked></label></li>
-                <li><label class="filters__option"><span class="filters__option-text"><span
-                        class="filters__dot filters__dot--c" aria-hidden="true"></span>Etiqueta C (Gasolina /
-                      Diésel)</span><input class="filters__input" type="checkbox" name="distintivo" value="c"></label>
-                </li>
-              </ul>
-            </fieldset>
-
-            <fieldset class="filters__group">
-              <legend class="filters__legend">Transmisión</legend>
-              <ul class="filters__chips filters__chips--pair">
-                <li><label class="filters__chip"><input class="filters__chip-input" type="checkbox"
-                      name="transmision" value="automatico" checked><span class="filters__chip-text"><svg
-                        class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-settings"></use></svg>Automático</span></label></li>
-                <li><label class="filters__chip"><input class="filters__chip-input" type="checkbox"
-                      name="transmision" value="manual"><span class="filters__chip-text">Manual</span></label></li>
-              </ul>
-            </fieldset>
-
-            <fieldset class="filters__group">
-              <legend class="filters__legend">Plazo de entrega</legend>
-              <ul class="filters__options">
-                <li><label class="checkbox"><input class="checkbox__input" type="radio" name="entrega" value="rapida"
-                      checked><span class="checkbox__label">Entrega rápida (48-72h)</span></label></li>
-                <li><label class="checkbox"><input class="checkbox__input" type="radio" name="entrega"
-                      value="stock"><span class="checkbox__label">En stock inmediato (&lt; 2 semanas)</span></label>
-                </li>
-                <li><label class="checkbox"><input class="checkbox__input" type="radio" name="entrega"
-                      value="pedido"><span class="checkbox__label">Próxima llegada bajo pedido</span></label></li>
-              </ul>
-            </fieldset>
-
-            <div class="filters__pair">
-              <div class="field">
-                <label class="field__label" for="filter-duration">Duración</label>
-                <span class="field__wrapper">
-                  <select class="field__control field__control--select" id="filter-duration" name="duracion">
-                    <option>36 meses</option>
-                    <option>24 meses</option>
-                    <option>48 meses</option>
-                    <option>Flexible mes a mes</option>
-                  </select>
-                  <svg class="icon icon--md field__icon field__icon--end" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
-                </span>
-              </div>
-              <div class="field">
-                <label class="field__label" for="filter-mileage">Km / año</label>
-                <span class="field__wrapper">
-                  <select class="field__control field__control--select" id="filter-mileage" name="kilometraje">
-                    <option>15.000 km</option>
-                    <option>10.000 km</option>
-                    <option>20.000 km</option>
-                    <option>30.000 km</option>
-                  </select>
-                  <svg class="icon icon--md field__icon field__icon--end" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
-                </span>
-              </div>
+            <div class="field filters__group">
+              <label class="filters__legend" for="filter-duration">Duración</label>
+              <span class="field__wrapper">
+                <select class="field__control field__control--select" id="filter-duration" name="duracion">
+                  <option value="">Cualquiera</option>
+                  <option value="12">12 meses</option>
+                  <option value="24">24 meses</option>
+                  <option value="36">36 meses</option>
+                  <option value="48">48 meses</option>
+                  <option value="60">60 meses</option>
+                </select>
+                <svg class="icon icon--md field__icon field__icon--end" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
+              </span>
             </div>
 
-            <fieldset class="filters__group">
-              <legend class="filters__legend">Proveedor Renting</legend>
-              <ul class="filters__options">
-                <li><label class="filters__option"><span class="filters__option-text">MAHARent Selection</span><input
-                      class="filters__input" type="checkbox" name="proveedor" value="maharent" checked></label></li>
-                <li><label class="filters__option"><span class="filters__option-text">Arval Renting</span><input
-                      class="filters__input" type="checkbox" name="proveedor" value="arval" checked></label></li>
-                <li><label class="filters__option"><span class="filters__option-text">LeasePlan / ALD</span><input
-                      class="filters__input" type="checkbox" name="proveedor" value="leaseplan"></label></li>
-                <li><label class="filters__option"><span class="filters__option-text">Santander Consumer</span><input
-                      class="filters__input" type="checkbox" name="proveedor" value="santander"></label></li>
-              </ul>
-            </fieldset>
+            <div class="field filters__group">
+              <label class="filters__legend" for="filter-availability">Disponibilidad</label>
+              <span class="field__wrapper">
+                <select class="field__control field__control--select" id="filter-availability" name="disponibilidad">
+                  <option value="">Todos</option>
+                  <option value="disponible">Disponible</option>
+                  <option value="ocupado">No disponible</option>
+                </select>
+                <svg class="icon icon--md field__icon field__icon--end" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
+              </span>
+            </div>
           </div>
         </form>
       </aside>
@@ -279,10 +164,10 @@
         aria-labelledby="results-title">
         <header class="results__header">
           <div class="results__summary">
-            <h2 class="results__title" id="results-title">Vehículos disponibles</h2>
+            <h2 class="results__title" id="results-title">Vehículos en renting</h2>
             <p class="results__live" aria-live="polite">
               <span class="results__pulse" aria-hidden="true"></span>
-              24 resultados en directo
+              <span id="results-count">Cargando vehículos…</span>
             </p>
           </div>
           <div class="results__tools">
@@ -290,11 +175,10 @@
               <span class="results__sort-label">Ordenar por:</span>
               <span class="results__select-wrapper">
                 <select class="results__select" id="sort-select" name="orden">
-                  <option>Relevancia</option>
-                  <option>Precio: menor a mayor</option>
-                  <option>Precio: mayor a menor</option>
-                  <option>Más recientes</option>
-                  <option>Menor cuota inicial</option>
+                  <option value="">Sin ordenar</option>
+                  <option value="precio-asc">Precio: menor a mayor</option>
+                  <option value="precio-desc">Precio: mayor a menor</option>
+                  <option value="anio-desc">Año: más nuevos primero</option>
                 </select>
                 <svg class="icon icon--md results__select-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
               </span>
@@ -312,355 +196,45 @@
           </div>
         </header>
 
-        <ul class="results__list" id="vehicle-list">
+        <!-- Las tarjetas las crea js/paginas/marketplace.js a partir de la plantilla del final. -->
+        <ul class="results__list" id="vehicle-list"></ul>
+        <p class="results__message" id="results-message" hidden></p>
+        <button class="btn btn--outline" id="results-retry" type="button" hidden>Reintentar</button>
+        <noscript><p class="results__message">Activa JavaScript en el navegador para ver los vehículos.</p></noscript>
+
+        <template id="vehicle-card-template">
           <li class="results__item">
             <article class="vehicle-card">
               <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="BMW X1 azul metalizado en estudio, vista de perfil"
-                  src="assets/img/marketplace/bmw-x1.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--dark"><svg class="icon icon--xs badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-view-in-ar"></use></svg>3D disponible</span></li>
-                  <li><span class="badge badge--info">Etiqueta ECO</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar BMW X1 sDrive18d en favoritos" data-favorite>
+                <img class="vehicle-card__image" loading="lazy" alt="">
+                <button class="vehicle-card__favorite" type="button" aria-pressed="false" data-favorite>
                   <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
                 </button>
-                <figcaption class="vehicle-card__provider">Arval Renting</figcaption>
               </figure>
               <div class="vehicle-card__body">
                 <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">BMW X1 sDrive18d</h3>
-                  <p class="vehicle-card__subtitle">SUV · Automático · Mild-Hybrid Diésel</p>
+                  <h3 class="vehicle-card__title" data-dato="nombre"></h3>
+                  <p class="vehicle-card__subtitle" data-dato="resumen"></p>
                 </header>
                 <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg>150 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Consumo</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-gas-station"></use></svg>4.9 L/100</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>540 L</dd></div>
+                <div class="vehicle-card__feature" data-opcional><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg><span data-dato="potencia"></span></dd></div>
+                <div class="vehicle-card__feature" data-opcional><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg><span data-dato="plazas"></span></dd></div>
+                <div class="vehicle-card__feature" data-opcional><dt class="u-visually-hidden">Kilometraje</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-route"></use></svg><span data-dato="kilometraje"></span></dd></div>
                 </dl>
                 <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-1-precio"><strong class="vehicle-card__amount">449 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-1-condiciones">36 meses · 15.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>Stock 48h</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-1-precio vehiculo-1-condiciones">Ver vehículo<span class="u-visually-hidden"> BMW X1 sDrive18d</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
+                  <p class="vehicle-card__price vehicle-card__price--highlight"><strong class="vehicle-card__amount" data-dato="precio"></strong><span class="vehicle-card__unit">/mes</span></p>
+                  <p class="vehicle-card__availability" data-dato="disponibilidad"></p>
+                  <p class="vehicle-card__terms" data-dato="duracion"></p>
+                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo">Ver vehículo<span class="u-visually-hidden"> <span data-dato="nombre"></span></span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
                 </footer>
               </div>
             </article>
           </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Tesla Model Y blanco perla en estudio, vista tres cuartos delantera"
-                  src="assets/img/marketplace/tesla-model-y.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--dark"><svg class="icon icon--xs badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-view-in-ar"></use></svg>3D disponible</span></li>
-                  <li><span class="badge badge--info">0 Emisiones</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="true"
-                  aria-label="Guardar Tesla Model Y Gran Autonomía en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">MAHARent Selection</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Tesla Model Y Gran Autonomía</h3>
-                  <p class="vehicle-card__subtitle">SUV Crossover · Tracción Integral AWD · 100% Eléctrico</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-bolt"></use></svg>514 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Autonomía</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-ev-station"></use></svg>533 km</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>854 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-2-precio"><strong class="vehicle-card__amount">520 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-2-condiciones">48 meses · 15.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-shipping"></use></svg>Entrega 7 días</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-2-precio vehiculo-2-condiciones">Ver vehículo<span class="u-visually-hidden"> Tesla Model Y Gran Autonomía</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Audi A4 Avant gris plata en estudio con fondo oscuro"
-                  src="assets/img/marketplace/audi-a4-avant.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--dark"><svg class="icon icon--xs badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-view-in-ar"></use></svg>3D disponible</span></li>
-                  <li><span class="badge badge--info">Etiqueta ECO</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar Audi A4 Avant 35 TDI S Line en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">LeasePlan</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Audi A4 Avant 35 TDI S Line</h3>
-                  <p class="vehicle-card__subtitle">Familiar · S tronic Automático · Híbrido Ligero</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg>163 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Consumo</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-gas-station"></use></svg>4.8 L/100</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>495 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-3-precio"><strong class="vehicle-card__amount">465 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-3-condiciones">36 meses · 20.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>Stock 48h</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-3-precio vehiculo-3-condiciones">Ver vehículo<span class="u-visually-hidden"> Audi A4 Avant 35 TDI S Line</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Cupra Formentor azul petróleo mate con detalles cobre en estudio oscuro"
-                  src="assets/img/marketplace/cupra-formentor.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--info">Etiqueta CERO</span></li>
-                  <li><span class="badge badge--warning">Híbrido Enchufable</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar Cupra Formentor 1.4 e-HYBRID en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">MAHARent Selection</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Cupra Formentor 1.4 e-HYBRID</h3>
-                  <p class="vehicle-card__subtitle">Crossover Deportivo · Automático DSG · PHEV</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg>204 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Autonomía eléctrica</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-ev-station"></use></svg>59 km</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>345 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-4-precio"><strong class="vehicle-card__amount">385 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-4-condiciones">48 meses · 10.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>Stock 48h</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-4-precio vehiculo-4-condiciones">Ver vehículo<span class="u-visually-hidden"> Cupra Formentor 1.4 e-HYBRID</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Mercedes-Benz EQA blanco polar sobre plataforma reflectante con luz azul"
-                  src="assets/img/marketplace/mercedes-eqa.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--info">0 Emisiones</span></li>
-                  <li><span class="badge badge--warning">Top Ventas</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar Mercedes-Benz EQA 250+ en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">Santander Consumer</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Mercedes-Benz EQA 250+</h3>
-                  <p class="vehicle-card__subtitle">SUV Compacto · Automático · 100% Eléctrico</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-bolt"></use></svg>190 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Autonomía</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-ev-station"></use></svg>530 km</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>340 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-5-precio"><strong class="vehicle-card__amount">495 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-5-condiciones">36 meses · 15.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-shipping"></use></svg>10 días</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-5-precio vehiculo-5-condiciones">Ver vehículo<span class="u-visually-hidden"> Mercedes-Benz EQA 250+</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Volkswagen ID.4 azul crepúsculo con techo negro bitono en estudio"
-                  src="assets/img/marketplace/volkswagen-id4.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--info">0 Emisiones</span></li>
-                  <li><span class="badge badge--warning">Entrega 48h</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar Volkswagen ID.4 Pro en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">Arval Renting</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Volkswagen ID.4 Pro</h3>
-                  <p class="vehicle-card__subtitle">SUV Eléctrico Familiar · Batería 77 kWh</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-bolt"></use></svg>286 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Autonomía</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-ev-station"></use></svg>543 km</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>543 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-6-precio"><strong class="vehicle-card__amount">430 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-6-condiciones">48 meses · 15.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>Stock 48h</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-6-precio vehiculo-6-condiciones">Ver vehículo<span class="u-visually-hidden"> Volkswagen ID.4 Pro</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Renault Austral E-Tech plata y negro mate, perfil lateral en estudio"
-                  src="assets/img/marketplace/renault-austral.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--info">Etiqueta ECO</span></li>
-                  <li><span class="badge badge--warning">Full Hybrid</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar Renault Austral E-Tech 200 en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">MAHARent Direct</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Renault Austral E-Tech 200</h3>
-                  <p class="vehicle-card__subtitle">SUV Familiar · Automático Multimodo · Híbrido Autorecargable</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg>200 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Consumo</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-gas-station"></use></svg>4.6 L/100</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>500 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-7-precio"><strong class="vehicle-card__amount">339 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-7-condiciones">48 meses · 10.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>Stock 48h</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-7-precio vehiculo-7-condiciones">Ver vehículo<span class="u-visually-hidden"> Renault Austral E-Tech 200</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Peugeot 3008 gris oscuro metalizado, vista tres cuartos delantera en estudio"
-                  src="assets/img/marketplace/peugeot-3008.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--info">Etiqueta ECO</span></li>
-                  <li><span class="badge badge--warning">Nuevo Diseño</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar Peugeot 3008 Hybrid 136 e-DCS6 GT en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">ALD Automotive</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Peugeot 3008 Hybrid 136 e-DCS6 GT</h3>
-                  <p class="vehicle-card__subtitle">Fastback SUV · Doble embrague 6 vel · Microhíbrido</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg>136 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Consumo</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-gas-station"></use></svg>5.5 L/100</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>5 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>520 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-8-precio"><strong class="vehicle-card__amount">369 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-8-condiciones">36 meses · 15.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>Stock 48h</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-8-precio vehiculo-8-condiciones">Ver vehículo<span class="u-visually-hidden"> Peugeot 3008 Hybrid 136 e-DCS6 GT</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-
-          <li class="results__item">
-            <article class="vehicle-card">
-              <figure class="vehicle-card__media">
-                <img class="vehicle-card__image" loading="lazy" alt="Mercedes-Benz Vito Tourer negro obsidiana en estudio amplio con suelo brillante"
-                  src="assets/img/marketplace/mercedes-vito-tourer.jpg">
-                <ul class="vehicle-card__badges">
-                  <li><span class="badge badge--dark">Especial Empresas</span></li>
-                  <li><span class="badge badge--warning">8-9 Asientos</span></li>
-                </ul>
-                <button class="vehicle-card__favorite" type="button" aria-pressed="false"
-                  aria-label="Guardar Mercedes-Benz Vito 116 CDI Tourer en favoritos" data-favorite>
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-                </button>
-                <figcaption class="vehicle-card__provider">MAHARent Flotas</figcaption>
-              </figure>
-              <div class="vehicle-card__body">
-                <header class="vehicle-card__header">
-                  <h3 class="vehicle-card__title">Mercedes-Benz Vito 116 CDI Tourer</h3>
-                  <p class="vehicle-card__subtitle">Monovolumen / Furgoneta · 9G-TRONIC Automático · Diésel</p>
-                </header>
-                <dl class="vehicle-card__features">
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Potencia</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg>163 CV</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Consumo</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-gas-station"></use></svg>7.2 L/100</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Plazas</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-airline-seat-recline-normal"></use></svg>8 Plazas</dd></div>
-                  <div class="vehicle-card__feature"><dt class="u-visually-hidden">Maletero</dt><dd class="vehicle-card__value"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg>990 L</dd></div>
-                </dl>
-                <footer class="vehicle-card__footer">
-                  <p class="vehicle-card__price vehicle-card__price--highlight" id="vehiculo-9-precio"><strong class="vehicle-card__amount">589 €</strong><span class="vehicle-card__unit">/mes + IVA</span></p>
-                  <span class="badge badge--info vehicle-card__down-payment">Sin entrada</span>
-                  <p class="vehicle-card__terms" id="vehiculo-9-condiciones">48 meses · 25.000 km/año</p>
-                  <p class="vehicle-card__availability"><svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>Stock 48h</p>
-                  <a class="btn btn--dark btn--full vehicle-card__cta" href="vehiculo" aria-describedby="vehiculo-9-precio vehiculo-9-condiciones">Ver vehículo<span class="u-visually-hidden"> Mercedes-Benz Vito 116 CDI Tourer</span><svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg></a>
-                </footer>
-              </div>
-            </article>
-          </li>
-        </ul>
-
-        <footer class="results__footer">
-          <p class="results__count">Mostrando <strong>1 - 9</strong> de <strong>24</strong> vehículos</p>
-          <nav class="pagination" aria-label="Paginación">
-            <ul class="pagination__list">
-              <li><span class="pagination__link pagination__link--disabled">
-                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-back"></use></svg>Anterior</span></li>
-              <li><a class="pagination__link pagination__link--current" href="marketplace" aria-current="page"><span class="u-visually-hidden">Página </span>1</a></li>
-              <li><a class="pagination__link" href="marketplace?pagina=2"><span class="u-visually-hidden">Página </span>2</a></li>
-              <li><a class="pagination__link" href="marketplace?pagina=3"><span class="u-visually-hidden">Página </span>3</a></li>
-              <li><span class="pagination__gap" aria-hidden="true">...</span></li>
-              <li><a class="pagination__link" href="marketplace?pagina=2">Siguiente<svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg></a></li>
-            </ul>
-          </nav>
-        </footer>
+        </template>
+        <template id="brand-option-template">
+          <li><label class="checkbox"><input class="checkbox__input" type="checkbox" name="marca"><span
+                class="checkbox__label" data-dato="marca"></span></label></li>
+        </template>
       </section>
     </div>
 
@@ -708,6 +282,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/paginas/marketplace.js"></script>
 </body>
 
 </html>
