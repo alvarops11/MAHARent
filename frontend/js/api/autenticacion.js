@@ -1,3 +1,4 @@
+// La renovación del token (/auth/refresh) no está aquí: la hace sola cliente.js.
 import { api } from './cliente.js';
 
 export function registrarCliente(datos) {
@@ -10,11 +11,6 @@ export function registrarEmpresa(datos) {
 
 export function iniciarSesion(credenciales) {
   return api.post('/auth/login', credenciales);
-}
-
-// Pide un token de acceso nuevo cuando el de 15 minutos ha caducado (T-14, apartado 5.2).
-export function renovarSesion() {
-  return api.post('/auth/refresh');
 }
 
 export function cerrarSesion() {

@@ -18,8 +18,38 @@ export class ErrorApi extends Error {
   }
 }
 
-// Devuelve los datos de la respuesta o lanza un ErrorApi.
+// Si varias peticiones reciben un 401 a la vez, todas esperan a la misma renovación.
+let renovacion = null;
+
+function renovarSesion() {
+  renovacion ??= enviar('POST', '/auth/refresh').finally(() => {
+    renovacion = null;
+  });
+  return renovacion;
+}
+
+// El token de acceso dura 15 minutos (T-14, apartado 5). Cuando caduca, la API responde 401:
+// se pide otro y se repite la petición una sola vez, sin que el usuario lo note.
 async function pedir(metodo, ruta, cuerpo) {
+  try {
+    return await enviar(metodo, ruta, cuerpo);
+  } catch (error) {
+    // En las rutas de /auth/ un 401 significa otra cosa, como una contraseña incorrecta.
+    if (error.status !== 401 || ruta.startsWith('/auth/')) throw error;
+
+    try {
+      await renovarSesion();
+    } catch (errorRenovacion) {
+      // Si falla la conexión o el servidor, la sesión puede seguir abierta: no se da por cerrada.
+      const { status } = errorRenovacion;
+      throw status === 0 || status >= 500 ? errorRenovacion : error;
+    }
+    return enviar(metodo, ruta, cuerpo);
+  }
+}
+
+// Devuelve los datos de la respuesta o lanza un ErrorApi.
+async function enviar(metodo, ruta, cuerpo) {
   // credentials: 'include' hace que el navegador envíe la cookie de la sesión.
   const opciones = { method: metodo, credentials: 'include' };
 

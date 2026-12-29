@@ -33,6 +33,10 @@
     @include respond-to('md') {
       flex-direction: row;
       align-items: center;
+      gap: $space-xs;
+    }
+
+    @include respond-to('lg') {
       gap: $space-sm;
     }
   }
@@ -46,6 +50,11 @@
     @include interactive($hover-color: $color-on-surface);
 
     @include respond-to('md') {
+      padding: 0.375rem $space-sm; // En tablet, para que quepa «Mi perfil»
+      white-space: nowrap;
+    }
+
+    @include respond-to('lg') {
       padding: 0.375rem $space-md;
     }
 

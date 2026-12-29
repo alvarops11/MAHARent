@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+// Perfiles de cliente y de empresa: una tarjeta con el formulario
+.profile {
+  padding: ($header-height + $space-xl) $space-md $space-xl;
+
+  &__notice {
+    color: $color-on-surface-variant;
+    text-align: center;
+    @include type('body-lg');
+  }
+
+  &__card {
+    @include card-surface($shadow: $shadow-card);
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: $space-lg;
+
+    @include respond-to('md') {
+      padding: $space-xl;
+    }
+  }
+
+  &__header {
+    margin-bottom: $space-lg;
+  }
+
+  &__title {
+    @include type('headline-md');
+  }
+
+  &__lead {
+    color: $color-on-surface-variant;
+    @include type('body-md');
+  }
+
+  &__login {
+    color: $color-secondary;
+    text-decoration: underline;
+    @include type('label-lg');
+  }
+}

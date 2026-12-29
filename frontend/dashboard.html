@@ -42,11 +42,21 @@
           <li><a class="nav__link" href="marketplace">Marketplace</a></li>
           <li><a class="nav__link nav__link--active" href="dashboard" aria-current="page">Empresas</a></li>
           <li><a class="nav__link" href="contacto">Contacto</a></li>
+          <!-- js/cabecera.js lo enseña solo a un cliente con la sesión iniciada. -->
+          <li data-nav-cliente hidden><a class="nav__link" href="mi-perfil">Mi perfil</a></li>
         </ul>
       </nav>
       <div class="header__actions">
-        <a class="header__link header__link--secondary" href="login">Iniciar sesión</a>
-        <a class="btn btn--dark" href="login">Registrarse</a>
+        <!-- js/cabecera.js enseña un bloque u otro según haya sesión o no. -->
+        <div class="header__session" data-cabecera-invitado>
+          <a class="header__link header__link--secondary" href="login">Iniciar sesión</a>
+          <a class="btn btn--dark" href="registro">Registrarse</a>
+        </div>
+        <div class="header__session" data-cabecera-usuario hidden>
+          <span class="header__user" data-usuario-nombre></span>
+          <a class="header__link header__link--secondary" href="dashboard" data-solo-empresa>Mi panel</a>
+          <button class="btn btn--dark" type="button" data-cerrar-sesion>Cerrar sesión</button>
+        </div>
         <button class="header__toggle" type="button" aria-controls="main-nav" aria-expanded="false"
           aria-label="Abrir menú" data-nav-toggle>
           <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-menu"></use></svg>
@@ -55,7 +65,11 @@
     </div>
   </header>
 
-  <div class="main dashboard" data-dashboard>
+  <!-- Se ve mientras se comprueba la sesión o si no se puede comprobar. -->
+  <p class="main dashboard__notice" id="panel-aviso" role="status">Comprobando la sesión…</p>
+
+  <!-- js/paginas/panel.js lo muestra solo a una empresa con la sesión iniciada. -->
+  <div class="main dashboard" data-dashboard hidden>
     <aside class="sidebar" aria-label="Panel de empresa">
       <nav class="side-section" aria-labelledby="sidebar-operations">
         <p class="side-section__title" id="sidebar-operations">Operaciones Flota</p>
@@ -113,7 +127,7 @@
             <button class="dropdown__toggle" type="button" aria-expanded="false" aria-controls="company-menu"
               data-dropdown-toggle>
               <svg class="icon icon--md dropdown__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-business"></use></svg>
-              <span data-company-name>Arval Fleet Services</span>
+              <span data-company-name data-empresa-nombre></span>
               <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
             </button>
             <ul class="dropdown__menu" id="company-menu" hidden>
@@ -196,15 +210,15 @@
                 <svg class="icon icon--md"><use href="assets/icons/sprite.svg#icon-person"></use></svg>
               </span>
               <span class="dropdown__who">
-                <span class="dropdown__name">Gestión Flota</span>
-                <span class="dropdown__role">Admin Corporativo</span>
+                <span class="dropdown__name" data-empresa-nombre></span>
+                <span class="dropdown__role">Empresa</span>
               </span>
               <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
             </button>
             <ul class="dropdown__menu dropdown__menu--end" id="profile-menu" hidden>
               <li class="dropdown__identity">
-                <strong class="dropdown__name">Gestión Flota</strong>
-                <span class="dropdown__email">admin@arval-fleet.com</span>
+                <strong class="dropdown__name" data-empresa-nombre></strong>
+                <span class="dropdown__email" data-usuario-email></span>
               </li>
               <li>
                 <button class="dropdown__item" type="button" data-toast="Accediendo a Facturación B2B...">
@@ -213,15 +227,15 @@
                 </button>
               </li>
               <li>
-                <button class="dropdown__item" type="button" data-toast="Ajustes de cuenta abiertos">
+                <a class="dropdown__item" href="perfil-empresa">
                   <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-manage-accounts"></use></svg>
-                  Ajustes de cuenta
-                </button>
+                  Perfil de empresa
+                </a>
               </li>
               <li class="dropdown__divider" aria-hidden="true"></li>
               <li>
                 <button class="dropdown__item dropdown__item--danger" type="button"
-                  data-toast="Sesión cerrada correctamente">
+                  data-cerrar-sesion>
                   <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-logout"></use></svg>
                   Cerrar sesión
                 </button>
@@ -233,7 +247,11 @@
 
       <section class="dashboard__welcome" aria-labelledby="welcome-title">
         <header class="dashboard__intro">
-          <h1 class="dashboard__title" id="welcome-title" data-greeting>Buenos días, Arval Mobility Fleet</h1>
+          <h1 class="dashboard__title" id="welcome-title" data-greeting>Hola, <span data-empresa-nombre></span></h1>
+          <!-- PROVISIONAL HASTA LA MAN-07 (#140): esta etiqueta es decorativa, como el resto de datos de
+               ejemplo del panel. Nadie ha verificado a la empresa y ni la T-09 ni la T-11 tienen ese dato.
+               En la MAN-07, si la API dice qué empresas están verificadas, se enseña solo a esas;
+               si no lo dice, se quita. La MAN-07 no se cierra con la etiqueta fija. -->
           <p class="badge badge--info dashboard__verified">
             <svg class="icon icon--sm icon--filled" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-verified"></use></svg>
             Cuenta B2B Verificada
@@ -990,6 +1008,8 @@
   <div class="toasts" role="status" aria-live="polite" data-toast-region></div>
 
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/cabecera.js"></script>
+  <script type="module" src="js/paginas/panel.js"></script>
 </body>
 
 </html>

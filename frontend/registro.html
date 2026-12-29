@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta | MAHARent</title>
+  <meta name="description" content="Crea tu cuenta de cliente o de empresa en MAHARent para solicitar vehículos en renting o publicar tu flota.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://maharent.vercel.app/registro">
+  <!-- Open Graph: vista previa al compartir el enlace en redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MAHARent">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Crear cuenta | MAHARent">
+  <meta property="og:description" content="Crea tu cuenta de cliente o de empresa en MAHARent para solicitar vehículos en renting o publicar tu flota.">
+  <meta property="og:url" content="https://maharent.vercel.app/registro">
+  <meta property="og:image" content="https://maharent.vercel.app/assets/img/brand/og-maharent.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo de MAHARent sobre fondo azul marino con el lema «Renting de vehículos por días, meses o años»">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__brand" href="./">
+        <img class="header__logo" alt="MAHARent Renting de Coches"
+          src="assets/img/brand/logo.svg">
+      </a>
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="./">Inicio</a></li>
+          <li><a class="nav__link" href="marketplace">Marketplace</a></li>
+          <li><a class="nav__link" href="dashboard">Empresas</a></li>
+          <li><a class="nav__link" href="contacto">Contacto</a></li>
+          <!-- js/cabecera.js lo enseña solo a un cliente con la sesión iniciada. -->
+          <li data-nav-cliente hidden><a class="nav__link" href="mi-perfil">Mi perfil</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <!-- js/cabecera.js enseña un bloque u otro según haya sesión o no. -->
+        <div class="header__session" data-cabecera-invitado>
+          <a class="header__link header__link--secondary" href="login">Iniciar sesión</a>
+          <a class="btn btn--dark" href="registro" aria-current="page">Registrarse</a>
+        </div>
+        <div class="header__session" data-cabecera-usuario hidden>
+          <span class="header__user" data-usuario-nombre></span>
+          <a class="header__link header__link--secondary" href="dashboard" data-solo-empresa>Mi panel</a>
+          <button class="btn btn--dark" type="button" data-cerrar-sesion>Cerrar sesión</button>
+        </div>
+        <button class="header__toggle" type="button" aria-controls="main-nav" aria-expanded="false"
+          aria-label="Abrir menú" data-nav-toggle>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main login" id="main-content" tabindex="-1">
+    <div class="login__card">
+      <aside class="login__brand" aria-label="Ventajas de MAHARent">
+        <header class="login__brand-header">
+          <figure class="login__logo">
+            <img class="login__logo-image" alt="MAHARent Renting de Coches"
+              src="assets/img/brand/logo.svg">
+          </figure>
+          <p class="login__eyebrow">Plataforma Next-Gen</p>
+          <p class="login__headline">
+            Todo el renting en un <span class="login__headline-accent">solo lugar.</span>
+          </p>
+          <p class="login__lead">
+            Plataforma líder en gestión integral, marketplace y flotas corporativas y para particulares.
+          </p>
+        </header>
+
+        <figure class="login__hero">
+          <img class="login__hero-image" src="assets/img/home/Mercedes-Benz-suv-3.webp"
+            alt="SUV Mercedes-Benz de la flota MAHARent" width="1200" height="800">
+          <p class="login__chip login__chip--top">
+            <svg class="icon icon--sm login__chip-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-verified"></use></svg>
+            100% Digital
+          </p>
+          <p class="login__chip login__chip--bottom">
+            <svg class="icon icon--sm login__chip-icon login__chip-icon--light" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-shield-lock"></use></svg>
+            Sin costes ocultos
+          </p>
+          <figcaption class="u-visually-hidden">Vehículo premium de la flota MAHARent</figcaption>
+        </figure>
+
+        <footer class="login__metrics">
+          <div class="login__metric">
+            <span class="avatar-group">
+              <span class="avatar avatar--sm avatar--accent avatar-group__item">+5k</span>
+              <span class="avatar avatar--sm avatar-group__item">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-electric-car"></use></svg>
+              </span>
+            </span>
+            <p>
+              <strong class="login__metric-title">+500 Vehículos</strong>
+              <span class="login__metric-subtitle">Disponibilidad inmediata</span>
+            </p>
+          </div>
+          <p class="login__metric login__metric--delivery">
+            <svg class="icon icon--md login__chip-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg>
+            Entrega en 48h
+          </p>
+        </footer>
+      </aside>
+
+      <div class="login__panel">
+        <div class="login__content">
+          <header>
+            <h1 class="login__title" id="login-title">Crea tu cuenta</h1>
+            <p class="login__subtitle">Elige el tipo de cuenta y rellena tus datos.</p>
+          </header>
+
+          <form class="form" id="register-form" method="post" data-api-form novalidate>
+            <fieldset class="form__group">
+              <legend class="field__label">Tipo de cuenta</legend>
+              <div class="form__row">
+                <label class="checkbox"><input class="checkbox__input" type="radio" name="tipo" value="cliente"
+                    checked><span class="checkbox__label">Cliente: quiero un vehículo</span></label>
+                <label class="checkbox"><input class="checkbox__input" type="radio" name="tipo" value="empresa"><span
+                    class="checkbox__label">Empresa: ofrezco vehículos</span></label>
+              </div>
+            </fieldset>
+
+            <!-- js/paginas/registro.js enseña y activa solo el grupo del tipo elegido. -->
+            <fieldset class="form__group form__row" data-tipo="cliente">
+              <legend class="u-visually-hidden">Datos personales</legend>
+              <div class="field">
+                <label class="field__label" for="register-name">Nombre</label>
+                <input class="field__control" id="register-name" name="nombre" type="text" autocomplete="given-name" required maxlength="80"
+                  aria-describedby="register-name-error"
+                  data-msg-required="Escribe tu nombre.">
+                <p class="field__error" id="register-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="register-surname">Apellidos</label>
+                <input class="field__control" id="register-surname" name="apellidos" type="text" autocomplete="family-name" required maxlength="120"
+                  aria-describedby="register-surname-error"
+                  data-msg-required="Escribe tus apellidos.">
+                <p class="field__error" id="register-surname-error" hidden></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__group form__row" data-tipo="empresa" hidden disabled>
+              <legend class="u-visually-hidden">Datos de la empresa</legend>
+              <div class="field">
+                <label class="field__label" for="register-company">Nombre comercial</label>
+                <input class="field__control" id="register-company" name="nombreComercial" type="text" autocomplete="organization" required maxlength="120"
+                  aria-describedby="register-company-error"
+                  data-msg-required="Escribe el nombre de la empresa.">
+                <p class="field__error" id="register-company-error" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="register-cif">CIF</label>
+                <input class="field__control" id="register-cif" name="cif" type="text" autocomplete="off" required maxlength="9" pattern="[A-HJNP-SUVWa-hjnp-suvw][0-9]{7}[0-9A-Ja-j]"
+                  aria-describedby="register-cif-error"
+                  data-msg-required="Escribe el CIF de la empresa."
+                  data-msg-format="El CIF no es válido. Escríbelo sin espacios, así: B12345678">
+                <p class="field__error" id="register-cif-error" hidden></p>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="field__label" for="register-email">Correo electrónico</label>
+              <input class="field__control" id="register-email" name="email" type="email" autocomplete="email" required
+                aria-describedby="register-email-error"
+                data-msg-required="Escribe tu correo electrónico."
+                data-msg-format="El correo no es válido. Escríbelo así: nombre@empresa.com">
+              <p class="field__error" id="register-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="register-phone">Teléfono (opcional)</label>
+              <input class="field__control" id="register-phone" name="telefono" type="tel" autocomplete="tel" pattern="\+?[0-9 ]{9,15}"
+                aria-describedby="register-phone-error"
+                data-msg-format="El teléfono no es válido. Escríbelo así: 600 000 000">
+              <p class="field__error" id="register-phone-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="register-password">Contraseña</label>
+              <div class="field__wrapper">
+                <input class="field__control field__control--icon-end" id="register-password" name="password"
+                  type="password" autocomplete="new-password" required pattern=".{8,}"
+                  aria-describedby="register-password-hint register-password-error"
+                  data-msg-required="Escribe una contraseña."
+                  data-msg-format="La contraseña debe tener al menos 8 caracteres.">
+                <button class="field__action" type="button" aria-label="Mostrar contraseña"
+                  data-toggle-password="register-password">
+                  <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-visibility"></use></svg>
+                </button>
+              </div>
+              <p class="field__hint" id="register-password-hint">Al menos 8 caracteres.</p>
+              <p class="field__error" id="register-password-error" hidden></p>
+            </div>
+
+            <button class="btn btn--cta btn--lg btn--full" type="submit">
+              Crear cuenta
+              <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>
+            </button>
+
+            <p class="form__status" role="alert" data-form-status hidden></p>
+          </form>
+
+          <footer class="login__footer">
+            <p class="login__signup">
+              ¿Ya tienes una cuenta?
+              <a class="login__signup-link" href="login">
+                Inicia sesión
+                <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-chevron-right"></use></svg>
+              </a>
+            </p>
+            <p class="badge login__secure">
+              <svg class="icon icon--xs badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-verified-user"></use></svg>
+              Conexión encriptada SSL de 256 bits · MAHARent Security
+            </p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__brand">
+        <span class="footer__name">MAHARent</span>
+        <span class="footer__tagline">· Renting Inteligente</span>
+      </p>
+      <nav aria-label="Enlaces del pie de página">
+        <ul class="footer__list">
+          <li><a class="footer__link" href="marketplace">Marketplace</a></li>
+          <li><a class="footer__link" href="dashboard">Empresas</a></li>
+          <li><a class="footer__link" href="contacto">Contacto</a></li>
+          <li><a class="footer__link" href="#">Términos y condiciones</a></li>
+          <li><a class="footer__link" href="#">Política de privacidad</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© 2026 MAHARent. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/cabecera.js"></script>
+  <script type="module" src="js/paginas/registro.js"></script>
+</body>
+
+</html>
