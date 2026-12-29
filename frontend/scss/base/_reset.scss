@@ -9,6 +9,11 @@
   padding: 0;
 }
 
+// El atributo hidden oculta siempre, aunque la clase del elemento cambie su display.
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   // Deja libre el alto de la cabecera fija: así no tapa el elemento con el foco (WCAG 2.4.11).

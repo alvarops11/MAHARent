@@ -4,15 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BMW X1 sDrive18d en renting desde 449 €/mes | MAHARent</title>
-  <meta name="description" content="BMW X1 sDrive18d en renting desde 449 €/mes: SUV automático Mild-Hybrid diésel de 5 plazas. Consulta fotos, visor 3D, condiciones y solicita tu renting.">
+  <title>Ficha del vehículo | MAHARent</title>
+  <meta name="description" content="Consulta las fotos, las características, la cuota mensual y las condiciones de renting de este vehículo en MAHARent.">
   <link rel="canonical" href="https://maharent.vercel.app/vehiculo">
   <!-- Open Graph: vista previa al compartir el enlace en redes sociales -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MAHARent">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="BMW X1 sDrive18d en renting desde 449 €/mes | MAHARent">
-  <meta property="og:description" content="BMW X1 sDrive18d en renting desde 449 €/mes: SUV automático Mild-Hybrid diésel de 5 plazas. Consulta fotos, visor 3D, condiciones y solicita tu renting.">
+  <meta property="og:title" content="Ficha del vehículo | MAHARent">
+  <meta property="og:description" content="Consulta las fotos, las características, la cuota mensual y las condiciones de renting de este vehículo en MAHARent.">
   <meta property="og:url" content="https://maharent.vercel.app/vehiculo">
   <meta property="og:image" content="https://maharent.vercel.app/assets/img/brand/og-maharent.jpg">
   <meta property="og:image:width" content="1200">
@@ -69,27 +69,30 @@
             <a class="breadcrumb__link" href="marketplace">Vehículos</a>
           </li>
           <li class="breadcrumb__item">
-            <span class="breadcrumb__current" aria-current="page">BMW X1</span>
+            <span class="breadcrumb__current" id="breadcrumb-current" aria-current="page">Ficha del vehículo</span>
           </li>
         </ol>
       </nav>
       <div class="vehicle__actions">
-        <p class="badge">
-          <span class="live-dot" aria-hidden="true"></span>
-          Stock verificado en tiempo real
-        </p>
         <button class="vehicle__share" type="button" aria-label="Compartir ficha">
           <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-share"></use></svg>
         </button>
       </div>
     </header>
 
+    <!-- Se ve mientras carga el vehículo o si no se puede cargar. -->
+    <section class="vehicle__status" id="vehicle-status" aria-label="Estado de la ficha">
+      <h1 class="u-visually-hidden">Ficha del vehículo</h1>
+      <p id="vehicle-message" role="status">Cargando vehículo…</p>
+      <button class="btn btn--outline" id="vehicle-retry" type="button" hidden>Reintentar</button>
+      <noscript><p>Activa JavaScript en el navegador para ver el vehículo.</p></noscript>
+    </section>
+
+    <!-- js/paginas/vehiculo.js rellena los data-dato con la respuesta de la API y la muestra. -->
+    <div class="vehicle__content" id="vehicle-content" hidden>
     <div class="grid vehicle__layout">
       <section class="grid__item grid__item--lg-span-7 gallery" aria-label="Galería de fotos del vehículo" data-gallery>
         <figure class="gallery__stage">
-          <img class="gallery__image" data-gallery-image
-            alt="BMW X1 sDrive18d en azul metalizado oscuro, vista tres cuartos en un estudio fotográfico minimalista con reflejos suaves en el suelo"
-            src="assets/img/vehiculo/bmw-x1-principal.jpg">
           <ul class="gallery__pills">
             <li>
               <button class="gallery__pill gallery__pill--action" type="button" data-scroll-to="vehicle-3d">
@@ -97,135 +100,50 @@
                 3D disponible
               </button>
             </li>
-            <li class="gallery__pill gallery__pill--eco">
-              <svg class="icon icon--sm gallery__pill-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-eco"></use></svg>
-              Etiqueta ECO
-            </li>
           </ul>
           <p class="gallery__counter" aria-live="polite">
             <svg class="icon icon--sm" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-photo-library"></use></svg>
-            <span data-gallery-counter>1 / 5 fotos</span>
+            <span data-gallery-counter></span>
           </p>
-          <figcaption class="u-visually-hidden">BMW X1 sDrive18d, fotografía principal</figcaption>
         </figure>
 
-        <ul class="gallery__thumbs">
+        <ul class="gallery__thumbs"></ul>
+        <template id="gallery-thumb-template">
           <li>
-            <button class="gallery__thumb gallery__thumb--active" type="button" aria-label="Ver foto 1 de 5: vista frontal en tres cuartos"
-              aria-pressed="true" data-gallery-thumb
-              data-gallery-src="assets/img/vehiculo/bmw-x1-principal.jpg"
-              data-gallery-alt="BMW X1 sDrive18d en azul metalizado oscuro, vista tres cuartos en un estudio fotográfico minimalista con reflejos suaves en el suelo">
-              <img class="gallery__thumb-image"
-                alt="Perfil frontal en tres cuartos del BMW X1 sDrive18d en azul imperial metalizado"
-                src="assets/img/vehiculo/bmw-x1-frontal.jpg"
-                loading="lazy">
+            <button class="gallery__thumb" type="button" data-gallery-thumb>
+              <img class="gallery__thumb-image" alt="" loading="lazy">
             </button>
           </li>
-          <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 2 de 5: parrilla y faros LED" aria-pressed="false"
-              data-gallery-thumb>
-              <img class="gallery__thumb-image"
-                alt="Detalle frontal de la parrilla doble y los faros LED adaptativos del BMW X1"
-                src="assets/img/vehiculo/bmw-x1-parrilla.jpg"
-                loading="lazy">
-            </button>
-          </li>
-          <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 3 de 5: parte trasera" aria-pressed="false"
-              data-gallery-thumb>
-              <img class="gallery__thumb-image"
-                alt="Vista trasera aerodinámica del BMW X1 con pilotos modernos y paragolpes xLine"
-                src="assets/img/vehiculo/bmw-x1-trasera.jpg"
-                loading="lazy">
-            </button>
-          </li>
-          <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 4 de 5: puesto de conducción" aria-pressed="false"
-              data-gallery-thumb>
-              <img class="gallery__thumb-image"
-                alt="Puesto de conducción del BMW X1 con doble pantalla BMW Curved Display e iluminación ambiental azul"
-                src="assets/img/vehiculo/bmw-x1-interior.jpg"
-                loading="lazy">
-            </button>
-          </li>
-          <li>
-            <button class="gallery__thumb" type="button" aria-label="Ver foto 5 de 5: llantas de 18 pulgadas" aria-pressed="false"
-              data-gallery-thumb>
-              <img class="gallery__thumb-image"
-                alt="Detalle de las llantas de aleación de 18 pulgadas con neumáticos Michelin del BMW X1"
-                src="assets/img/vehiculo/bmw-x1-llantas.jpg"
-                loading="lazy">
-            </button>
-          </li>
-        </ul>
-
-        <ul class="trust">
-          <li class="trust__item">
-            <svg class="icon icon--lg trust__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-verified"></use></svg>
-            <p class="trust__body">
-              <strong class="trust__title">Inspección de 150 puntos</strong>
-              <span class="trust__text">Certificación técnica oficial</span>
-            </p>
-          </li>
-          <li class="trust__item">
-            <svg class="icon icon--lg trust__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-auto-awesome"></use></svg>
-            <p class="trust__body">
-              <strong class="trust__title">Vehículo a estrenar</strong>
-              <span class="trust__text">0 km garantizado de fábrica</span>
-            </p>
-          </li>
-          <li class="trust__item">
-            <svg class="icon icon--lg trust__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-shipping"></use></svg>
-            <p class="trust__body">
-              <strong class="trust__title">Entrega rápida</strong>
-              <span class="trust__text">En concesionario o domicilio</span>
-            </p>
-          </li>
-        </ul>
+        </template>
       </section>
 
       <div class="grid__item grid__item--lg-span-5 vehicle-detail">
         <header class="vehicle-detail__header">
-          <div class="vehicle-detail__meta">
-            <p class="vehicle-detail__eyebrow">Renting Todo Incluido</p>
-            <p class="vehicle-detail__rating">
-              <svg class="icon icon--md icon--filled vehicle-detail__rating-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-star"></use></svg>
-              <strong>4.9</strong>
-              <span class="vehicle-detail__rating-count">(128 opiniones)</span>
-            </p>
-          </div>
-          <h1 class="vehicle-detail__title" id="vehicle-title">BMW X1 sDrive18d</h1>
-          <p class="vehicle-detail__subtitle">SUV · Automático Steptronic · Mild-Hybrid Diésel · Acabado xLine</p>
+          <p class="vehicle-detail__eyebrow">Renting Todo Incluido</p>
+          <h1 class="vehicle-detail__title" id="vehicle-title" data-dato="nombre">Vehículo</h1>
+          <p class="vehicle-detail__subtitle" data-dato="resumen"></p>
         </header>
 
-        <p class="vehicle-detail__provider">
-          <svg class="icon icon--md vehicle-detail__provider-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-shield"></use></svg>
-          <span>
-            <strong class="vehicle-detail__provider-name">Gestionado por Arval Renting &amp; MAHARent Selection</strong>
-            <span class="vehicle-detail__provider-note">Contrato corporativo y particular con soporte prioritario</span>
-          </span>
-        </p>
-
         <dl class="specs">
-          <div class="specs__item">
+          <div class="specs__item" data-opcional>
             <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-group"></use></svg><span class="specs__label">Capacidad</span></dt>
-            <dd class="specs__value">5 plazas</dd>
+            <dd class="specs__value" data-dato="plazas"></dd>
           </div>
-          <div class="specs__item">
-            <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-shift"></use></svg><span class="specs__label">7 vel.</span></dt>
-            <dd class="specs__value">Automático</dd>
+          <div class="specs__item" data-opcional>
+            <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-shift"></use></svg><span class="specs__label">Cambio</span></dt>
+            <dd class="specs__value" data-dato="transmision"></dd>
           </div>
-          <div class="specs__item">
-            <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-energy-savings-leaf"></use></svg><span class="specs__label">Diésel</span></dt>
-            <dd class="specs__value">MHEV ECO</dd>
+          <div class="specs__item" data-opcional>
+            <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-local-gas-station"></use></svg><span class="specs__label">Combustible</span></dt>
+            <dd class="specs__value" data-dato="combustible"></dd>
           </div>
-          <div class="specs__item">
+          <div class="specs__item" data-opcional>
             <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-speed"></use></svg><span class="specs__label">Potencia</span></dt>
-            <dd class="specs__value">150 CV</dd>
+            <dd class="specs__value" data-dato="potencia"></dd>
           </div>
-          <div class="specs__item">
-            <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-luggage"></use></svg><span class="specs__label">Maletero</span></dt>
-            <dd class="specs__value">540 L</dd>
+          <div class="specs__item" data-opcional>
+            <dt class="specs__term"><svg class="icon icon--lg specs__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-route"></use></svg><span class="specs__label">Kilometraje</span></dt>
+            <dd class="specs__value" data-dato="kilometraje"></dd>
           </div>
         </dl>
 
@@ -233,26 +151,19 @@
           <header class="booking__header">
             <p class="booking__label">Cuota de renting mensual</p>
             <p class="booking__price" id="vehicle-price">
-              <strong class="booking__amount">449&nbsp;€</strong>
+              <strong class="booking__amount" data-dato="precio"></strong>
               <span class="booking__period">/ mes</span>
-            </p>
-            <p class="booking__note">
-              + IVA para empresas y autónomos · Cuota con IVA incluido disponible para particulares
             </p>
           </header>
 
           <ul class="booking__tags">
             <li class="badge booking__tag">
               <svg class="icon icon--sm badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-calendar-today"></use></svg>
-              36 meses
+              <span data-dato="duracion"></span>
             </li>
             <li class="badge booking__tag">
-              <svg class="icon icon--sm badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-payments"></use></svg>
-              Sin entrada inicial (0 €)
-            </li>
-            <li class="badge badge--warning booking__tag booking__tag--warm">
-              <svg class="icon icon--sm badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-bolt"></use></svg>
-              Entrega inmediata en 48-72h
+              <svg class="icon icon--sm badge__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-inventory-2"></use></svg>
+              <span data-dato="disponibilidad"></span>
             </li>
           </ul>
 
@@ -278,14 +189,13 @@
           </section>
 
           <form class="booking__form" action="#" method="post" data-demo-form>
-            <button class="btn btn--cta btn--lg booking__submit" type="submit" aria-describedby="vehicle-title vehicle-price" data-request-cta
-              data-request-message="Solicitud iniciada para el BMW X1 sDrive18d. Un asesor comercial de MAHARent se pondrá en contacto contigo en breve para verificar viabilidad.">
+            <button class="btn btn--cta btn--lg booking__submit" type="submit" aria-describedby="vehicle-title vehicle-price" data-request-cta>
               Solicitar renting
               <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>
             </button>
-            <button class="btn booking__favorite" type="button" aria-pressed="true" data-fav-toggle>
+            <button class="btn booking__favorite" type="button" aria-pressed="false" data-fav-toggle>
               <svg class="icon icon--md booking__favorite-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
-              <span data-fav-label>En favoritos</span>
+              <span data-fav-label>Añadir a favoritos</span>
             </button>
           </form>
 
@@ -307,64 +217,12 @@
       </div>
     </div>
 
-    <section class="about" aria-labelledby="about-title">
+    <section class="about" aria-labelledby="about-title" data-opcional>
       <header class="about__header">
         <p class="about__eyebrow">Detalles &amp; Experiencia</p>
         <h2 class="about__title" id="about-title">Sobre este vehículo</h2>
       </header>
-      <div class="about__body">
-        <div class="about__narrative">
-          <p>
-            El nuevo <strong class="about__strong">BMW X1 sDrive18d xLine</strong> redefine la versatilidad de los SUV
-            compactos de alta gama. Su diseño exterior proyecta un porte atlético e imponente gracias a su parrilla
-            doble frontal ensanchada, pasos de rueda esculpidos y elegantes inserciones en aluminio satinado propias
-            del acabado xLine.
-          </p>
-          <p>
-            En su interior, destaca el innovador puesto de conducción <strong class="about__strong">BMW Curved
-              Display</strong>, que fusiona el cuadro de instrumentos digital de 10.25 pulgadas con la pantalla de
-            control táctil de 10.7 pulgadas bajo un mismo cristal de alta definición continuo, eliminando botones
-            superfluos mediante control por voz inteligente.
-          </p>
-          <p>
-            Su propulsión Mild-Hybrid de 48V optimiza la respuesta del bloque turbodiésel de 150 CV, permitiendo un
-            consumo homologado extraordinario de tan solo <strong class="about__strong">4,9 L/100 km</strong> con
-            acceso total a las zonas de bajas emisiones metropolitanas mediante el distintivo medioambiental ECO.
-          </p>
-        </div>
-        <aside class="about__highlights" aria-labelledby="equipment-title">
-          <h3 class="about__highlights-title" id="equipment-title">
-            <svg class="icon icon--lg about__highlights-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-tune"></use></svg>
-            Equipamiento destacado incluido
-          </h3>
-          <ul class="checklist">
-            <li class="checklist__item">
-              <svg class="icon icon--md checklist__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>
-              Faros LED adaptativos con asistente de luz de carretera automática
-            </li>
-            <li class="checklist__item">
-              <svg class="icon icon--md checklist__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>
-              BMW Live Cockpit Plus con navegación en la nube y Apple CarPlay / Android Auto
-            </li>
-            <li class="checklist__item">
-              <svg class="icon icon--md checklist__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>
-              Parking Assistant con sensores perimetrales y cámara de visión trasera
-            </li>
-            <li class="checklist__item">
-              <svg class="icon icon--md checklist__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>
-              Climatizador automático bizona con toberas de ventilación en fila trasera
-            </li>
-            <li class="checklist__item">
-              <svg class="icon icon--md checklist__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>
-              Portón del maletero con accionamiento eléctrico manos libres
-            </li>
-            <li class="checklist__item">
-              <svg class="icon icon--md checklist__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check-circle"></use></svg>
-              Llantas de aleación ligera BMW de 18 pulgadas radios en V con acabado bicolor
-            </li>
-          </ul>
-        </aside>
-      </div>
+      <p class="about__narrative" data-dato="descripcion"></p>
     </section>
 
     <section class="conditions" aria-labelledby="conditions-title">
@@ -378,32 +236,20 @@
         <li class="condition-card">
           <p class="condition-card__label">Cuota mensual</p>
           <svg class="icon icon--lg condition-card__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-price-check"></use></svg>
-          <p class="condition-card__value condition-card__value--price">449 €</p>
+          <p class="condition-card__value condition-card__value--price" data-dato="precio"></p>
           <p class="condition-card__text">Precio congelado durante todo el contrato de renting.</p>
         </li>
         <li class="condition-card">
           <p class="condition-card__label">Plazo contractual</p>
           <svg class="icon icon--lg condition-card__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-calendar-month"></use></svg>
-          <p class="condition-card__value">36 meses</p>
+          <p class="condition-card__value" data-dato="duracion"></p>
           <p class="condition-card__text">Opción ampliable o cambio de modelo al finalizar.</p>
         </li>
         <li class="condition-card">
           <p class="condition-card__label">Disponibilidad</p>
           <svg class="icon icon--lg condition-card__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-inventory-2"></use></svg>
-          <p class="condition-card__value condition-card__value--success">Inmediata</p>
-          <p class="condition-card__text">Entrega garantizada de 48 a 72 horas hábiles.</p>
-        </li>
-        <li class="condition-card">
-          <p class="condition-card__label">Kilometraje</p>
-          <svg class="icon icon--lg condition-card__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-route"></use></svg>
-          <p class="condition-card__value">10.000 km</p>
-          <p class="condition-card__text">Ajustable a medida hasta 30.000 km/año según necesidad.</p>
-        </li>
-        <li class="condition-card condition-card--wide">
-          <p class="condition-card__label">Pago inicial</p>
-          <svg class="icon icon--lg condition-card__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-credit-card-off"></use></svg>
-          <p class="condition-card__value">0 € Entrada</p>
-          <p class="condition-card__text">Sin desembolso previo, 100% financiado en la cuota.</p>
+          <p class="condition-card__value condition-card__value--success" data-dato="disponibilidad"></p>
+          <p class="condition-card__text">Estado actual del vehículo en la plataforma.</p>
         </li>
       </ul>
 
@@ -418,7 +264,7 @@
           <li class="included__item">
             <svg class="icon icon--md included__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-build"></use></svg>
             <h4 class="included__name">Mantenimiento oficial integral</h4>
-            <p class="included__text">Revisiones periódicas y piezas originales en la red de talleres certificados BMW.
+            <p class="included__text">Revisiones periódicas y piezas originales en la red de talleres oficiales.
             </p>
           </li>
           <li class="included__item">
@@ -453,7 +299,7 @@
         <hgroup class="viewer__heading">
           <p class="viewer__eyebrow">Visualizador Virtual</p>
           <h2 class="viewer__title" id="viewer-title">Explora el vehículo en 3D</h2>
-          <p class="viewer__lead">Arrastra el modelo para girarlo y usa los controles para cambiar la perspectiva.</p>
+          <p class="viewer__lead">Modelo de ejemplo: no es el vehículo de esta ficha. Arrástralo para girarlo y usa los controles.</p>
         </hgroup>
         <p class="badge">
           <span class="live-dot live-dot--static" aria-hidden="true"></span>
@@ -464,7 +310,7 @@
       <figure class="viewer__stage" data-viewer-stage>
         <model-viewer class="viewer__model" data-viewer-model src="assets/3d/car.glb"
           poster="assets/img/vehiculo/bmw-x1-render-3d.jpg"
-          alt="Modelo 3D interactivo del BMW X1"
+          alt="Modelo 3D interactivo de ejemplo"
           a11y='{"interaction-prompt": "Usa las flechas del teclado, el ratón o el dedo para girarlo.", "upper-front": "Vista frontal desde arriba", "upper-right": "Vista del lado derecho desde arriba", "upper-back": "Vista trasera desde arriba", "upper-left": "Vista del lado izquierdo desde arriba", "front": "Vista frontal", "right": "Vista del lado derecho", "back": "Vista trasera", "left": "Vista del lado izquierdo", "lower-front": "Vista frontal desde abajo", "lower-right": "Vista del lado derecho desde abajo", "lower-back": "Vista trasera desde abajo", "lower-left": "Vista del lado izquierdo desde abajo"}'
           camera-controls touch-action="pan-y"
           interaction-prompt="auto" camera-orbit="0deg 70deg 105%"
@@ -513,27 +359,22 @@
         <p class="request__eyebrow">Atención Exclusiva MAHARent</p>
         <h2 class="request__title" id="request-title">¿Te interesa este vehículo?</h2>
         <p class="request__text">
-          Solicita información y comienza el proceso de renting de tu BMW X1 sin ningún coste ni permanencia. Nuestros
+          Solicita información y comienza el proceso de renting de este vehículo sin ningún coste ni permanencia. Nuestros
           asesores especializados evaluarán tu viabilidad en menos de 15 minutos.
         </p>
         <ul class="request__chips">
           <li class="request__chip">
             <svg class="icon icon--sm request__chip-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check"></use></svg>
-            Cuota fija: 449 €/mes
+            <span>Cuota fija: <span data-dato="precio"></span>/mes</span>
           </li>
           <li class="request__chip">
             <svg class="icon icon--sm request__chip-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check"></use></svg>
-            0 € Entrada
-          </li>
-          <li class="request__chip">
-            <svg class="icon icon--sm request__chip-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-check"></use></svg>
-            Entrega en 48-72h
+            <span data-dato="duracion"></span>
           </li>
         </ul>
       </header>
       <div class="request__actions">
-        <button class="btn btn--cta btn--lg request__cta" type="button" aria-describedby="vehicle-title vehicle-price" data-request-cta
-          data-request-message="Solicitud iniciada para el BMW X1 sDrive18d. Un asesor comercial de MAHARent se pondrá en contacto contigo en breve para verificar viabilidad.">
+        <button class="btn btn--cta btn--lg request__cta" type="button" aria-describedby="vehicle-title vehicle-price" data-request-cta>
           Solicitar renting ahora
           <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>
         </button>
@@ -543,6 +384,7 @@
         </a>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -565,6 +407,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/paginas/vehiculo.js"></script>
 </body>
 
 </html>

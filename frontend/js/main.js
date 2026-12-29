@@ -142,29 +142,29 @@
     });
   });
 
-  // Detalle de vehículo: galería con miniaturas <button data-gallery-thumb> y contador
+  // Detalle de vehículo: galería con miniaturas <button data-gallery-thumb> y contador.
+  // El clic se escucha en la galería porque las miniaturas se crean al llegar los datos.
   document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
-    const image = gallery.querySelector('[data-gallery-image]');
-    const counter = gallery.querySelector('[data-gallery-counter]');
-    const thumbs = Array.from(gallery.querySelectorAll('[data-gallery-thumb]'));
-    if (!image) return;
+    gallery.addEventListener('click', function (event) {
+      const thumb = event.target.closest('[data-gallery-thumb]');
+      if (!thumb) return;
+      const image = gallery.querySelector('[data-gallery-image]');
+      const counter = gallery.querySelector('[data-gallery-counter]');
+      const thumbs = Array.from(gallery.querySelectorAll('[data-gallery-thumb]'));
+      const thumbImage = thumb.querySelector('img');
 
-    thumbs.forEach(function (thumb, index) {
-      thumb.addEventListener('click', function () {
-        const thumbImage = thumb.querySelector('img');
-        thumbs.forEach(function (other) {
-          const active = other === thumb;
-          other.classList.toggle('gallery__thumb--active', active);
-          other.setAttribute('aria-pressed', String(active));
-        });
-        if (counter) counter.textContent = (index + 1) + ' / ' + thumbs.length + ' fotos';
-        image.classList.add('gallery__image--busy');
-        image.src = thumb.dataset.gallerySrc || thumbImage.src;
-        image.alt = thumb.dataset.galleryAlt || thumbImage.alt;
-        setTimeout(function () {
-          image.classList.remove('gallery__image--busy');
-        }, 150);
+      thumbs.forEach(function (other) {
+        const active = other === thumb;
+        other.classList.toggle('gallery__thumb--active', active);
+        other.setAttribute('aria-pressed', String(active));
       });
+      if (counter) counter.textContent = (thumbs.indexOf(thumb) + 1) + ' / ' + thumbs.length + ' fotos';
+      image.classList.add('gallery__image--busy');
+      image.src = thumb.dataset.gallerySrc || thumbImage.src;
+      image.alt = thumb.dataset.galleryAlt || thumbImage.alt;
+      setTimeout(function () {
+        image.classList.remove('gallery__image--busy');
+      }, 150);
     });
   });
 
@@ -259,21 +259,24 @@
     });
   });
 
-  // Marketplace: favorito en tarjeta <button data-favorite aria-pressed>
-  document.querySelectorAll('[data-favorite]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-    });
+  // Marketplace: favorito en tarjeta <button data-favorite aria-pressed>. El clic se escucha
+  // en el documento porque las tarjetas se crean al llegar los datos de la API.
+  document.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-favorite]');
+    if (!button) return;
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
   });
 
   // Marketplace: valor de un rango en un <output>: <input type="range" data-range-output="id" data-range-template="Hasta {value} €">
+  // Con data-range-max-text, en el máximo se muestra ese texto en lugar del valor.
   document.querySelectorAll('[data-range-output]').forEach(function (range) {
     const output = document.getElementById(range.dataset.rangeOutput);
     if (!output) return;
     const template = range.dataset.rangeTemplate || '{value}';
 
     function sync() {
-      const texto = template.replace('{value}', range.value);
+      const enMaximo = range.value === range.max && range.dataset.rangeMaxText;
+      const texto = enMaximo ? range.dataset.rangeMaxText : template.replace('{value}', range.value);
       output.textContent = texto;
       range.setAttribute('aria-valuetext', texto);
     }
@@ -291,24 +294,6 @@
       const open = body.classList.toggle('filters__body--open');
       button.setAttribute('aria-expanded', String(open));
       button.setAttribute('aria-label', open ? 'Ocultar filtros' : 'Mostrar filtros');
-    });
-  });
-
-  // Marketplace: chips de selección única <ul data-chip-group> y sugerencias <button data-fill-input="id-input">
-  document.querySelectorAll('[data-chip-group] .chip').forEach(function (chip, _index, chips) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (other) {
-        other.setAttribute('aria-pressed', String(other === chip));
-      });
-    });
-  });
-
-  document.querySelectorAll('[data-fill-input]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      const input = document.getElementById(button.dataset.fillInput);
-      if (!input) return;
-      input.value = button.textContent.trim().replace(/\s+/g, ' ');
-      input.focus();
     });
   });
 

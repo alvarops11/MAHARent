@@ -573,6 +573,13 @@
     display: flex;
   }
 
+  // Listado vacío o error al cargar
+  &__message {
+    margin-bottom: $space-md;
+    color: $color-on-surface-variant;
+    @include type('body-lg');
+  }
+
   &__footer {
     display: flex;
     flex-direction: column;
@@ -721,7 +728,7 @@
 
   &__features {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: $space-xs;
     padding: $space-xs;
     background-color: $color-surface-container-low;
@@ -755,6 +762,7 @@
   }
 
   &__price {
+    grid-column: 1 / -1;
     margin-top: 0;
   }
 
