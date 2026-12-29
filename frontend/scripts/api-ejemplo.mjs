@@ -62,7 +62,7 @@ const empresas = [
   { id: 'empresa-1', nombreComercial: 'Rent Sur (ejemplo)', cif: 'B00000000', telefono: '954000000' },
 ];
 const usuarios = [
-  { id: 'usuario-1', email: 'cliente@example.com', password: 'ejemplo-cliente', rol: 'cliente', nombre: 'Lucía' },
+  { id: 'usuario-1', email: 'cliente@example.com', password: 'ejemplo-cliente', rol: 'cliente', nombre: 'Lucía', apellidos: 'Martín Ruiz' },
   { id: 'usuario-2', email: 'empresa@example.com', password: 'ejemplo-empresa', rol: 'empresa', empresaId: 'empresa-1' },
 ];
 
@@ -95,6 +95,15 @@ async function leerJson(peticion) {
   let texto = '';
   for await (const trozo of peticion) texto += trozo;
   return JSON.parse(texto || '{}');
+}
+
+// PATCH: cambia solo los campos permitidos. El rol, el correo o el CIF se rechazan (ALV-02, #129).
+// Un campo opcional se vacía enviando null.
+function modificar(recurso, cambios, permitidos) {
+  const ajeno = Object.keys(cambios).find((campo) => !permitidos.includes(campo));
+  if (ajeno) return { field: ajeno, message: 'Este campo no se puede modificar.' };
+  Object.assign(recurso, cambios);
+  return null;
 }
 
 const sinPassword = ({ password, ...usuario }) => usuario;
@@ -164,13 +173,14 @@ createServer(async (peticion, respuesta) => {
         fallo(409, 'CONFLICT', 'Ya existe una cuenta con ese CIF.');
       } else {
         // El rol lo decide la ruta, nunca los datos enviados (T-14, apartado 4.1).
-        const cuenta = { id: randomUUID(), email, password: datos.password, telefono: datos.telefono };
+        const cuenta = { id: randomUUID(), email, password: datos.password };
         if (pathname.endsWith('/company')) {
-          const empresa = { id: randomUUID(), nombreComercial: datos.nombreComercial, cif };
+          const { nombreComercial, telefono } = datos;
+          const empresa = { id: randomUUID(), nombreComercial, cif, telefono };
           empresas.push(empresa);
           Object.assign(cuenta, { rol: 'empresa', empresaId: empresa.id });
         } else {
-          Object.assign(cuenta, { rol: 'cliente', nombre: datos.nombre, apellidos: datos.apellidos });
+          Object.assign(cuenta, { rol: 'cliente', nombre: datos.nombre, apellidos: datos.apellidos, telefono: datos.telefono });
         }
         usuarios.push(cuenta);
         responder(201, { success: true, data: sinPassword(cuenta) });
@@ -202,6 +212,24 @@ createServer(async (peticion, respuesta) => {
       else if (usuario.rol !== 'empresa') fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
       else correcto(empresas.find((e) => e.id === usuario.empresaId));
       return;
+    case 'PATCH /api/v1/users/me':
+    case 'PATCH /api/v1/companies/me': {
+      const esEmpresa = pathname.endsWith('/companies/me');
+      if (!usuario) {
+        fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+      } else if (esEmpresa && usuario.rol !== 'empresa') {
+        fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+      } else {
+        const recurso = esEmpresa ? empresas.find((e) => e.id === usuario.empresaId) : usuario;
+        const permitidos = esEmpresa
+          ? ['nombreComercial', 'telefono', 'direccion']
+          : ['nombre', 'apellidos', 'telefono'];
+        const error = modificar(recurso, await leerJson(peticion), permitidos);
+        if (error) fallo(400, 'INVALID_BODY', 'Revisa los campos marcados.', [error]);
+        else correcto(sinPassword(recurso));
+      }
+      return;
+    }
     case 'GET /api/v1/vehicles':
       correcto(filtrar(searchParams));
       return;

@@ -12,6 +12,7 @@ const usuario = await usuarioActual().catch(() => null);
 if (usuario) {
   conSesion.querySelector('[data-usuario-nombre]').textContent = usuario.nombre || usuario.email;
   conSesion.querySelector('[data-solo-empresa]').hidden = usuario.rol !== 'empresa';
+  document.querySelector('[data-nav-cliente]').hidden = usuario.rol !== 'cliente';
   invitado.hidden = true;
   conSesion.hidden = false;
 

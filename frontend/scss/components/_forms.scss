@@ -93,6 +93,12 @@
   &__control {
     @include field-control;
 
+    // Dato que se ve pero no se puede cambiar
+    &[readonly] {
+      background-color: $color-surface-container;
+      box-shadow: none;
+    }
+
     &--icon-start {
       padding-left: 2.75rem;
     }

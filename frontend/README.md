@@ -10,6 +10,8 @@ Frontend de renting de coches con **HTML5 semántico**, **SASS (arquitectura 7-1
 | `marketplace.html` | Listado de vehículos de la API, con filtros y vista cuadrícula/lista |
 | `vehiculo.html` | Ficha de un vehículo de la API (`vehiculo?id=…`): galería, características, condiciones y visor 3D de ejemplo |
 | `dashboard.html` | Panel de empresa, solo con la sesión de una empresa: KPIs, flota, publicaciones y solicitudes |
+| `mi-perfil.html` | Datos del cliente: verlos y modificarlos |
+| `perfil-empresa.html` | Datos de la empresa: verlos y modificarlos |
 | `registro.html` | Alta de clientes y empresas con la API |
 | `login.html` | Inicio de sesión con la API |
 | `contacto.html` | Formulario de contacto |
@@ -54,7 +56,7 @@ npm run api:ejemplo  # API provisional con vehículos inventados en http://local
 
 ## Usar la web sin MongoDB
 
-El marketplace, la ficha y el inicio de sesión llaman a la API. Mientras el backend no tenga esas rutas (ALV-01, #128, y ALV-03, #130), se puede usar una API de ejemplo:
+El marketplace, la ficha, el registro, el inicio de sesión y los perfiles llaman a la API. Mientras el backend no tenga esas rutas (ALV-01, #128; ALV-02, #129, y ALV-03, #130), se puede usar una API de ejemplo:
 
 1. En una terminal, `npm run api:ejemplo`. El backend tiene que estar parado, porque usa el mismo puerto.
 2. En otra, `npm run serve`.
