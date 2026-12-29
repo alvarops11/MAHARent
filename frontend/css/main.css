@@ -331,6 +331,27 @@ b {
   gap: 1rem;
   white-space: nowrap;
 }
+.header__session {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.header__user {
+  display: none;
+  max-width: 12rem;
+  overflow: hidden;
+  color: #0b1c30;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .header__user {
+    display: block;
+  }
+}
 .header__link {
   display: inline-flex;
   align-items: center;
@@ -4969,6 +4990,15 @@ b {
   outline-offset: 2px;
 }
 
+.dashboard__notice {
+  padding: 6.5rem 1rem 2.5rem;
+  color: #44474c;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
 .dashboard {
   display: flex;
   flex-direction: column;

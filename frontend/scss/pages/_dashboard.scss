@@ -35,6 +35,14 @@ $menu-width: 14rem;
 // Estructura de la página: barra lateral + contenido principal
 // ---------------------------------------------------------------------------
 .dashboard {
+  // Aviso mientras se comprueba la sesión
+  &__notice {
+    padding: ($header-height + $space-xl) $space-md $space-xl;
+    color: $color-on-surface-variant;
+    text-align: center;
+    @include type('body-lg');
+  }
+
   display: flex;
   flex-direction: column;
 

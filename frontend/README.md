@@ -9,8 +9,8 @@ Frontend de renting de coches con **HTML5 semántico**, **SASS (arquitectura 7-1
 | `index.html` | Inicio: hero, ecosistema y ofertas destacadas con filtro |
 | `marketplace.html` | Listado de vehículos de la API, con filtros y vista cuadrícula/lista |
 | `vehiculo.html` | Ficha de un vehículo de la API (`vehiculo?id=…`): galería, características, condiciones y visor 3D de ejemplo |
-| `dashboard.html` | Panel de empresa: KPIs, flota, publicaciones y solicitudes |
-| `login.html` | Inicio de sesión |
+| `dashboard.html` | Panel de empresa, solo con la sesión de una empresa: KPIs, flota, publicaciones y solicitudes |
+| `login.html` | Inicio de sesión con la API |
 | `contacto.html` | Formulario de contacto |
 
 ## Estructura
@@ -28,6 +28,9 @@ frontend/
 │   └── pages/      un parcial por página
 ├── js/
 │   ├── main.js     interacciones comunes
+│   ├── sesion.js   entrar, salir y proteger las páginas privadas
+│   ├── cabecera.js botones de la cabecera según haya sesión o no
+│   ├── formularios.js  envío de formularios y errores de la API
 │   ├── api/        llamadas a la API (el único fetch está en cliente.js)
 │   └── paginas/    un módulo por página que pinta los datos de la API
 ├── scripts/        build-icons.mjs (sprite de iconos) y api-ejemplo.mjs (API provisional)
@@ -48,15 +51,17 @@ npm run serve        # servidor local en http://localhost:8000
 npm run api:ejemplo  # API provisional con vehículos inventados en http://localhost:3000
 ```
 
-## Ver el marketplace sin MongoDB
+## Usar la web sin MongoDB
 
-El marketplace y la ficha piden los vehículos a la API. Mientras el backend no tenga esas rutas (ALV-03, #130), se puede usar una API de ejemplo:
+El marketplace, la ficha y el inicio de sesión llaman a la API. Mientras el backend no tenga esas rutas (ALV-01, #128, y ALV-03, #130), se puede usar una API de ejemplo:
 
 1. En una terminal, `npm run api:ejemplo`. El backend tiene que estar parado, porque usa el mismo puerto.
 2. En otra, `npm run serve`.
 3. Abrir `http://localhost:8000/marketplace`.
 
-Los vehículos son **inventados** y solo sirven para desarrollar y probar. Las páginas no saben qué API les responde: cuando exista la real, se borran `scripts/api-ejemplo.mjs`, el comando `api:ejemplo` y este apartado, sin tocar nada más.
+Para iniciar sesión hay dos cuentas de ejemplo, una de cliente y otra de empresa; sus datos están en `scripts/api-ejemplo.mjs`.
+
+Los vehículos y las cuentas son **inventados** y solo sirven para desarrollar y probar. Las páginas no saben qué API les responde: cuando exista la real, se borran `scripts/api-ejemplo.mjs`, el comando `api:ejemplo` y este apartado, sin tocar nada más.
 
 ## Iconos SVG
 

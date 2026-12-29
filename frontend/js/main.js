@@ -58,8 +58,9 @@
     });
   });
 
-  // Formularios de demostración: validan los campos obligatorios, muestran mensajes de error
-  // accesibles (<p class="field__error" id="id-del-campo-error">) y evitan el envío real.
+  // Formularios: validan los campos y muestran mensajes de error accesibles
+  // (<p class="field__error" id="id-del-campo-error">). Los data-demo-form no envían nada; los
+  // data-api-form avisan con el evento «formulario-valido» y los envía js/formularios.js.
   function mensajeError(field) {
     const validity = field.validity;
     if (validity.valueMissing) return field.dataset.msgRequired || 'Este campo es obligatorio.';
@@ -82,7 +83,7 @@
     return valido;
   }
 
-  document.querySelectorAll('[data-demo-form]').forEach(function (form) {
+  document.querySelectorAll('[data-demo-form], [data-api-form]').forEach(function (form) {
     const status = form.querySelector('[data-form-status]');
     const campos = Array.from(form.querySelectorAll('[required]'));
 
@@ -112,7 +113,11 @@
         return;
       }
 
-      if (status) status.hidden = false;
+      if (form.hasAttribute('data-api-form')) {
+        form.dispatchEvent(new CustomEvent('formulario-valido'));
+      } else if (status) {
+        status.hidden = false;
+      }
     });
   });
 
@@ -593,7 +598,7 @@
       const company = target.closest('[data-company]');
       if (company) {
         document.querySelector('[data-company-name]').textContent = company.dataset.company;
-        document.querySelector('[data-greeting]').textContent = 'Buenos días, ' + company.dataset.company;
+        document.querySelector('[data-greeting]').textContent = 'Hola, ' + company.dataset.company;
         document.querySelectorAll('[data-company]').forEach(function (option) {
           const current = option === company;
           if (current) option.setAttribute('aria-current', 'true');

@@ -47,6 +47,26 @@
     white-space: nowrap;
   }
 
+  // Botones de invitado o de usuario con sesión; js/cabecera.js enseña uno de los dos
+  &__session {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+  }
+
+  &__user {
+    display: none;
+    max-width: 12rem;
+    overflow: hidden;
+    color: $color-on-surface;
+    text-overflow: ellipsis;
+    @include type('label-lg');
+
+    @include respond-to('lg') {
+      display: block;
+    }
+  }
+
   &__link {
     display: inline-flex;
     align-items: center;

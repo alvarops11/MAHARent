@@ -1,6 +1,8 @@
-// API de ejemplo para trabajar en el marketplace sin MongoDB ni Docker.
-// Responde como la T-09 con vehículos INVENTADOS. Se borra cuando la API real tenga
-// estas rutas (ALV-03, #130). Uso: npm run api:ejemplo, con el backend parado.
+// API de ejemplo para trabajar en la web sin MongoDB ni Docker. Responde como la T-09 con
+// vehículos y cuentas INVENTADOS. Se borra cuando la API real tenga estas rutas: el
+// marketplace en la ALV-03 (#130) y la sesión en la ALV-01 (#128).
+// Uso: npm run api:ejemplo, con el backend parado.
+import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 
 const PUERTO = 3000;
@@ -55,6 +57,48 @@ const vehiculos = [
   },
 ];
 
+// Cuentas inventadas. No son usuarios reales y solo existen en este archivo.
+const empresas = [
+  { id: 'empresa-1', nombreComercial: 'Rent Sur (ejemplo)', cif: 'B00000000', telefono: '954000000' },
+];
+const usuarios = [
+  { id: 'usuario-1', email: 'cliente@example.com', password: 'ejemplo-cliente', rol: 'cliente', nombre: 'Lucía' },
+  { id: 'usuario-2', email: 'empresa@example.com', password: 'ejemplo-empresa', rol: 'empresa', empresaId: 'empresa-1' },
+];
+
+// Sesiones en memoria: se pierden al parar el programa. La API real usa un JWT (T-14).
+// SEGUNDOS_ACCESO=10 npm run api:ejemplo hace que el acceso caduque antes, para probarlo.
+const SEGUNDOS_ACCESO = Number(process.env.SEGUNDOS_ACCESO ?? 15 * 60);
+const SEGUNDOS_RENOVACION = 7 * 24 * 60 * 60;
+const accesos = new Map();
+const renovaciones = new Map();
+
+const cookie = (nombre, valor, segundos, ruta) =>
+  `${nombre}=${valor}; HttpOnly; SameSite=Lax; Path=${ruta}; Max-Age=${segundos}`;
+
+function abrirSesion(usuario) {
+  const acceso = randomUUID();
+  const renovacion = randomUUID();
+  accesos.set(acceso, { usuario, caduca: Date.now() + SEGUNDOS_ACCESO * 1000 });
+  renovaciones.set(renovacion, usuario);
+  return [
+    cookie('token_acceso', acceso, SEGUNDOS_ACCESO, '/'),
+    cookie('token_renovacion', renovacion, SEGUNDOS_RENOVACION, '/api/v1/auth'),
+  ];
+}
+
+function leerCookies(peticion) {
+  return Object.fromEntries((peticion.headers.cookie ?? '').split('; ').map((par) => par.split('=')));
+}
+
+async function leerJson(peticion) {
+  let texto = '';
+  for await (const trozo of peticion) texto += trozo;
+  return JSON.parse(texto || '{}');
+}
+
+const sinPassword = ({ password, ...usuario }) => usuario;
+
 function filtrar(consulta) {
   const min = Number(consulta.get('precioMin') ?? 0);
   const max = Number(consulta.get('precioMax') ?? Infinity);
@@ -70,31 +114,75 @@ function filtrar(consulta) {
   );
 }
 
-createServer((peticion, respuesta) => {
+createServer(async (peticion, respuesta) => {
   const { pathname, searchParams } = new URL(peticion.url, `http://localhost:${PUERTO}`);
-  const responder = (estado, cuerpo) => {
+  const responder = (estado, cuerpo, cookies = []) => {
     respuesta.writeHead(estado, {
       'Content-Type': 'application/json; charset=utf-8',
       'Access-Control-Allow-Origin': WEB,
       'Access-Control-Allow-Credentials': 'true',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Methods': 'GET, POST, PATCH',
+      'Set-Cookie': cookies,
     });
-    respuesta.end(JSON.stringify(cuerpo));
+    respuesta.end(cuerpo === undefined ? undefined : JSON.stringify(cuerpo));
   };
-  const noEncontrado = () =>
-    responder(404, {
-      success: false,
-      error: { code: 'NOT_FOUND', message: 'No se ha encontrado lo que buscas.', details: [] },
-    });
+  const correcto = (data, cookies) => responder(200, { success: true, data }, cookies);
+  const fallo = (estado, code, message, details = []) =>
+    responder(estado, { success: false, error: { code, message, details } });
 
-  if (peticion.method === 'GET' && pathname === '/api/v1/vehicles') {
-    responder(200, { success: true, data: filtrar(searchParams) });
+  // El navegador pregunta antes de enviar JSON a otro puerto (CORS).
+  if (peticion.method === 'OPTIONS') {
+    responder(204);
     return;
+  }
+
+  const cookies = leerCookies(peticion);
+  const acceso = accesos.get(cookies.token_acceso);
+  const usuario = acceso && acceso.caduca > Date.now() ? acceso.usuario : null;
+
+  switch (`${peticion.method} ${pathname}`) {
+    case 'POST /api/v1/auth/login': {
+      const { email, password } = await leerJson(peticion);
+      const cuenta = usuarios.find((u) => u.email === email?.toLowerCase() && u.password === password);
+      if (cuenta) correcto(sinPassword(cuenta), abrirSesion(cuenta));
+      else fallo(401, 'UNAUTHENTICATED', 'El correo o la contraseña no son correctos.');
+      return;
+    }
+    case 'POST /api/v1/auth/refresh': {
+      const cuenta = renovaciones.get(cookies.token_renovacion);
+      // Cada token de renovación vale una sola vez (T-14, apartado 5.2).
+      renovaciones.delete(cookies.token_renovacion);
+      if (cuenta) correcto(null, abrirSesion(cuenta));
+      else fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+      return;
+    }
+    case 'POST /api/v1/auth/logout':
+      accesos.delete(cookies.token_acceso);
+      renovaciones.delete(cookies.token_renovacion);
+      responder(204, undefined, [
+        cookie('token_acceso', '', 0, '/'),
+        cookie('token_renovacion', '', 0, '/api/v1/auth'),
+      ]);
+      return;
+    case 'GET /api/v1/users/me':
+      if (usuario) correcto(sinPassword(usuario));
+      else fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+      return;
+    case 'GET /api/v1/companies/me':
+      if (!usuario) fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+      else if (usuario.rol !== 'empresa') fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+      else correcto(empresas.find((e) => e.id === usuario.empresaId));
+      return;
+    case 'GET /api/v1/vehicles':
+      correcto(filtrar(searchParams));
+      return;
   }
 
   const id = pathname.match(/^\/api\/v1\/vehicles\/([^/]+)$/)?.[1];
   const vehiculo = vehiculos.find((v) => v.id === id);
-  if (peticion.method === 'GET' && vehiculo) responder(200, { success: true, data: vehiculo });
-  else noEncontrado();
+  if (peticion.method === 'GET' && vehiculo) correcto(vehiculo);
+  else fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
 }).listen(PUERTO, () => {
   console.log(`API de EJEMPLO (datos inventados) en http://localhost:${PUERTO}/api/v1/vehicles`);
 });
