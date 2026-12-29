@@ -7,6 +7,7 @@
     "sass": "sass --style=expanded --source-map scss/main.scss css/main.css",
     "sass:watch": "sass --watch --style=expanded --source-map scss/main.scss css/main.css",
     "serve": "npx --yes serve -l 8000 .",
+    "api:ejemplo": "node scripts/api-ejemplo.mjs",
     "icons": "node scripts/build-icons.mjs"
   },
   "devDependencies": {
