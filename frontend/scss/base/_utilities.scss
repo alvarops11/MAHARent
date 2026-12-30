@@ -1,6 +1,6 @@
 @use '../abstracts' as *;
 
-// Clases de utilidad propias mínimas (prefijo u-). El resto de utilidades las aporta Tailwind.
+// Clases de utilidad propias mínimas (prefijo u-).
 .u-visually-hidden {
   @include visually-hidden;
 }

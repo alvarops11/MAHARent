@@ -1,7 +1,6 @@
 @use '../abstracts' as *;
 
 // Tabla de datos con desplazamiento horizontal en pantallas pequeñas.
-// El bloque se llama data-table porque Tailwind ya define la utilidad .table.
 .data-table {
   @include card-surface;
   overflow-x: auto;

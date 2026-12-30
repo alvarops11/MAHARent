@@ -19,6 +19,7 @@ html {
   // Deja libre el alto de la cabecera fija: así no tapa el elemento con el foco (WCAG 2.4.11).
   scroll-padding-top: $header-height + $space-md;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -41,6 +42,12 @@ video {
   max-width: 100%;
 }
 
+// Con los atributos width y height en el HTML, la imagen mantiene su proporción al encoger.
+img,
+video {
+  height: auto;
+}
+
 input,
 button,
 textarea,
@@ -53,6 +60,10 @@ button {
   cursor: pointer;
   background: none;
   border: 0;
+}
+
+:disabled {
+  cursor: default;
 }
 
 a {
