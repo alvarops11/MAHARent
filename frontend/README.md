@@ -1,6 +1,6 @@
 # MAHARent
 
-Frontend de renting de coches con **HTML5 semántico**, **SASS (arquitectura 7-1 simplificada)** y metodología **BEM**. Tailwind se mantiene cargado desde CDN (con la configuración compartida en `js/tailwind.config.js`), pero todo el estilo del proyecto vive en SCSS.
+Frontend de renting de coches con **HTML5 semántico**, **SASS (arquitectura 7-1 simplificada)** y metodología **BEM**. Los estilos y las fuentes se sirven desde el propio proyecto.
 
 ## Páginas
 
@@ -35,11 +35,13 @@ frontend/
 │   ├── cabecera.js botones de la cabecera según haya sesión o no
 │   ├── formularios.js  envío de formularios y errores de la API
 │   ├── api/        llamadas a la API (el único fetch está en cliente.js)
-│   └── paginas/    un módulo por página que pinta los datos de la API
+│   ├── paginas/    un módulo por página que pinta los datos de la API
+│   └── vendor/     código de otros, sin modificar: visor 3D model-viewer 4.0.0 y su licencia (Apache 2.0)
 ├── scripts/        build-icons.mjs (sprite de iconos) y api-ejemplo.mjs (API provisional)
 ├── svgo.config.js  configuración de SVGO (optimización de SVG)
 └── assets/
     ├── img/        imágenes locales (brand, home, marketplace, dashboard, vehiculo)
+    ├── fonts/      Plus Jakarta Sans y su licencia (SIL OFL 1.1)
     ├── icons/      sprite.svg (generado, no editar a mano)
     └── svg-src/    SVG originales sin optimizar (fuente de verdad de los iconos)
 ```
@@ -91,10 +93,10 @@ La atribución del modelo incluido en `assets/3d/` está documentada en [`assets
 ## Convenciones
 
 - **BEM**: `bloque__elemento--modificador`, en minúsculas y con guiones simples (`vehicle-card__price--highlight`). Sin elementos anidados (`a__b__c`).
-- **Mobile-First**: estilos base para móvil y ampliación con `@include respond-to('md' | 'lg' | 'xl')` (breakpoints alineados con Tailwind).
+- **Mobile-First**: estilos base para móvil y ampliación con `@include respond-to('md' | 'lg' | 'xl')`.
 - **Tokens**: colores, espaciado, radios y sombras en `abstracts/_variables.scss`; escala tipográfica en `_typography-tokens.scss`. No se usan colores sueltos en los parciales.
 - **Layout**: CSS Grid para estructuras bidimensionales y Flexbox para alineaciones lineales.
-- **Tailwind**: el bloque `table` se llama `data-table` y el `container` de Tailwind está desactivado en `js/tailwind.config.js` para evitar colisiones con las clases del proyecto.
+- **Fuente**: Plus Jakarta Sans está en `assets/fonts/` y se declara en `scss/base/_fonts.scss`. No se pide a Google Fonts.
 
 ## Verificación
 

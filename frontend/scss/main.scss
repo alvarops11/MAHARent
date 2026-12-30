@@ -6,6 +6,7 @@
 // Mobile-First: los estilos base son móviles y se amplían con respond-to('md' | 'lg' | 'xl').
 
 // 1. BASE
+@use 'base/fonts';
 @use 'base/reset';
 @use 'base/typography';
 @use 'base/icons';

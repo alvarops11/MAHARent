@@ -1,8 +1,9 @@
 @use '../abstracts' as *;
 
-// Tipografía base. Plus Jakarta Sans se carga con <link> en el <head> de cada página.
+// Tipografía base. Plus Jakarta Sans se carga en base/_fonts.scss.
 body {
   @include type('body-md');
+  line-height: 1.5;
 }
 
 h1,
