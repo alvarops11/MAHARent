@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { listarSolicitudesEmpresa, resolverSolicitud } from '@web/api/contratos.js';
+import { Cliente } from '../comun/textos-renting';
 
 // Una solicitud como la recibe la empresa. Los campos son los de la T-11 (#108), con los datos del
 // cliente y del vehículo en lugar de sus identificadores.
@@ -9,14 +10,14 @@ export interface Solicitud {
   creadoEn: string;
   fechaInicioDeseada: string;
   duracionMeses: number;
-  // El nombre es opcional en la T-11.
-  cliente: { nombre?: string; apellidos?: string; email?: string };
+  // El precio que vio el cliente al pedirlo. Es el que se copia en el contrato.
+  precioMensual: number;
+  cliente: Cliente;
   vehiculo: {
     matricula: string;
     marca: string;
     modelo: string;
     anio: number;
-    precioMensual: number;
   };
 }
 

@@ -33,7 +33,9 @@
           </h2>
           <p class="activity__meta">
             <span class="activity__meta-item">{{ ficha.vehiculo }}</span>
-            <strong class="activity__meta-item">{{ ficha.precio }}</strong>
+            @if (ficha.precio) {
+              <strong class="activity__meta-item">{{ ficha.precio }}</strong>
+            }
             <span class="activity__meta-item">{{ ficha.duracion }}</span>
             <span class="activity__meta-item">Desde el {{ ficha.inicio }}</span>
           </p>
@@ -68,6 +70,21 @@
                 </button>
               </li>
             </ul>
+          } @else if (ficha.conContrato) {
+            <p class="activity__actions">
+              <strong class="activity__meta">Contrato creado</strong>
+              <a class="btn btn--outline activity__button" routerLink="/contratos">Ver contratos</a>
+            </p>
+          } @else if (ficha.solicitud.estado === 'aceptada') {
+            <p class="activity__actions">
+              <button
+                class="btn btn--cta activity__button"
+                type="button"
+                (click)="confirmar(ficha, 'contrato')"
+              >
+                Crear contrato<span class="u-visually-hidden"> de {{ ficha.cliente }}</span>
+              </button>
+            </p>
           }
         </li>
       }
@@ -79,14 +96,14 @@
   @if (porConfirmar(); as pedido) {
     <header class="modal__header">
       <h2 class="modal__title" id="resolver-titulo">
-        {{ pedido.decision === 'aceptada' ? '¿Aceptar la solicitud?' : '¿Rechazar la solicitud?' }}
+        {{ textos[pedido.accion].titulo }}
       </h2>
     </header>
     <div class="modal__body form">
       <p id="resolver-texto">
         {{ pedido.ficha.cliente }} pide el {{ pedido.ficha.vehiculo }} durante
-        {{ pedido.ficha.duracion }}, desde el {{ pedido.ficha.inicio }}. Esta decisión no se puede
-        deshacer.
+        {{ pedido.ficha.duracion }}, desde el {{ pedido.ficha.inicio }}, por
+        {{ pedido.ficha.precio }}. {{ textos[pedido.accion].consecuencia }}
       </p>
       <p class="form__status" role="alert" [hidden]="!errorAlResolver()">{{ errorAlResolver() }}</p>
     </div>
@@ -96,9 +113,9 @@
         class="btn btn--dark"
         type="button"
         [attr.aria-disabled]="enviando() || null"
-        (click)="resolver()"
+        (click)="enviar()"
       >
-        {{ pedido.decision === 'aceptada' ? 'Aceptar solicitud' : 'Rechazar solicitud' }}
+        {{ textos[pedido.accion].boton }}
       </button>
     </footer>
   }

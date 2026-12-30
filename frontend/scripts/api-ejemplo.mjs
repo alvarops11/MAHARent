@@ -100,6 +100,8 @@ const pablo = cliente('usuario-3', 'Pablo', 'Gómez Vidal', 'pablo@example.com')
 const solicitud = (numero, quien, numeroVehiculo, estado, creadoEn, fechaInicioDeseada, duracionMeses) => ({
   id: `solicitud-${numero}`, empresaId: 'empresa-1', cliente: quien, vehiculoId: `ejemplo-${numeroVehiculo}`,
   estado, creadoEn, fechaInicioDeseada, duracionMeses,
+  // El precio que vio el cliente: no cambia aunque la empresa edite después el vehículo.
+  precioMensual: vehiculos.find((v) => v.id === `ejemplo-${numeroVehiculo}`).precioMensual,
 });
 const solicitudes = [
   solicitud(1, lucia, 1, 'pendiente', '2026-12-29T09:42:00Z', '2027-02-01T00:00:00Z', 36),
@@ -107,17 +109,55 @@ const solicitudes = [
   solicitud(3, pablo, 2, 'aceptada', '2026-12-22T11:00:00Z', '2027-01-10T00:00:00Z', 48),
   solicitud(4, lucia, 5, 'rechazada', '2026-12-20T10:30:00Z', '2027-01-07T00:00:00Z', 60),
   solicitud(5, lucia, 7, 'cancelada', '2026-12-18T08:05:00Z', '2027-01-07T00:00:00Z', 12),
+  // Estas cuatro ya tienen contrato.
+  solicitud(6, lucia, 3, 'aceptada', '2026-09-21T09:00:00Z', '2026-10-05T00:00:00Z', 36),
+  solicitud(7, pablo, 6, 'aceptada', '2025-02-10T12:20:00Z', '2025-03-01T00:00:00Z', 24),
+  solicitud(8, lucia, 7, 'aceptada', '2025-05-12T16:45:00Z', '2025-06-01T00:00:00Z', 12),
+  solicitud(9, pablo, 4, 'aceptada', '2026-01-03T10:10:00Z', '2026-01-15T00:00:00Z', 24),
 ];
+// Para probarlo: Pablo pidió el Audi a 499 € y la empresa lo ha subido después a 520 €.
+solicitudes[2].precioMensual = 499;
+
+// Contratos, con los campos de la T-11. Las condiciones se copian al crearlos y ya no cambian.
+const sumarMeses = (fecha, meses) => {
+  const fin = new Date(fecha);
+  fin.setUTCMonth(fin.getUTCMonth() + meses);
+  return fin.toISOString();
+};
+const contratoDesde = ({ id, empresaId, cliente: quien, vehiculoId, fechaInicioDeseada, duracionMeses, precioMensual }) => {
+  const { matricula, marca, modelo, anio } = vehiculos.find((v) => v.id === vehiculoId);
+  return {
+    id: randomUUID(), solicitudId: id, empresaId, cliente: quien, vehiculoId,
+    vehiculo: { matricula, marca, modelo, anio },
+    fechaInicio: fechaInicioDeseada, duracionMeses, precioMensual, estado: 'activo', fechaCierre: null,
+  };
+};
+const contratos = solicitudes.slice(5).map(contratoDesde);
+Object.assign(contratos[2], { estado: 'finalizado', fechaCierre: '2026-06-01T00:00:00.000Z' });
+Object.assign(contratos[3], { estado: 'cancelado', fechaCierre: '2026-09-30T00:00:00.000Z' });
+
+// Cómo lo recibe la empresa. Los días y el fin previsto no se guardan: se calculan aquí (T-09).
+function contratoParaEmpresa({ cliente: { nombre, apellidos, email }, ...datos }) {
+  const hasta = datos.fechaCierre ? new Date(datos.fechaCierre) : new Date();
+  const dias = Math.floor((hasta - new Date(datos.fechaInicio)) / 86_400_000);
+  return {
+    ...datos,
+    cliente: datos.estado === 'activo' ? { nombre, apellidos, email } : { nombre, apellidos },
+    diasTranscurridos: Math.max(0, dias),
+    fechaFinPrevista: sumarMeses(datos.fechaInicio, datos.duracionMeses),
+  };
+}
 
 // Cómo la recibe la empresa: en lugar de los identificadores, los datos que enseña el panel. El
-// correo del cliente solo va mientras la solicitud está activa.
+// correo del cliente solo va mientras la solicitud está activa; después, lo lleva el contrato.
 function solicitudParaEmpresa({ cliente: { nombre, apellidos, email }, vehiculoId, ...datos }) {
-  const { matricula, marca, modelo, anio, precioMensual } = vehiculos.find((v) => v.id === vehiculoId);
-  const activa = ['pendiente', 'aceptada'].includes(datos.estado);
+  const { matricula, marca, modelo, anio } = vehiculos.find((v) => v.id === vehiculoId);
+  const conContrato = contratos.some((c) => c.solicitudId === datos.id);
+  const activa = datos.estado === 'pendiente' || (datos.estado === 'aceptada' && !conContrato);
   return {
     ...datos,
     cliente: activa ? { nombre, apellidos, email } : { nombre, apellidos },
-    vehiculo: { matricula, marca, modelo, anio, precioMensual },
+    vehiculo: { matricula, marca, modelo, anio },
   };
 }
 
@@ -372,6 +412,38 @@ createServer(async (peticion, respuesta) => {
       }
     } else {
       fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
+    }
+    return;
+  }
+
+  // Contratos de la empresa: verlos (GET) y crear uno desde una solicitud aceptada (POST).
+  const verContratos = peticion.method === 'GET' && pathname === '/api/v1/companies/me/renting-contracts';
+  if (verContratos || (peticion.method === 'POST' && pathname === '/api/v1/renting-contracts')) {
+    if (!usuario) {
+      fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+    } else if (usuario.rol !== 'empresa') {
+      fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+    } else if (verContratos) {
+      correcto(contratos.filter((c) => c.empresaId === usuario.empresaId).map(contratoParaEmpresa));
+    } else {
+      const { solicitudId } = await leerJson(peticion);
+      const origen = solicitudes.find((s) => s.id === solicitudId && s.empresaId === usuario.empresaId);
+      const ocupable = vehiculos.find((v) => v.id === origen?.vehiculoId);
+      if (!origen) {
+        fallo(404, 'NOT_FOUND', 'No se ha encontrado la solicitud.');
+      } else if (origen.estado !== 'aceptada') {
+        fallo(409, 'CONFLICT', 'Solo se puede crear un contrato desde una solicitud aceptada.');
+      } else if (contratos.some((c) => c.solicitudId === solicitudId)) {
+        fallo(409, 'CONFLICT', 'Esta solicitud ya tiene un contrato.');
+      } else if (ocupable.disponibilidad !== 'disponible') {
+        fallo(409, 'CONFLICT', 'El vehículo ya está ocupado.');
+      } else {
+        // Las dos cosas a la vez: en la API real, dentro de una transacción (T-11).
+        const contrato = contratoDesde(origen);
+        contratos.push(contrato);
+        ocupable.disponibilidad = 'ocupado';
+        responder(201, { success: true, data: contratoParaEmpresa(contrato) });
+      }
     }
     return;
   }
