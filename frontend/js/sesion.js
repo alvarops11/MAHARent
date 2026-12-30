@@ -9,7 +9,7 @@ import { obtenerPerfil } from './api/usuarios.js';
 const MARCA = 'maharent-sesion';
 
 // Página de cada rol al entrar. La del cliente es provisional: será «Mi cuenta».
-const INICIO_POR_ROL = { cliente: 'marketplace', empresa: 'dashboard' };
+const INICIO_POR_ROL = { cliente: 'marketplace', empresa: 'panel' };
 
 // Devuelve el perfil del usuario que ha entrado o null si no hay sesión.
 export async function usuarioActual() {
