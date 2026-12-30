@@ -136,6 +136,18 @@ const contratos = solicitudes.slice(5).map(contratoDesde);
 Object.assign(contratos[2], { estado: 'finalizado', fechaCierre: '2026-06-01T00:00:00.000Z' });
 Object.assign(contratos[3], { estado: 'cancelado', fechaCierre: '2026-09-30T00:00:00.000Z' });
 
+// Solicitudes de cancelación, con los campos de la T-11: como mucho una pendiente por contrato.
+const cancelacion = (numero, contrato, estado, motivo, creadoEn, fechaResolucion = null) => ({
+  id: `cancelacion-${numero}`, contratoId: contrato.id, empresaId: contrato.empresaId,
+  estado, motivo, creadoEn, fechaResolucion,
+});
+const cancelaciones = [
+  cancelacion(1, contratos[0], 'pendiente', 'Me traslado al extranjero.', '2026-12-28T10:30:00Z'),
+  cancelacion(2, contratos[1], 'pendiente', null, '2026-12-27T18:00:00Z'),
+  cancelacion(3, contratos[1], 'rechazada', 'Ya no necesito el coche.', '2026-03-02T09:15:00Z', '2026-03-04T11:00:00Z'),
+  cancelacion(4, contratos[3], 'aceptada', 'Cambio de trabajo.', '2026-09-28T08:40:00Z', '2026-09-30T00:00:00Z'),
+];
+
 // Cómo lo recibe la empresa. Los días y el fin previsto no se guardan: se calculan aquí (T-09).
 function contratoParaEmpresa({ cliente: { nombre, apellidos, email }, ...datos }) {
   const hasta = datos.fechaCierre ? new Date(datos.fechaCierre) : new Date();
@@ -444,6 +456,41 @@ createServer(async (peticion, respuesta) => {
         ocupable.disponibilidad = 'ocupado';
         responder(201, { success: true, data: contratoParaEmpresa(contrato) });
       }
+    }
+    return;
+  }
+
+  // Cancelaciones que recibe la empresa: verlas (GET) y aceptar o rechazar una (PATCH).
+  const rutaCancelaciones = pathname.match(/^\/api\/v1\/companies\/me\/cancellation-requests(?:\/([^/]+)\/status)?$/);
+  if (rutaCancelaciones) {
+    const recibidas = cancelaciones.filter((c) => c.empresaId === usuario?.empresaId);
+    const actual = recibidas.find((c) => c.id === rutaCancelaciones[1]);
+
+    if (!usuario) {
+      fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+    } else if (usuario.rol !== 'empresa') {
+      fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+    } else if (peticion.method === 'GET' && !rutaCancelaciones[1]) {
+      correcto(recibidas);
+    } else if (peticion.method === 'PATCH' && actual) {
+      const { estado } = await leerJson(peticion);
+      if (!['aceptada', 'rechazada'].includes(estado)) {
+        fallo(400, 'INVALID_BODY', 'El estado tiene que ser «aceptada» o «rechazada».');
+      } else if (actual.estado !== 'pendiente') {
+        fallo(409, 'CONFLICT', 'Esta cancelación ya no está pendiente.');
+      } else {
+        const fechaResolucion = new Date().toISOString();
+        Object.assign(actual, { estado, fechaResolucion });
+        if (estado === 'aceptada') {
+          // Las tres cosas a la vez: en la API real, dentro de una transacción (T-11).
+          const contrato = contratos.find((c) => c.id === actual.contratoId);
+          Object.assign(contrato, { estado: 'cancelado', fechaCierre: fechaResolucion });
+          vehiculos.find((v) => v.id === contrato.vehiculoId).disponibilidad = 'disponible';
+        }
+        correcto(actual);
+      }
+    } else {
+      fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
     }
     return;
   }
