@@ -1,1 +1,3 @@
 node_modules/
+# Panel de Angular compilado: se genera desde panel/
+/panel/

@@ -33,7 +33,7 @@ export async function entrar(credenciales) {
 export async function salir() {
   await cerrarSesion();
   localStorage.removeItem(MARCA);
-  window.location.assign('./');
+  window.location.assign('/'); // Con './', desde /panel se quedaría en el panel
 }
 
 // Dirección a la que ir después de entrar: la página que se había pedido o la de su rol.

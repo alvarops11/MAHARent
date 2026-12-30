@@ -1,0 +1,56 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__brand" href="/">
+      <img
+        class="header__logo"
+        alt="MAHARent Renting de Coches"
+        src="/assets/img/brand/logo.svg"
+      />
+    </a>
+    <nav
+      #navegacion
+      class="nav"
+      [class.nav--open]="menuAbierto()"
+      id="main-nav"
+      aria-label="Navegación principal"
+    >
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/">Inicio</a></li>
+        <li><a class="nav__link" href="/marketplace">Marketplace</a></li>
+        <li>
+          <a
+            class="nav__link nav__link--active"
+            href="/panel"
+            aria-current="page"
+            >Empresas</a
+          >
+        </li>
+        <li><a class="nav__link" href="/contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <button
+        class="btn btn--dark"
+        type="button"
+        [disabled]="saliendo()"
+        (click)="cerrarSesion()"
+      >
+        {{ errorAlSalir() ? 'No se ha podido cerrar. Reintentar' : 'Cerrar
+        sesión' }}
+      </button>
+      <button
+        #botonMenu
+        class="header__toggle"
+        type="button"
+        aria-controls="main-nav"
+        [attr.aria-expanded]="menuAbierto()"
+        [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
+        (click)="alternarMenu()"
+      >
+        <svg class="icon" aria-hidden="true">
+          <use href="/assets/icons/sprite.svg#icon-menu"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

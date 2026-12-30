@@ -1,0 +1,29 @@
+<!-- El foco se mueve a mano: con <base href="/panel/">, un enlace a #panel podría cambiar de página. -->
+<a
+  class="skip-link"
+  href="#panel"
+  (click)="contenido.focus(); $event.preventDefault()"
+  >Saltar al contenido principal</a
+>
+<app-cabecera />
+
+<div class="main dashboard">
+  <main #contenido class="dashboard__main" id="panel" tabindex="-1">
+    <p><span class="badge badge--dark">Panel de Empresa</span></p>
+
+    @if (empresa(); as datos) {
+    <h1 class="dashboard__title">Hola, {{ datos.nombreComercial }}</h1>
+    } @else {
+    <h1 class="dashboard__title">Panel de empresa</h1>
+    <p class="dashboard__lead" role="status">
+      {{ error() || 'Cargando los datos de la empresa…' }}
+    </p>
+    @if (error()) {
+    <p>
+      <button class="btn btn--dark" type="button" (click)="cargar()">
+        Reintentar
+      </button>
+    </p>
+    } }
+  </main>
+</div>
