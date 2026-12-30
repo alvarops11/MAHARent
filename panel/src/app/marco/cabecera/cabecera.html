@@ -1,11 +1,7 @@
 <header class="header">
   <div class="header__inner">
     <a class="header__brand" href="/">
-      <img
-        class="header__logo"
-        alt="MAHARent Renting de Coches"
-        src="/assets/img/brand/logo.svg"
-      />
+      <img class="header__logo" alt="MAHARent Renting de Coches" src="/assets/img/brand/logo.svg" />
     </a>
     <nav
       #navegacion
@@ -18,25 +14,14 @@
         <li><a class="nav__link" href="/">Inicio</a></li>
         <li><a class="nav__link" href="/marketplace">Marketplace</a></li>
         <li>
-          <a
-            class="nav__link nav__link--active"
-            href="/panel"
-            aria-current="page"
-            >Empresas</a
-          >
+          <a class="nav__link nav__link--active" href="/panel" aria-current="page">Empresas</a>
         </li>
         <li><a class="nav__link" href="/contacto">Contacto</a></li>
       </ul>
     </nav>
     <div class="header__actions">
-      <button
-        class="btn btn--dark"
-        type="button"
-        [disabled]="saliendo()"
-        (click)="cerrarSesion()"
-      >
-        {{ errorAlSalir() ? 'No se ha podido cerrar. Reintentar' : 'Cerrar
-        sesión' }}
+      <button class="btn btn--dark" type="button" [disabled]="saliendo()" (click)="cerrarSesion()">
+        {{ errorAlSalir() ? 'No se ha podido cerrar. Reintentar' : 'Cerrar sesión' }}
       </button>
       <button
         #botonMenu

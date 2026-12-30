@@ -14,9 +14,7 @@ export const soloEmpresa: CanActivateFn = async (_ruta, estado) => {
 
     // Después de iniciar sesión, el login devuelve a la página que se había pedido.
     sesion.irA(
-      usuario
-        ? '/marketplace'
-        : `/login?volver=${encodeURIComponent(`/panel${estado.url}`)}`,
+      usuario ? '/marketplace' : `/login?volver=${encodeURIComponent(`/panel${estado.url}`)}`,
     );
     return false;
   } catch {

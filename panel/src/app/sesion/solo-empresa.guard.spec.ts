@@ -1,9 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import {
-  ActivatedRouteSnapshot,
-  RedirectCommand,
-  RouterStateSnapshot,
-} from '@angular/router';
+import { ActivatedRouteSnapshot, RedirectCommand, RouterStateSnapshot } from '@angular/router';
 import { Sesion, Usuario } from './sesion';
 import { soloEmpresa } from './solo-empresa.guard';
 
@@ -22,24 +18,17 @@ describe('soloEmpresa', () => {
       ],
     });
     return TestBed.runInInjectionContext(() =>
-      soloEmpresa(
-        {} as ActivatedRouteSnapshot,
-        { url: '/' } as RouterStateSnapshot,
-      ),
+      soloEmpresa({} as ActivatedRouteSnapshot, { url: '/' } as RouterStateSnapshot),
     );
   }
 
   it('deja pasar a una empresa', async () => {
-    expect(
-      await entrar(async () => ({ email: 'a@example.com', rol: 'empresa' })),
-    ).toBe(true);
+    expect(await entrar(async () => ({ email: 'a@example.com', rol: 'empresa' }))).toBe(true);
     expect(destino).toBeNull();
   });
 
   it('manda a un cliente al marketplace', async () => {
-    expect(
-      await entrar(async () => ({ email: 'a@example.com', rol: 'cliente' })),
-    ).toBe(false);
+    expect(await entrar(async () => ({ email: 'a@example.com', rol: 'cliente' }))).toBe(false);
     expect(destino).toBe('/marketplace');
   });
 
@@ -49,9 +38,7 @@ describe('soloEmpresa', () => {
   });
 
   it('avisa si la API no responde', async () => {
-    const resultado = await entrar(() =>
-      Promise.reject(new Error('sin conexión')),
-    );
+    const resultado = await entrar(() => Promise.reject(new Error('sin conexión')));
     expect(resultado).toBeInstanceOf(RedirectCommand);
     expect(destino).toBeNull();
   });

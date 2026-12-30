@@ -1,0 +1,49 @@
+<!-- El foco se mueve a mano: con <base href="/panel/">, un enlace a #panel podría cambiar de página. -->
+<a class="skip-link" href="#panel" (click)="contenido.focus(); $event.preventDefault()"
+  >Saltar al contenido principal</a
+>
+<app-cabecera />
+
+<div class="main dashboard">
+  <aside class="sidebar" aria-label="Panel de empresa">
+    <nav class="side-section" aria-labelledby="sidebar-operations">
+      <p class="side-section__title" id="sidebar-operations">Operaciones Flota</p>
+      <ul class="sidebar__menu">
+        <li>
+          <a
+            class="sidebar__link"
+            routerLink="/"
+            routerLinkActive="sidebar__link--active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+          >
+            <svg class="icon icon--md" aria-hidden="true">
+              <use href="/assets/icons/sprite.svg#icon-dashboard"></use>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a
+            class="sidebar__link"
+            routerLink="/vehiculos"
+            routerLinkActive="sidebar__link--active"
+            ariaCurrentWhenActive="page"
+          >
+            <svg class="icon icon--md" aria-hidden="true">
+              <use href="/assets/icons/sprite.svg#icon-directions-car"></use>
+            </svg>
+            Mis vehículos
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main #contenido class="dashboard__main" id="panel" tabindex="-1">
+    <p><span class="badge badge--dark">Panel de Empresa</span></p>
+    <div>
+      <router-outlet (activate)="alCambiarDePagina(contenido)" />
+    </div>
+  </main>
+</div>

@@ -2,7 +2,7 @@
 
 Panel privado de las empresas, hecho con **Angular 22** (MAN-07, #140). El resto de la web sigue en [`frontend/`](../frontend/README.md), en HTML y JavaScript.
 
-**Estado:** solo está la página inicial, con el control de acceso, el nombre de la empresa y el cierre de sesión. La flota, las solicitudes, los contratos y las cancelaciones están pendientes. Mientras tanto se mantiene `frontend/dashboard.html`.
+**Estado:** están el control de acceso, la página inicial y la lista de «Mis vehículos» con sus filtros. Crear, editar y publicar vehículos, las solicitudes, los contratos y las cancelaciones están pendientes. Mientras tanto se mantiene `frontend/dashboard.html`.
 
 ## Verlo en local
 
@@ -31,7 +31,12 @@ No se usa `ng serve`: abre otra dirección (`localhost:4200`) y el backend solo 
 | `app.routes.ts` | Qué página se ve en cada dirección |
 | `sesion/sesion.ts` | Servicio con los datos de la sesión |
 | `sesion/solo-empresa.guard.ts` | Guard: solo deja entrar a una empresa |
-| `cabecera/`, `inicio/`, `sin-conexion/` | Componentes que se ven en pantalla |
+| `marco/` | Lo común a todas las páginas: cabecera y menú lateral |
+| `flota/flota.ts` | Servicio con los vehículos de la empresa |
+| `flota/lista-vehiculos.*` | Página «Mis vehículos»: tabla y filtros |
+| `inicio/`, `sin-conexion/` | Las otras páginas |
+
+**Para añadir una página:** se crea su componente, se pone su línea en `children` de `app.routes.ts` y su enlace en `marco/marco.html`. El guard ya se aplica solo.
 
 ## Qué comparte con `frontend/`
 
