@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { fotosOrdenadas, textosVehiculo } from '@web/paginas/vehiculo-comun.js';
+import { Aviso, TextoAviso } from '../aviso/aviso';
 import { Flota, Vehiculo } from './flota';
 import { FormularioVehiculo } from './formulario-vehiculo';
 
@@ -40,7 +41,7 @@ function crearFila(vehiculo: Vehiculo) {
 
 @Component({
   selector: 'app-lista-vehiculos',
-  imports: [FormularioVehiculo],
+  imports: [Aviso, FormularioVehiculo],
   templateUrl: './lista-vehiculos.html',
 })
 export class ListaVehiculos {
@@ -51,7 +52,7 @@ export class ListaVehiculos {
   protected readonly filtro = signal(FILTROS[0]);
   protected readonly error = signal('');
   // Aviso con el resultado de la última acción.
-  protected readonly resultado = signal<{ texto: string; fallo?: boolean } | null>(null);
+  protected readonly resultado = signal<TextoAviso | null>(null);
   // El vehículo que se está publicando o retirando, para no enviar dos veces lo mismo.
   protected readonly enCurso = signal('');
 
