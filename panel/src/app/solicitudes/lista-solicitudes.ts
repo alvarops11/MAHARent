@@ -8,8 +8,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { textosVehiculo } from '@web/paginas/vehiculo-comun.js';
 import { Aviso, TextoAviso } from '../aviso/aviso';
+import { nombreCliente, textoDia, textoDuracion } from '../comun/textos-renting';
+import { Contratos } from '../contratos/contratos';
 import { Decision, Solicitud, Solicitudes } from './solicitudes';
 
 // Cómo se ve cada estado; clase es un modificador de .badge o de .status en el SCSS.
@@ -27,24 +30,45 @@ const FILTROS = [
   { nombre: 'Rechazadas', cumple: (s: Solicitud) => s.estado === 'rechazada' },
 ];
 
-// El inicio es un día sin hora, guardado en UTC. Sin timeZone podría verse el día anterior.
-const formatoDia = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' });
+// Lo que se puede hacer con una solicitud, con los textos de la ventana que lo confirma.
+type Accion = Decision | 'contrato';
+const ACCIONES = {
+  aceptada: {
+    titulo: '¿Aceptar la solicitud?',
+    boton: 'Aceptar solicitud',
+    consecuencia: 'Esta decisión no se puede deshacer.',
+  },
+  rechazada: {
+    titulo: '¿Rechazar la solicitud?',
+    boton: 'Rechazar solicitud',
+    consecuencia: 'Esta decisión no se puede deshacer.',
+  },
+  contrato: {
+    titulo: '¿Crear el contrato?',
+    boton: 'Crear contrato',
+    consecuencia: 'El vehículo pasará a estar ocupado y estas condiciones ya no se podrán cambiar.',
+  },
+};
+
 const formatoRecibida = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'short' });
 
 // Lo que se ve de cada solicitud.
-function crearFicha(solicitud: Solicitud) {
-  const { cliente, vehiculo, estado } = solicitud;
-  const { nombre, precio } = textosVehiculo(vehiculo);
-  const activa = estado === 'pendiente' || estado === 'aceptada';
+function crearFicha(solicitud: Solicitud, conContrato: boolean) {
+  const { cliente, vehiculo, estado, precioMensual } = solicitud;
+  const { nombre, precio } = textosVehiculo({ ...vehiculo, precioMensual });
+  // Rechazada, cancelada o ya con contrato: por esta parte no queda nada que hacer.
+  const activa = estado === 'pendiente' || (estado === 'aceptada' && !conContrato);
   return {
     solicitud,
-    cliente: [cliente.nombre, cliente.apellidos].filter(Boolean).join(' ') || 'Cliente sin nombre',
-    // El correo solo hace falta mientras la solicitud sigue adelante.
+    conContrato,
+    cliente: nombreCliente(cliente),
+    // El correo solo hace falta mientras la solicitud sigue adelante. Después, lo enseña el contrato.
     email: activa ? cliente.email : undefined,
     vehiculo: `${nombre} (${vehiculo.matricula})`,
-    precio: `${precio}/mes`,
-    duracion: solicitud.duracionMeses === 1 ? '1 mes' : `${solicitud.duracionMeses} meses`,
-    inicio: formatoDia.format(new Date(solicitud.fechaInicioDeseada)),
+    // Con contrato, el precio se consulta allí.
+    precio: conContrato ? undefined : `${precio}/mes`,
+    duracion: textoDuracion(solicitud.duracionMeses),
+    inicio: textoDia(solicitud.fechaInicioDeseada),
     recibida: formatoRecibida.format(new Date(solicitud.creadoEn)),
     estado: ESTADOS[estado],
   };
@@ -52,25 +76,29 @@ function crearFicha(solicitud: Solicitud) {
 
 @Component({
   selector: 'app-lista-solicitudes',
-  imports: [Aviso],
+  imports: [Aviso, RouterLink],
   templateUrl: './lista-solicitudes.html',
 })
 export class ListaSolicitudes {
   private readonly servicio = inject(Solicitudes);
+  private readonly contratos = inject(Contratos);
   private readonly injector = inject(Injector);
   private readonly ventana = viewChild.required<ElementRef<HTMLDialogElement>>('ventana');
 
   // null mientras se cargan.
   private readonly solicitudes = signal<Solicitud[] | null>(null);
+  // Las solicitudes que ya tienen contrato. La solicitud no lo dice: lo dice el contrato (T-11).
+  private readonly conContrato = signal<ReadonlySet<string>>(new Set());
   protected readonly filtro = signal(FILTROS[0]);
   protected readonly error = signal('');
   protected readonly resultado = signal<TextoAviso | null>(null);
 
-  // Lo que se está confirmando en la ventana: qué solicitud y si se acepta o se rechaza.
+  // Lo que se está confirmando en la ventana: qué solicitud y qué se va a hacer con ella.
   protected readonly porConfirmar = signal<{
     ficha: ReturnType<typeof crearFicha>;
-    decision: Decision;
+    accion: Accion;
   } | null>(null);
+  protected readonly textos = ACCIONES;
   protected readonly errorAlResolver = signal('');
   protected readonly enviando = signal(false);
 
@@ -83,7 +111,7 @@ export class ListaSolicitudes {
           Number(b.estado === 'pendiente') - Number(a.estado === 'pendiente') ||
           b.creadoEn.localeCompare(a.creadoEn),
       )
-      .map(crearFicha),
+      .map((solicitud) => crearFicha(solicitud, this.conContrato().has(solicitud.id))),
   );
   protected readonly pestanas = computed(() =>
     FILTROS.map((filtro) => ({
@@ -107,15 +135,20 @@ export class ListaSolicitudes {
   protected async cargar(): Promise<void> {
     this.error.set('');
     try {
-      this.solicitudes.set(await this.servicio.listar());
+      const [solicitudes, contratos] = await Promise.all([
+        this.servicio.listar(),
+        this.contratos.listar(),
+      ]);
+      this.solicitudes.set(solicitudes);
+      this.conContrato.set(new Set(contratos.map((contrato) => contrato.solicitudId)));
     } catch (error) {
       this.error.set((error as Error).message);
     }
   }
 
-  // Se pide confirmación porque una solicitud resuelta no puede volver a estar pendiente (T-11).
-  protected confirmar(ficha: ReturnType<typeof crearFicha>, decision: Decision): void {
-    this.porConfirmar.set({ ficha, decision });
+  // Se pide confirmación porque ninguna de las tres acciones se puede deshacer (T-11).
+  protected confirmar(ficha: ReturnType<typeof crearFicha>, accion: Accion): void {
+    this.porConfirmar.set({ ficha, accion });
     this.errorAlResolver.set('');
     this.ventana().nativeElement.showModal();
   }
@@ -124,31 +157,37 @@ export class ListaSolicitudes {
     this.ventana().nativeElement.close();
   }
 
-  protected async resolver(): Promise<void> {
+  protected async enviar(): Promise<void> {
     const pedido = this.porConfirmar();
     if (!pedido || this.enviando()) return;
 
-    const { ficha, decision } = pedido;
+    const { ficha, accion } = pedido;
+    const { id } = ficha.solicitud;
     this.enviando.set(true);
     this.errorAlResolver.set('');
     try {
-      const resuelta = await this.servicio.resolver(ficha.solicitud, decision);
+      if (accion === 'contrato') {
+        await this.contratos.crear(id);
+        this.conContrato.update((ids) => new Set(ids).add(id));
+        this.resultado.set({ texto: `Contrato de ${ficha.cliente} creado.` });
+      } else {
+        const resuelta = await this.servicio.resolver(ficha.solicitud, accion);
+        this.solicitudes.update((lista) => (lista ?? []).map((s) => (s.id === id ? resuelta : s)));
+        // Si con el filtro puesto no se vería, se quita para que no parezca que ha desaparecido.
+        if (!this.filtro().cumple(resuelta)) this.filtro.set(FILTROS[0]);
+        this.resultado.set({ texto: `Solicitud de ${ficha.cliente} ${accion}.` });
+      }
       this.cerrar();
-      this.solicitudes.update((lista) =>
-        (lista ?? []).map((s) => (s.id === resuelta.id ? resuelta : s)),
-      );
-      // Si con el filtro puesto no se vería, se quita para que no parezca que ha desaparecido.
-      if (!this.filtro().cumple(resuelta)) this.filtro.set(FILTROS[0]);
-      this.resultado.set({ texto: `Solicitud de ${ficha.cliente} ${decision}.` });
-      this.enfocar(resuelta.id);
+      this.enfocar(id);
     } catch (error) {
       const { message, status } = error as Error & { status?: number };
       if (status === 409) {
-        // Ya no estaba pendiente; por ejemplo, el cliente la ha cancelado. Se vuelve a pedir la lista.
+        // Algo ha cambiado mientras tanto; por ejemplo, el cliente la ha cancelado o el vehículo ya
+        // está ocupado. Se vuelve a pedir la lista.
         this.cerrar();
         this.resultado.set({ texto: message, fallo: true });
         await this.cargar();
-        this.enfocar(ficha.solicitud.id);
+        this.enfocar(id);
       } else {
         this.errorAlResolver.set(message);
       }
@@ -157,7 +196,7 @@ export class ListaSolicitudes {
     }
   }
 
-  // Los botones de la solicitud desaparecen al resolverla: el foco pasa a la propia solicitud.
+  // El botón pulsado desaparece al terminar: el foco pasa a la propia solicitud.
   private enfocar(id: string): void {
     afterNextRender(() => document.getElementById(id)?.focus(), { injector: this.injector });
   }
