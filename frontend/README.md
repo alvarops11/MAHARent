@@ -35,7 +35,8 @@ frontend/
 │   ├── cabecera.js botones de la cabecera según haya sesión o no
 │   ├── formularios.js  envío de formularios y errores de la API
 │   ├── api/        llamadas a la API (el único fetch está en cliente.js)
-│   └── paginas/    un módulo por página que pinta los datos de la API
+│   ├── paginas/    un módulo por página que pinta los datos de la API
+│   └── vendor/     código de otros, sin modificar: visor 3D model-viewer 4.0.0 y su licencia (Apache 2.0)
 ├── scripts/        build-icons.mjs (sprite de iconos) y api-ejemplo.mjs (API provisional)
 ├── svgo.config.js  configuración de SVGO (optimización de SVG)
 └── assets/
