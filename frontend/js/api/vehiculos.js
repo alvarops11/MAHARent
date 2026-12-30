@@ -37,8 +37,8 @@ export function cambiarDisponibilidad(vehiculoId, cambios) {
   return api.patch(`${FLOTA}/${encodeURIComponent(vehiculoId)}/availability`, cambios);
 }
 
-export function publicarVehiculo(vehiculoId, datos) {
-  return api.post(`${FLOTA}/${encodeURIComponent(vehiculoId)}/publication`, datos);
+export function publicarVehiculo(vehiculoId) {
+  return api.post(`${FLOTA}/${encodeURIComponent(vehiculoId)}/publication`);
 }
 
 export function retirarPublicacion(vehiculoId) {

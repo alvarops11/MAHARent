@@ -164,7 +164,7 @@ createServer(async (peticion, respuesta) => {
       'Access-Control-Allow-Origin': WEB,
       'Access-Control-Allow-Credentials': 'true',
       'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE',
       'Set-Cookie': cookies,
     });
     respuesta.end(cuerpo === undefined ? undefined : JSON.stringify(cuerpo));
@@ -298,6 +298,24 @@ createServer(async (peticion, respuesta) => {
       }
     } else {
       fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
+    }
+    return;
+  }
+
+  // Publicar un vehículo (POST) o retirarlo del marketplace (DELETE).
+  const idPublicacion = pathname.match(/^\/api\/v1\/companies\/me\/vehicles\/([^/]+)\/publication$/)?.[1];
+  if (idPublicacion && ['POST', 'DELETE'].includes(peticion.method)) {
+    const actual = vehiculos.find((v) => v.id === idPublicacion && v.empresaId === usuario?.empresaId);
+
+    if (!usuario) {
+      fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+    } else if (usuario.rol !== 'empresa') {
+      fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+    } else if (!actual) {
+      fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
+    } else {
+      actual.estadoPublicacion = peticion.method === 'POST' ? 'publicado' : 'retirado';
+      correcto(actual);
     }
     return;
   }
