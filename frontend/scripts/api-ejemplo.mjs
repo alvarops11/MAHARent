@@ -93,6 +93,34 @@ const usuarios = [
   { id: 'usuario-2', email: 'empresa@example.com', password: 'ejemplo-empresa', rol: 'empresa', empresaId: 'empresa-1' },
 ];
 
+// Solicitudes de renting, con los campos de la T-11 (#108). Los clientes son inventados.
+const cliente = (id, nombre, apellidos, email) => ({ id, nombre, apellidos, email });
+const lucia = cliente('usuario-1', 'Lucía', 'Martín Ruiz', 'cliente@example.com');
+const pablo = cliente('usuario-3', 'Pablo', 'Gómez Vidal', 'pablo@example.com');
+const solicitud = (numero, quien, numeroVehiculo, estado, creadoEn, fechaInicioDeseada, duracionMeses) => ({
+  id: `solicitud-${numero}`, empresaId: 'empresa-1', cliente: quien, vehiculoId: `ejemplo-${numeroVehiculo}`,
+  estado, creadoEn, fechaInicioDeseada, duracionMeses,
+});
+const solicitudes = [
+  solicitud(1, lucia, 1, 'pendiente', '2026-12-29T09:42:00Z', '2027-02-01T00:00:00Z', 36),
+  solicitud(2, pablo, 4, 'pendiente', '2026-12-28T17:15:00Z', '2027-01-15T00:00:00Z', 24),
+  solicitud(3, pablo, 2, 'aceptada', '2026-12-22T11:00:00Z', '2027-01-10T00:00:00Z', 48),
+  solicitud(4, lucia, 5, 'rechazada', '2026-12-20T10:30:00Z', '2027-01-07T00:00:00Z', 60),
+  solicitud(5, lucia, 7, 'cancelada', '2026-12-18T08:05:00Z', '2027-01-07T00:00:00Z', 12),
+];
+
+// Cómo la recibe la empresa: en lugar de los identificadores, los datos que enseña el panel. El
+// correo del cliente solo va mientras la solicitud está activa.
+function solicitudParaEmpresa({ cliente: { nombre, apellidos, email }, vehiculoId, ...datos }) {
+  const { matricula, marca, modelo, anio, precioMensual } = vehiculos.find((v) => v.id === vehiculoId);
+  const activa = ['pendiente', 'aceptada'].includes(datos.estado);
+  return {
+    ...datos,
+    cliente: activa ? { nombre, apellidos, email } : { nombre, apellidos },
+    vehiculo: { matricula, marca, modelo, anio, precioMensual },
+  };
+}
+
 // Sesiones en memoria: se pierden al parar el programa. La API real usa un JWT (T-14).
 // SEGUNDOS_ACCESO=10 npm run api:ejemplo hace que el acceso caduque antes, para probarlo.
 const SEGUNDOS_ACCESO = Number(process.env.SEGUNDOS_ACCESO ?? 15 * 60);
@@ -316,6 +344,34 @@ createServer(async (peticion, respuesta) => {
     } else {
       actual.estadoPublicacion = peticion.method === 'POST' ? 'publicado' : 'retirado';
       correcto(actual);
+    }
+    return;
+  }
+
+  // Solicitudes que recibe la empresa: verlas (GET) y aceptar o rechazar una (PATCH).
+  const rutaSolicitudes = pathname.match(/^\/api\/v1\/companies\/me\/renting-requests(?:\/([^/]+)\/status)?$/);
+  if (rutaSolicitudes) {
+    const recibidas = solicitudes.filter((s) => s.empresaId === usuario?.empresaId);
+    const actual = recibidas.find((s) => s.id === rutaSolicitudes[1]);
+
+    if (!usuario) {
+      fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+    } else if (usuario.rol !== 'empresa') {
+      fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+    } else if (peticion.method === 'GET' && !rutaSolicitudes[1]) {
+      correcto(recibidas.map(solicitudParaEmpresa));
+    } else if (peticion.method === 'PATCH' && actual) {
+      const { estado } = await leerJson(peticion);
+      if (!['aceptada', 'rechazada'].includes(estado)) {
+        fallo(400, 'INVALID_BODY', 'El estado tiene que ser «aceptada» o «rechazada».');
+      } else if (actual.estado !== 'pendiente') {
+        fallo(409, 'CONFLICT', 'Esta solicitud ya no está pendiente.');
+      } else {
+        actual.estado = estado;
+        correcto(solicitudParaEmpresa(actual));
+      }
+    } else {
+      fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
     }
     return;
   }

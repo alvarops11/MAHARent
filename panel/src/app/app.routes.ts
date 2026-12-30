@@ -3,6 +3,7 @@ import { ListaVehiculos } from './flota/lista-vehiculos';
 import { Inicio } from './inicio/inicio';
 import { Marco } from './marco/marco';
 import { soloEmpresa } from './sesion/solo-empresa.guard';
+import { ListaSolicitudes } from './solicitudes/lista-solicitudes';
 import { SinConexion } from './sin-conexion/sin-conexion';
 
 // Qué componente se ve en cada dirección. Todas empiezan por /panel (index.html, <base>).
@@ -17,6 +18,7 @@ export const routes: Routes = [
     children: [
       { path: '', component: Inicio, title: 'Panel de empresa | MAHARent' },
       { path: 'vehiculos', component: ListaVehiculos, title: 'Mis vehículos | MAHARent' },
+      { path: 'solicitudes', component: ListaSolicitudes, title: 'Solicitudes | MAHARent' },
     ],
   },
   { path: '**', redirectTo: '' },

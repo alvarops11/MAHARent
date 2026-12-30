@@ -1,0 +1,107 @@
+<section class="panel" aria-labelledby="requests-title">
+  <header class="panel__header">
+    <h1 class="panel__title" id="requests-title">Solicitudes</h1>
+    <ul class="tabs panel__tabs" aria-label="Filtrar solicitudes por estado">
+      @for (pestana of pestanas(); track pestana.filtro) {
+        <li>
+          <button
+            class="tabs__tab"
+            type="button"
+            [class.tabs__tab--active]="pestana.filtro === filtro()"
+            [attr.aria-pressed]="pestana.filtro === filtro()"
+            (click)="filtro.set(pestana.filtro)"
+          >
+            {{ pestana.filtro.nombre }} ({{ pestana.total }})
+          </button>
+        </li>
+      }
+    </ul>
+  </header>
+
+  <p class="dashboard__lead" role="status">{{ aviso() }}</p>
+  @if (error()) {
+    <p><button class="btn btn--dark" type="button" (click)="cargar()">Reintentar</button></p>
+  }
+
+  @if (fichas().length > 0) {
+    <ul class="activity">
+      @for (ficha of fichas(); track ficha.solicitud.id) {
+        <li class="activity__item" tabindex="-1" [id]="ficha.solicitud.id">
+          <h2 class="activity__name">
+            <span class="activity__applicant">{{ ficha.cliente }}</span>
+            <span class="badge" [class]="ficha.estado.clase">{{ ficha.estado.texto }}</span>
+          </h2>
+          <p class="activity__meta">
+            <span class="activity__meta-item">{{ ficha.vehiculo }}</span>
+            <strong class="activity__meta-item">{{ ficha.precio }}</strong>
+            <span class="activity__meta-item">{{ ficha.duracion }}</span>
+            <span class="activity__meta-item">Desde el {{ ficha.inicio }}</span>
+          </p>
+          <p class="activity__meta">
+            <span class="activity__meta-item">Recibida el {{ ficha.recibida }}</span>
+            @if (ficha.email) {
+              <span class="activity__meta-item">
+                <a [href]="'mailto:' + ficha.email">{{ ficha.email }}</a>
+              </span>
+            }
+          </p>
+          @if (ficha.solicitud.estado === 'pendiente') {
+            <ul class="activity__actions">
+              <li>
+                <button
+                  class="btn btn--outline activity__button"
+                  type="button"
+                  (click)="confirmar(ficha, 'rechazada')"
+                >
+                  Rechazar<span class="u-visually-hidden">
+                    la solicitud de {{ ficha.cliente }}</span
+                  >
+                </button>
+              </li>
+              <li>
+                <button
+                  class="btn btn--cta activity__button"
+                  type="button"
+                  (click)="confirmar(ficha, 'aceptada')"
+                >
+                  Aceptar<span class="u-visually-hidden"> la solicitud de {{ ficha.cliente }}</span>
+                </button>
+              </li>
+            </ul>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<dialog #ventana class="modal" aria-labelledby="resolver-titulo" aria-describedby="resolver-texto">
+  @if (porConfirmar(); as pedido) {
+    <header class="modal__header">
+      <h2 class="modal__title" id="resolver-titulo">
+        {{ pedido.decision === 'aceptada' ? '¿Aceptar la solicitud?' : '¿Rechazar la solicitud?' }}
+      </h2>
+    </header>
+    <div class="modal__body form">
+      <p id="resolver-texto">
+        {{ pedido.ficha.cliente }} pide el {{ pedido.ficha.vehiculo }} durante
+        {{ pedido.ficha.duracion }}, desde el {{ pedido.ficha.inicio }}. Esta decisión no se puede
+        deshacer.
+      </p>
+      <p class="form__status" role="alert" [hidden]="!errorAlResolver()">{{ errorAlResolver() }}</p>
+    </div>
+    <footer class="modal__footer">
+      <button class="btn btn--ghost" type="button" (click)="cerrar()">Cancelar</button>
+      <button
+        class="btn btn--dark"
+        type="button"
+        [attr.aria-disabled]="enviando() || null"
+        (click)="resolver()"
+      >
+        {{ pedido.decision === 'aceptada' ? 'Aceptar solicitud' : 'Rechazar solicitud' }}
+      </button>
+    </footer>
+  }
+</dialog>
+
+<app-aviso [(aviso)]="resultado" />

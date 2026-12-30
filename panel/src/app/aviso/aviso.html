@@ -1,0 +1,24 @@
+<div class="toasts" role="status">
+  @if (aviso(); as datos) {
+    <p class="toast toast--visible" [class]="datos.fallo ? 'toast--warn' : 'toast--success'">
+      <svg class="icon icon--md toast__icon" aria-hidden="true">
+        <use
+          [attr.href]="
+            '/assets/icons/sprite.svg#icon-' + (datos.fallo ? 'warning' : 'check-circle')
+          "
+        ></use>
+      </svg>
+      <span>{{ datos.texto }}</span>
+      <button
+        class="toast__close"
+        type="button"
+        aria-label="Cerrar aviso"
+        (click)="aviso.set(null)"
+      >
+        <svg class="icon icon--sm" aria-hidden="true">
+          <use href="/assets/icons/sprite.svg#icon-close"></use>
+        </svg>
+      </button>
+    </p>
+  }
+</div>
