@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { ListaCancelaciones } from './cancelaciones/lista-cancelaciones';
 import { ListaContratos } from './contratos/lista-contratos';
 import { ListaVehiculos } from './flota/lista-vehiculos';
 import { Inicio } from './inicio/inicio';
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: 'vehiculos', component: ListaVehiculos, title: 'Mis vehículos | MAHARent' },
       { path: 'solicitudes', component: ListaSolicitudes, title: 'Solicitudes | MAHARent' },
       { path: 'contratos', component: ListaContratos, title: 'Contratos | MAHARent' },
+      { path: 'cancelaciones', component: ListaCancelaciones, title: 'Cancelaciones | MAHARent' },
     ],
   },
   { path: '**', redirectTo: '' },

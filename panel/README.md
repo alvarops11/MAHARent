@@ -2,7 +2,7 @@
 
 Panel privado de las empresas, hecho con **Angular 22** (MAN-07, #140). El resto de la web sigue en [`frontend/`](../frontend/README.md), en HTML y JavaScript.
 
-**Estado:** están el control de acceso, la página inicial y «Mis vehículos», con sus filtros, el formulario para crear y editar y el botón para publicar o retirar, y las solicitudes recibidas, que se pueden aceptar o rechazar, y los contratos, que se crean desde una solicitud aceptada. Las cancelaciones están pendientes. Mientras tanto se mantiene `frontend/dashboard.html`.
+**Estado:** están el control de acceso, la página inicial, «Mis vehículos» (con sus filtros, el formulario para crear y editar y el botón para publicar o retirar), «Solicitudes», «Contratos» y «Cancelaciones». Las páginas del cliente están pendientes, y `frontend/dashboard.html` se mantiene hasta que este panel lo sustituya.
 
 ## Verlo en local
 
@@ -37,6 +37,7 @@ No se usa `ng serve`: abre otra dirección (`localhost:4200`) y el backend solo 
 | `flota/formulario-vehiculo.*` | Ventana para crear o editar un vehículo (formulario reactivo) |
 | `solicitudes/` | Página «Solicitudes» y su servicio: aceptar, rechazar y crear el contrato, con confirmación |
 | `contratos/` | Página «Contratos» y su servicio: condiciones y días transcurridos |
+| `cancelaciones/` | Página «Cancelaciones» y su servicio: aceptar y rechazar, con confirmación |
 | `comun/textos-renting.ts` | Textos que comparten las solicitudes y los contratos |
 | `aviso/` | Aviso con el resultado de una acción, común a varias páginas |
 | `inicio/`, `sin-conexion/` | Las otras páginas |
