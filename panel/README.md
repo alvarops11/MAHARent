@@ -2,7 +2,7 @@
 
 Panel privado de las empresas, hecho con **Angular 22** (MAN-07, #140). El resto de la web sigue en [`frontend/`](../frontend/README.md), en HTML y JavaScript.
 
-**Estado:** están el control de acceso, la página inicial, «Mis vehículos» (con sus filtros, el formulario para crear y editar y el botón para publicar o retirar), «Solicitudes», «Contratos» y «Cancelaciones». Las páginas del cliente están pendientes, y `frontend/dashboard.html` se mantiene hasta que este panel lo sustituya.
+**Estado:** están el control de acceso, la página inicial, «Mis vehículos» (con sus filtros, el formulario para crear y editar y el botón para publicar o retirar), «Solicitudes», «Contratos» y «Cancelaciones». Sustituye a `frontend/dashboard.html`, que se ha quitado. Las páginas del cliente están pendientes.
 
 ## Verlo en local
 
