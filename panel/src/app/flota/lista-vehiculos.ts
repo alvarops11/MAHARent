@@ -25,10 +25,14 @@ const FILTROS = [
 
 // Lo que se ve en cada fila de la tabla.
 function crearFila(vehiculo: Vehiculo) {
+  // Los mismos textos que en el marketplace: nombre, precio con €, meses…
+  const textos = textosVehiculo(vehiculo);
   return {
     vehiculo,
-    // Los mismos textos que en el marketplace: nombre, precio con €, meses…
-    textos: textosVehiculo(vehiculo),
+    textos,
+    // Con la matrícula, un lector de pantalla distingue los botones de cada fila.
+    referencia: `${textos.nombre}, matrícula ${vehiculo.matricula}`,
+    publicado: vehiculo.estadoPublicacion === 'publicado',
     foto: fotosOrdenadas(vehiculo)[0]?.url,
     etiquetas: [DISPONIBILIDAD[vehiculo.disponibilidad], PUBLICACION[vehiculo.estadoPublicacion]],
   };
@@ -46,8 +50,10 @@ export class ListaVehiculos {
   private readonly vehiculos = signal<Vehiculo[] | null>(null);
   protected readonly filtro = signal(FILTROS[0]);
   protected readonly error = signal('');
-  // Confirmación después de guardar.
-  protected readonly confirmacion = signal('');
+  // Aviso con el resultado de la última acción.
+  protected readonly resultado = signal<{ texto: string; fallo?: boolean } | null>(null);
+  // El vehículo que se está publicando o retirando, para no enviar dos veces lo mismo.
+  protected readonly enCurso = signal('');
 
   // computed: un valor que se calcula a partir de otros. Si cambian los vehículos o el filtro,
   // Angular vuelve a calcular las filas y actualiza la tabla.
@@ -85,20 +91,42 @@ export class ListaVehiculos {
     }
   }
 
+  protected async cambiarPublicacion(vehiculo: Vehiculo): Promise<void> {
+    if (this.enCurso()) return;
+
+    this.enCurso.set(vehiculo.id);
+    try {
+      const cambiado = await this.flota.cambiarPublicacion(vehiculo);
+      const publicado = cambiado.estadoPublicacion === 'publicado';
+      this.ponerEnLaLista(
+        cambiado,
+        publicado ? 'publicado en el marketplace' : 'retirado del marketplace',
+      );
+    } catch (error) {
+      this.resultado.set({ texto: (error as Error).message, fallo: true });
+    } finally {
+      this.enCurso.set('');
+    }
+  }
+
   // El formulario avisa cuando la API ya ha guardado el vehículo.
   protected alGuardar(guardado: Vehiculo): void {
-    const actuales = this.vehiculos() ?? [];
-    const esNuevo = !actuales.some((v) => v.id === guardado.id);
+    const esNuevo = !this.vehiculos()?.some((v) => v.id === guardado.id);
+    this.ponerEnLaLista(guardado, esNuevo ? 'añadido a la flota' : 'actualizado');
+  }
 
+  // Cambia el vehículo en la lista, o lo añade si no estaba, y avisa de lo que ha pasado.
+  private ponerEnLaLista(guardado: Vehiculo, accion: string): void {
+    const actuales = this.vehiculos() ?? [];
     this.vehiculos.set(
-      esNuevo
-        ? [guardado, ...actuales]
-        : actuales.map((v) => (v.id === guardado.id ? guardado : v)),
+      actuales.some((v) => v.id === guardado.id)
+        ? actuales.map((v) => (v.id === guardado.id ? guardado : v))
+        : [guardado, ...actuales],
     );
     // Si con el filtro puesto no se vería, se quita para que no parezca que ha desaparecido.
     if (!this.filtro().cumple(guardado)) this.filtro.set(FILTROS[0]);
-    this.confirmacion.set(
-      `${guardado.marca} ${guardado.modelo} (${guardado.matricula}) ${esNuevo ? 'añadido a la flota' : 'actualizado'}.`,
-    );
+    this.resultado.set({
+      texto: `${guardado.marca} ${guardado.modelo} (${guardado.matricula}) ${accion}.`,
+    });
   }
 }

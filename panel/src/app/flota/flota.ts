@@ -1,5 +1,11 @@
 import { Injectable } from '@angular/core';
-import { actualizarVehiculo, crearVehiculo, listarFlota } from '@web/api/vehiculos.js';
+import {
+  actualizarVehiculo,
+  crearVehiculo,
+  listarFlota,
+  publicarVehiculo,
+  retirarPublicacion,
+} from '@web/api/vehiculos.js';
 
 // Lo que rellena la empresa en el formulario. Son los campos de la T-11 (#108).
 export interface DatosVehiculo {
@@ -29,5 +35,15 @@ export class Flota {
   // Crea el vehículo o, si se indica su id, lo modifica. Devuelve cómo ha quedado.
   guardar(datos: DatosVehiculo, id?: string): Promise<Vehiculo> {
     return id ? actualizarVehiculo(id, datos) : crearVehiculo(datos);
+  }
+
+  // Lo enseña en el marketplace o, si ya estaba publicado, lo retira. Retirar no borra nada (T-09).
+  async cambiarPublicacion(vehiculo: Vehiculo): Promise<Vehiculo> {
+    if (vehiculo.estadoPublicacion === 'publicado') {
+      await retirarPublicacion(vehiculo.id);
+      return { ...vehiculo, estadoPublicacion: 'retirado' };
+    }
+    await publicarVehiculo(vehiculo.id);
+    return { ...vehiculo, estadoPublicacion: 'publicado' };
   }
 }

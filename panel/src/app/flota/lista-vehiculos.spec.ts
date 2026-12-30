@@ -18,8 +18,16 @@ const vehiculo = (cambios: Partial<Vehiculo>): Vehiculo => ({
 
 describe('ListaVehiculos', () => {
   // Pinta la página con una flota de mentira, sin llamar a la API.
-  async function abrir(listar: () => Promise<Vehiculo[]>) {
-    TestBed.configureTestingModule({ providers: [{ provide: Flota, useValue: { listar } }] });
+  async function abrir(
+    listar: () => Promise<Vehiculo[]>,
+    cambiarPublicacion = async (v: Vehiculo): Promise<Vehiculo> => ({
+      ...v,
+      estadoPublicacion: v.estadoPublicacion === 'publicado' ? 'retirado' : 'publicado',
+    }),
+  ) {
+    TestBed.configureTestingModule({
+      providers: [{ provide: Flota, useValue: { listar, cambiarPublicacion } }],
+    });
     const pagina = TestBed.createComponent(ListaVehiculos);
     await pagina.whenStable();
     return { pagina, html: pagina.nativeElement as HTMLElement };
@@ -78,5 +86,31 @@ describe('ListaVehiculos', () => {
       ?.click();
     await pagina.whenStable();
     expect(html.querySelectorAll('tbody tr').length).toBe(1);
+  });
+
+  it('publica y retira con el mismo botón', async () => {
+    const { pagina, html } = await abrir(async () => [vehiculo({ estadoPublicacion: 'borrador' })]);
+    const boton = html.querySelector('button[aria-label^="Publicar"]') as HTMLButtonElement;
+    boton.click();
+    await pagina.whenStable();
+    expect(html.querySelector('tbody')?.textContent).toContain('Publicado');
+    expect(boton.getAttribute('aria-label')).toBe('Retirar BMW X1, matrícula 0001BBB');
+
+    boton.click();
+    await pagina.whenStable();
+    expect(html.querySelector('tbody')?.textContent).toContain('Retirado');
+  });
+
+  it('si la API no deja publicar, avisa y no cambia el estado', async () => {
+    const { pagina, html } = await abrir(
+      async () => [vehiculo({ estadoPublicacion: 'borrador' })],
+      async () => {
+        throw new Error('No se puede publicar');
+      },
+    );
+    (html.querySelector('button[aria-label^="Publicar"]') as HTMLButtonElement).click();
+    await pagina.whenStable();
+    expect(html.querySelector('.toast')?.textContent).toContain('No se puede publicar');
+    expect(html.querySelector('tbody')?.textContent).toContain('Borrador');
   });
 });

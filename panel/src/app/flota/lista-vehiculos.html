@@ -89,12 +89,35 @@
                 {{ fila.textos.duracion }}
               </td>
               <td class="data-table__td fleet-cell fleet-cell--end">
+                @if (fila.vehiculo.estadoPublicacion !== 'archivado') {
+                  <!-- Un solo botón que cambia de icono y de nombre: así no pierde el foco al pulsarlo. -->
+                  <button
+                    class="icon-button"
+                    type="button"
+                    [title]="
+                      fila.publicado ? 'Retirar del marketplace' : 'Publicar en el marketplace'
+                    "
+                    [attr.aria-label]="
+                      (fila.publicado ? 'Retirar ' : 'Publicar ') + fila.referencia
+                    "
+                    [attr.aria-disabled]="enCurso() === fila.vehiculo.id || null"
+                    (click)="cambiarPublicacion(fila.vehiculo)"
+                  >
+                    <svg class="icon icon--md" aria-hidden="true">
+                      <use
+                        [attr.href]="
+                          '/assets/icons/sprite.svg#icon-' +
+                          (fila.publicado ? 'visibility-off' : 'storefront')
+                        "
+                      ></use>
+                    </svg>
+                  </button>
+                }
                 <button
                   class="icon-button"
                   type="button"
-                  [attr.aria-label]="
-                    'Editar ' + fila.textos.nombre + ', matrícula ' + fila.vehiculo.matricula
-                  "
+                  title="Editar"
+                  [attr.aria-label]="'Editar ' + fila.referencia"
                   (click)="formulario.abrir(fila.vehiculo)"
                 >
                   <svg class="icon icon--md" aria-hidden="true">
@@ -113,17 +136,21 @@
 <app-formulario-vehiculo #formulario (guardado)="alGuardar($event)" />
 
 <div class="toasts" role="status">
-  @if (confirmacion()) {
-    <p class="toast toast--success toast--visible">
+  @if (resultado(); as aviso) {
+    <p class="toast toast--visible" [class]="aviso.fallo ? 'toast--warn' : 'toast--success'">
       <svg class="icon icon--md toast__icon" aria-hidden="true">
-        <use href="/assets/icons/sprite.svg#icon-check-circle"></use>
+        <use
+          [attr.href]="
+            '/assets/icons/sprite.svg#icon-' + (aviso.fallo ? 'warning' : 'check-circle')
+          "
+        ></use>
       </svg>
-      <span>{{ confirmacion() }}</span>
+      <span>{{ aviso.texto }}</span>
       <button
         class="toast__close"
         type="button"
         aria-label="Cerrar aviso"
-        (click)="confirmacion.set('')"
+        (click)="resultado.set(null)"
       >
         <svg class="icon icon--sm" aria-hidden="true">
           <use href="/assets/icons/sprite.svg#icon-close"></use>
