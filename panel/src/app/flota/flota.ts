@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
-import { listarFlota } from '@web/api/vehiculos.js';
+import { actualizarVehiculo, crearVehiculo, listarFlota } from '@web/api/vehiculos.js';
 
-// Los campos de la T-11 (#108) que usa el panel.
-export interface Vehiculo {
-  id: string;
+// Lo que rellena la empresa en el formulario. Son los campos de la T-11 (#108).
+export interface DatosVehiculo {
   matricula: string;
   marca: string;
   modelo: string;
@@ -11,6 +10,12 @@ export interface Vehiculo {
   precioMensual: number;
   duracionRenting: number;
   disponibilidad: 'disponible' | 'ocupado';
+  descripcion: string;
+}
+
+// Un vehículo guardado: esos datos más lo que decide la API.
+export interface Vehiculo extends DatosVehiculo {
+  id: string;
   estadoPublicacion: 'borrador' | 'publicado' | 'retirado' | 'archivado';
 }
 
@@ -19,5 +24,10 @@ export interface Vehiculo {
 export class Flota {
   listar(): Promise<Vehiculo[]> {
     return listarFlota();
+  }
+
+  // Crea el vehículo o, si se indica su id, lo modifica. Devuelve cómo ha quedado.
+  guardar(datos: DatosVehiculo, id?: string): Promise<Vehiculo> {
+    return id ? actualizarVehiculo(id, datos) : crearVehiculo(datos);
   }
 }

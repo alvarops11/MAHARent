@@ -10,6 +10,7 @@ const vehiculo = (cambios: Partial<Vehiculo>): Vehiculo => ({
   anio: 2025,
   precioMensual: 449,
   duracionRenting: 36,
+  descripcion: 'De prueba',
   disponibilidad: 'disponible',
   estadoPublicacion: 'publicado',
   ...cambios,

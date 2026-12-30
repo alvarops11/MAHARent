@@ -1,0 +1,197 @@
+<dialog #ventana class="modal" aria-labelledby="vehiculo-titulo">
+  <header class="modal__header">
+    <h2 class="modal__title dialog-title" id="vehiculo-titulo">
+      <svg class="icon icon--lg dialog-title__icon" aria-hidden="true">
+        <use href="/assets/icons/sprite.svg#icon-directions-car"></use>
+      </svg>
+      {{
+        editando()
+          ? 'Editar vehículo (' + editando()?.matricula + ')'
+          : 'Crear nuevo vehículo en flota'
+      }}
+    </h2>
+    <button class="icon-button" type="button" aria-label="Cerrar" (click)="cerrar()">
+      <svg class="icon icon--md" aria-hidden="true">
+        <use href="/assets/icons/sprite.svg#icon-close"></use>
+      </svg>
+    </button>
+  </header>
+  <!-- novalidate: los mensajes de error los pone Angular, no el navegador. -->
+  <form
+    class="modal__body form"
+    id="vehiculo-formulario"
+    novalidate
+    [formGroup]="formulario"
+    (ngSubmit)="guardar()"
+  >
+    <div class="vehicle-form">
+      <div class="field vehicle-form__item">
+        <label class="field__label" for="vehiculo-marca">Marca *</label>
+        <input
+          class="field__control"
+          id="vehiculo-marca"
+          formControlName="marca"
+          aria-required="true"
+          aria-describedby="vehiculo-marca-error"
+          [attr.aria-invalid]="error('marca') ? 'true' : null"
+          type="text"
+          placeholder="Ej. Audi"
+        />
+        <p class="field__error" id="vehiculo-marca-error" [hidden]="!error('marca')">
+          {{ error('marca') }}
+        </p>
+      </div>
+      <div class="field vehicle-form__item">
+        <label class="field__label" for="vehiculo-modelo">Modelo *</label>
+        <input
+          class="field__control"
+          id="vehiculo-modelo"
+          formControlName="modelo"
+          aria-required="true"
+          aria-describedby="vehiculo-modelo-error"
+          [attr.aria-invalid]="error('modelo') ? 'true' : null"
+          type="text"
+          placeholder="Ej. Q3 35 TDI"
+        />
+        <p class="field__error" id="vehiculo-modelo-error" [hidden]="!error('modelo')">
+          {{ error('modelo') }}
+        </p>
+      </div>
+      <div class="field vehicle-form__item">
+        <label class="field__label" for="vehiculo-matricula">Matrícula *</label>
+        <input
+          class="field__control"
+          id="vehiculo-matricula"
+          formControlName="matricula"
+          aria-required="true"
+          aria-describedby="vehiculo-matricula-error"
+          [attr.aria-invalid]="error('matricula') ? 'true' : null"
+          type="text"
+          placeholder="4567 LMN"
+        />
+        <p class="field__error" id="vehiculo-matricula-error" [hidden]="!error('matricula')">
+          {{ error('matricula') }}
+        </p>
+      </div>
+      <div class="field vehicle-form__item">
+        <label class="field__label" for="vehiculo-anio">Año *</label>
+        <input
+          class="field__control"
+          id="vehiculo-anio"
+          formControlName="anio"
+          aria-required="true"
+          aria-describedby="vehiculo-anio-error"
+          [attr.aria-invalid]="error('anio') ? 'true' : null"
+          type="number"
+          placeholder="2025"
+        />
+        <p class="field__error" id="vehiculo-anio-error" [hidden]="!error('anio')">
+          {{ error('anio') }}
+        </p>
+      </div>
+      <div class="field vehicle-form__item">
+        <label class="field__label" for="vehiculo-precioMensual">Cuota mensual (€/mes) *</label>
+        <div class="field__wrapper">
+          <input
+            class="field__control field__control--icon-end"
+            id="vehiculo-precioMensual"
+            formControlName="precioMensual"
+            aria-required="true"
+            aria-describedby="vehiculo-precioMensual-error"
+            [attr.aria-invalid]="error('precioMensual') ? 'true' : null"
+            type="number"
+            placeholder="475"
+            step="any"
+          /><span class="field__icon field__icon--end" aria-hidden="true">€</span>
+        </div>
+        <p
+          class="field__error"
+          id="vehiculo-precioMensual-error"
+          [hidden]="!error('precioMensual')"
+        >
+          {{ error('precioMensual') }}
+        </p>
+      </div>
+      <div class="field vehicle-form__item">
+        <label class="field__label" for="vehiculo-duracionRenting">Plazo (meses) *</label>
+        <input
+          class="field__control"
+          id="vehiculo-duracionRenting"
+          formControlName="duracionRenting"
+          aria-required="true"
+          aria-describedby="vehiculo-duracionRenting-error"
+          [attr.aria-invalid]="error('duracionRenting') ? 'true' : null"
+          type="number"
+          placeholder="36"
+        />
+        <p
+          class="field__error"
+          id="vehiculo-duracionRenting-error"
+          [hidden]="!error('duracionRenting')"
+        >
+          {{ error('duracionRenting') }}
+        </p>
+      </div>
+      <div class="field vehicle-form__item vehicle-form__item--wide">
+        <label class="field__label" for="vehiculo-disponibilidad">Disponibilidad *</label>
+        <div class="field__wrapper">
+          <select
+            class="field__control field__control--select"
+            id="vehiculo-disponibilidad"
+            formControlName="disponibilidad"
+            aria-required="true"
+            aria-describedby="vehiculo-disponibilidad-error"
+            [attr.aria-invalid]="error('disponibilidad') ? 'true' : null"
+          >
+            <option value="disponible">Disponible (se puede alquilar)</option>
+            <option value="ocupado">Ocupado (no se puede alquilar)</option></select
+          ><svg class="icon icon--md field__icon field__icon--end" aria-hidden="true">
+            <use href="/assets/icons/sprite.svg#icon-expand-more"></use>
+          </svg>
+        </div>
+        <p
+          class="field__error"
+          id="vehiculo-disponibilidad-error"
+          [hidden]="!error('disponibilidad')"
+        >
+          {{ error('disponibilidad') }}
+        </p>
+      </div>
+      <div class="field vehicle-form__item vehicle-form__item--wide">
+        <label class="field__label" for="vehiculo-descripcion">Descripción *</label>
+        <textarea
+          class="field__control field__control--textarea"
+          id="vehiculo-descripcion"
+          formControlName="descripcion"
+          aria-required="true"
+          aria-describedby="vehiculo-descripcion-error"
+          [attr.aria-invalid]="error('descripcion') ? 'true' : null"
+          placeholder="Lo que verá el cliente en la ficha"
+        ></textarea>
+        <p class="field__error" id="vehiculo-descripcion-error" [hidden]="!error('descripcion')">
+          {{ error('descripcion') }}
+        </p>
+      </div>
+    </div>
+    @if (!editando()) {
+      <p class="field__hint">
+        Se guarda como borrador: no se verá en el marketplace hasta que lo publiques.
+      </p>
+    }
+    <p class="form__status" role="alert" [hidden]="!errorGeneral()">{{ errorGeneral() }}</p>
+  </form>
+  <footer class="modal__footer">
+    <button class="btn btn--ghost" type="button" (click)="cerrar()">Cancelar</button>
+    <button
+      class="btn btn--dark"
+      type="submit"
+      form="vehiculo-formulario"
+      [attr.aria-disabled]="guardando() || null"
+    >
+      <svg class="icon icon--md dashboard__action-icon" aria-hidden="true">
+        <use href="/assets/icons/sprite.svg#icon-check"></use>
+      </svg>
+      {{ editando() ? 'Actualizar vehículo' : 'Guardar vehículo' }}
+    </button>
+  </footer>
+</dialog>
