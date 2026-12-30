@@ -1,8 +1,102 @@
-@if (empresa(); as datos) {
-  <h1 class="dashboard__title">Hola, {{ datos.nombreComercial }}</h1>
+@if (resumen(); as datos) {
+  <h1 class="dashboard__title">Hola, {{ datos.nombre }}</h1>
+
+  <section aria-labelledby="kpi-title">
+    <h2 class="u-visually-hidden" id="kpi-title">Resumen de la flota</h2>
+    <ul class="dashboard__kpis">
+      <li class="kpi-card">
+        <div class="kpi-card__head">
+          <h3 class="kpi-card__label">Vehículos en flota</h3>
+          <span class="kpi-card__icon kpi-card__icon--fleet" aria-hidden="true">
+            <svg class="icon icon--lg">
+              <use href="/assets/icons/sprite.svg#icon-directions-car"></use>
+            </svg>
+          </span>
+        </div>
+        <p class="kpi-card__figure">
+          <strong class="kpi-card__value kpi-card__value--display">{{ datos.flota }}</strong>
+        </p>
+        <p class="kpi-card__foot">
+          <a class="kpi-card__link" routerLink="/vehiculos">
+            Gestionar flota
+            <svg class="icon icon--sm" aria-hidden="true">
+              <use href="/assets/icons/sprite.svg#icon-arrow-forward"></use>
+            </svg>
+          </a>
+        </p>
+      </li>
+      <li class="kpi-card">
+        <div class="kpi-card__head">
+          <h3 class="kpi-card__label">Vehículos publicados</h3>
+          <span class="kpi-card__icon kpi-card__icon--published" aria-hidden="true">
+            <svg class="icon icon--lg">
+              <use href="/assets/icons/sprite.svg#icon-storefront"></use>
+            </svg>
+          </span>
+        </div>
+        <p class="kpi-card__figure">
+          <strong class="kpi-card__value kpi-card__value--display">{{ datos.publicados }}</strong>
+        </p>
+        <p class="kpi-card__foot">
+          <a class="kpi-card__link" href="/marketplace">
+            Ver marketplace
+            <svg class="icon icon--sm" aria-hidden="true">
+              <use href="/assets/icons/sprite.svg#icon-arrow-forward"></use>
+            </svg>
+          </a>
+        </p>
+      </li>
+      <li class="kpi-card">
+        <div class="kpi-card__head">
+          <h3 class="kpi-card__label">Vehículos en renting activo</h3>
+          <span class="kpi-card__icon kpi-card__icon--renting" aria-hidden="true">
+            <svg class="icon icon--lg">
+              <use href="/assets/icons/sprite.svg#icon-vpn-key"></use>
+            </svg>
+          </span>
+        </div>
+        <p class="kpi-card__figure">
+          <strong class="kpi-card__value kpi-card__value--display">{{ datos.enRenting }}</strong>
+        </p>
+        <p class="kpi-card__foot">
+          <a class="kpi-card__link" routerLink="/contratos">
+            Ver contratos
+            <svg class="icon icon--sm" aria-hidden="true">
+              <use href="/assets/icons/sprite.svg#icon-arrow-forward"></use>
+            </svg>
+          </a>
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="pending-title">
+    <header class="panel__header">
+      <h2 class="panel__title" id="pending-title">Esperan tu respuesta</h2>
+    </header>
+    @if (pendientes().length > 0) {
+      <ul class="activity">
+        @for (pendiente of pendientes(); track pendiente.ruta) {
+          <li class="activity__item">
+            <p class="activity__name">
+              <span class="badge badge--warning">{{ pendiente.total }}</span>
+              <span class="activity__applicant">{{ pendiente.texto }}</span>
+            </p>
+            <p class="activity__actions">
+              <a class="btn btn--outline activity__button" [routerLink]="pendiente.ruta">{{
+                pendiente.enlace
+              }}</a>
+            </p>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="dashboard__lead">No tienes nada pendiente.</p>
+    }
+  </section>
 } @else {
   <h1 class="dashboard__title">Panel de empresa</h1>
-  <p class="dashboard__lead" role="status">{{ error() || 'Cargando los datos de la empresa…' }}</p>
+  <p class="dashboard__lead" role="status">{{ error() || 'Cargando el resumen de la empresa…' }}</p>
   @if (error()) {
     <p><button class="btn btn--dark" type="button" (click)="cargar()">Reintentar</button></p>
   }

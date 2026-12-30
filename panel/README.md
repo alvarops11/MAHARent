@@ -40,7 +40,8 @@ No se usa `ng serve`: abre otra dirección (`localhost:4200`) y el backend solo 
 | `cancelaciones/` | Página «Cancelaciones» y su servicio: aceptar y rechazar, con confirmación |
 | `comun/textos-renting.ts` | Textos que comparten las solicitudes y los contratos |
 | `aviso/` | Aviso con el resultado de una acción, común a varias páginas |
-| `inicio/`, `sin-conexion/` | Las otras páginas |
+| `inicio/` | Página inicial: cifras de la flota y lo que espera respuesta |
+| `sin-conexion/` | Página que se ve si no responde la API |
 
 **Para añadir una página:** se crea su componente, se pone su línea en `children` de `app.routes.ts` y su enlace en `marco/marco.html`. El guard ya se aplica solo.
 
