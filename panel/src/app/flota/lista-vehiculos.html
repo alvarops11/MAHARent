@@ -1,0 +1,84 @@
+<section class="panel" aria-labelledby="vehicles-title">
+  <header class="panel__header">
+    <h1 class="panel__title" id="vehicles-title">Mis vehículos</h1>
+    <ul class="tabs panel__tabs" aria-label="Filtrar vehículos por estado">
+      @for (pestana of pestanas(); track pestana.filtro) {
+        <li>
+          <button
+            class="tabs__tab"
+            type="button"
+            [class.tabs__tab--active]="pestana.filtro === filtro()"
+            [attr.aria-pressed]="pestana.filtro === filtro()"
+            (click)="filtro.set(pestana.filtro)"
+          >
+            {{ pestana.filtro.nombre }} ({{ pestana.total }})
+          </button>
+        </li>
+      }
+    </ul>
+  </header>
+
+  <p class="dashboard__lead" role="status">{{ aviso() }}</p>
+  @if (error()) {
+    <p><button class="btn btn--dark" type="button" (click)="cargar()">Reintentar</button></p>
+  }
+
+  @if (filas().length > 0) {
+    <!-- tabindex="0": en el móvil la tabla se desplaza de lado, y así también se puede con el teclado. -->
+    <div class="data-table fleet-table" role="region" aria-label="Tabla de vehículos" tabindex="0">
+      <table class="data-table__element">
+        <caption class="u-visually-hidden">
+          Listado de vehículos de la flota con estado, precio y duración del renting
+        </caption>
+        <thead>
+          <tr>
+            <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Vehículo</th>
+            <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Matrícula</th>
+            <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Estado</th>
+            <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Precio Mes</th>
+            <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Renting / Plazo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (fila of filas(); track fila.id) {
+            <tr class="data-table__row">
+              <th class="data-table__td fleet-cell fleet-cell--head" scope="row">
+                <figure class="fleet-vehicle">
+                  @if (fila.foto) {
+                    <!-- alt vacío: el nombre del vehículo ya está escrito al lado. -->
+                    <img class="fleet-vehicle__image" alt="" loading="lazy" [src]="fila.foto" />
+                  } @else {
+                    <span class="fleet-vehicle__image"></span>
+                  }
+                  <figcaption class="fleet-vehicle__caption">
+                    <strong class="fleet-vehicle__title">{{ fila.textos.nombre }}</strong>
+                    <span class="fleet-vehicle__subtitle">{{ fila.textos.resumen }}</span>
+                  </figcaption>
+                </figure>
+              </th>
+              <td class="data-table__td fleet-cell">
+                <span class="plate">{{ fila.matricula }}</span>
+              </td>
+              <td class="data-table__td fleet-cell">
+                @for (etiqueta of fila.etiquetas; track etiqueta) {
+                  <span class="badge status" [class]="etiqueta.clase">
+                    <span class="status__dot" aria-hidden="true"></span>
+                    {{ etiqueta.texto }}
+                  </span>
+                  {{ ' ' }}
+                }
+              </td>
+              <td class="data-table__td fleet-cell">
+                <strong class="fleet-cell__price">{{ fila.textos.precio }}</strong>
+                <span class="fleet-cell__unit">/mes</span>
+              </td>
+              <td class="data-table__td fleet-cell fleet-cell--muted">
+                {{ fila.textos.duracion }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

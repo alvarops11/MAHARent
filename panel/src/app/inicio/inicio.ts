@@ -1,10 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
-import { Cabecera } from '../cabecera/cabecera';
 import { Empresa, Sesion } from '../sesion/sesion';
 
 @Component({
   selector: 'app-inicio',
-  imports: [Cabecera],
   templateUrl: './inicio.html',
 })
 export class Inicio {

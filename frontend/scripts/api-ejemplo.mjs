@@ -1,6 +1,6 @@
 // API de ejemplo para trabajar en la web sin MongoDB ni Docker. Responde como la T-09 con
 // vehículos y cuentas INVENTADOS. Se borra cuando la API real tenga estas rutas: el
-// marketplace en la ALV-03 (#130) y la sesión en la ALV-01 (#128).
+// marketplace y la flota en la ALV-03 (#130) y la sesión en la ALV-01 (#128).
 // Uso: npm run api:ejemplo, con el backend parado.
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -8,10 +8,11 @@ import { createServer } from 'node:http';
 const PUERTO = 3000;
 const WEB = 'http://localhost:8000';
 
-const foto = (nombre, orden = 0) => ({ url: `assets/img/${nombre}.jpg`, orden, portada: orden === 0 });
+const foto = (nombre, orden = 0) => ({ url: `/assets/img/${nombre}.jpg`, orden, portada: orden === 0 });
 
-// Los tres últimos solo llevan los campos de la T-11; el resto añade opcionales de la T-12.
-const vehiculos = [
+// Vehículos publicados, que son los que enseña el marketplace. Los tres últimos solo llevan
+// los campos de la T-11; el resto añade opcionales de la T-12.
+const publicados = [
   {
     id: 'ejemplo-1', marca: 'BMW', modelo: 'X1', version: 'sDrive18d', anio: 2025,
     descripcion: 'SUV compacto para uso diario y viajes. Texto de ejemplo.',
@@ -54,6 +55,27 @@ const vehiculos = [
   {
     id: 'ejemplo-7', marca: 'BMW', modelo: 'Serie 1', anio: 2021, descripcion: 'Sin fotos. Texto de ejemplo.',
     precioMensual: 295, duracionRenting: 12, disponibilidad: 'disponible',
+  },
+];
+
+// Flota completa: los publicados y dos que solo ve su empresa. Todos son de la empresa de ejemplo.
+const vehiculos = [
+  ...publicados.map((vehiculo, i) => ({
+    ...vehiculo, empresaId: 'empresa-1', matricula: `000${i + 1}BBB`, estadoPublicacion: 'publicado',
+  })),
+  {
+    id: 'ejemplo-8', marca: 'Cupra', modelo: 'Formentor', anio: 2024, descripcion: 'En borrador. Texto de ejemplo.',
+    precioMensual: 385, duracionRenting: 36, disponibilidad: 'disponible',
+    combustible: 'gasolina', transmision: 'automatico', potencia: 150,
+    imagenes: [foto('dashboard/cupra-formentor')],
+    empresaId: 'empresa-1', matricula: '0008BBB', estadoPublicacion: 'borrador',
+  },
+  {
+    id: 'ejemplo-9', marca: 'Audi', modelo: 'A3 Sportback', anio: 2024, descripcion: 'Retirado. Texto de ejemplo.',
+    precioMensual: 399, duracionRenting: 48, disponibilidad: 'ocupado',
+    combustible: 'gasolina', transmision: 'automatico',
+    imagenes: [foto('dashboard/audi-a3')],
+    empresaId: 'empresa-1', matricula: '0009BBB', estadoPublicacion: 'retirado',
   },
 ];
 
@@ -108,13 +130,19 @@ function modificar(recurso, cambios, permitidos) {
 
 const sinPassword = ({ password, ...usuario }) => usuario;
 
+// Lo que ve cualquiera en el marketplace: solo lo publicado y sin los datos internos de la empresa.
+const catalogo = () =>
+  vehiculos
+    .filter((v) => v.estadoPublicacion === 'publicado')
+    .map(({ empresaId, matricula, estadoPublicacion, ...publico }) => publico);
+
 function filtrar(consulta) {
   const min = Number(consulta.get('precioMin') ?? 0);
   const max = Number(consulta.get('precioMax') ?? Infinity);
   const disponibilidad = consulta.get('disponibilidad');
   const duracion = consulta.get('duracionRenting');
 
-  return vehiculos.filter(
+  return catalogo().filter(
     (v) =>
       v.precioMensual >= min &&
       v.precioMensual <= max &&
@@ -230,13 +258,18 @@ createServer(async (peticion, respuesta) => {
       }
       return;
     }
+    case 'GET /api/v1/companies/me/vehicles':
+      if (!usuario) fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+      else if (usuario.rol !== 'empresa') fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+      else correcto(vehiculos.filter((v) => v.empresaId === usuario.empresaId));
+      return;
     case 'GET /api/v1/vehicles':
       correcto(filtrar(searchParams));
       return;
   }
 
   const id = pathname.match(/^\/api\/v1\/vehicles\/([^/]+)$/)?.[1];
-  const vehiculo = vehiculos.find((v) => v.id === id);
+  const vehiculo = catalogo().find((v) => v.id === id);
   if (peticion.method === 'GET' && vehiculo) correcto(vehiculo);
   else fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
 }).listen(PUERTO, () => {

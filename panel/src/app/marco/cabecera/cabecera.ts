@@ -7,7 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Sesion } from '../sesion/sesion';
+import { Sesion } from '../../sesion/sesion';
 
 @Component({
   selector: 'app-cabecera',
@@ -18,10 +18,8 @@ import { Sesion } from '../sesion/sesion';
 export class Cabecera {
   private readonly sesion = inject(Sesion);
   private readonly injector = inject(Injector);
-  private readonly navegacion =
-    viewChild.required<ElementRef<HTMLElement>>('navegacion');
-  private readonly botonMenu =
-    viewChild.required<ElementRef<HTMLButtonElement>>('botonMenu');
+  private readonly navegacion = viewChild.required<ElementRef<HTMLElement>>('navegacion');
+  private readonly botonMenu = viewChild.required<ElementRef<HTMLButtonElement>>('botonMenu');
 
   protected readonly menuAbierto = signal(false);
   protected readonly saliendo = signal(false);
@@ -32,12 +30,9 @@ export class Cabecera {
     if (!this.menuAbierto()) return;
 
     // El foco pasa al primer enlace, pero solo cuando Angular ya ha enseñado el menú.
-    afterNextRender(
-      () => this.navegacion().nativeElement.querySelector('a')?.focus(),
-      {
-        injector: this.injector,
-      },
-    );
+    afterNextRender(() => this.navegacion().nativeElement.querySelector('a')?.focus(), {
+      injector: this.injector,
+    });
   }
 
   protected cerrarMenu(): void {
