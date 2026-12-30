@@ -79,6 +79,11 @@ const vehiculos = [
   },
 ];
 
+// Los campos que rellena la empresa, todos obligatorios en la T-11.
+const CAMPOS_VEHICULO = [
+  'marca', 'modelo', 'matricula', 'anio', 'precioMensual', 'duracionRenting', 'disponibilidad', 'descripcion',
+];
+
 // Cuentas inventadas. No son usuarios reales y solo existen en este archivo.
 const empresas = [
   { id: 'empresa-1', nombreComercial: 'Rent Sur (ejemplo)', cif: 'B00000000', telefono: '954000000' },
@@ -159,7 +164,7 @@ createServer(async (peticion, respuesta) => {
       'Access-Control-Allow-Origin': WEB,
       'Access-Control-Allow-Credentials': 'true',
       'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'GET, POST, PATCH',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH',
       'Set-Cookie': cookies,
     });
     respuesta.end(cuerpo === undefined ? undefined : JSON.stringify(cuerpo));
@@ -258,14 +263,43 @@ createServer(async (peticion, respuesta) => {
       }
       return;
     }
-    case 'GET /api/v1/companies/me/vehicles':
-      if (!usuario) fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
-      else if (usuario.rol !== 'empresa') fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
-      else correcto(vehiculos.filter((v) => v.empresaId === usuario.empresaId));
-      return;
     case 'GET /api/v1/vehicles':
       correcto(filtrar(searchParams));
       return;
+  }
+
+  // Flota de la empresa: ver todos los vehículos, crear uno (POST) o modificarlo (PUT).
+  const rutaFlota = pathname.match(/^\/api\/v1\/companies\/me\/vehicles(?:\/([^/]+))?$/);
+  if (rutaFlota) {
+    const idFlota = rutaFlota[1];
+    const flota = vehiculos.filter((v) => v.empresaId === usuario?.empresaId);
+    const actual = flota.find((v) => v.id === idFlota);
+
+    if (!usuario) {
+      fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+    } else if (usuario.rol !== 'empresa') {
+      fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+    } else if (peticion.method === 'GET' && !idFlota) {
+      correcto(flota);
+    } else if ((peticion.method === 'POST' && !idFlota) || (peticion.method === 'PUT' && actual)) {
+      const datos = await leerJson(peticion);
+      const falta = CAMPOS_VEHICULO.find((campo) => datos[campo] == null || datos[campo] === '');
+      if (falta) {
+        fallo(400, 'INVALID_BODY', 'Revisa los campos marcados.', [{ field: falta, message: 'Este campo es obligatorio.' }]);
+      } else if (vehiculos.some((v) => v.matricula === datos.matricula && v !== actual)) {
+        fallo(409, 'CONFLICT', 'Ya existe un vehículo con esa matrícula.');
+      } else {
+        // Solo se guardan los campos permitidos: ni la empresa ni la publicación se cambian aquí.
+        const permitidos = Object.fromEntries(CAMPOS_VEHICULO.map((campo) => [campo, datos[campo]]));
+        const vehiculo = actual ?? { id: randomUUID(), empresaId: usuario.empresaId, estadoPublicacion: 'borrador' };
+        Object.assign(vehiculo, permitidos);
+        if (!actual) vehiculos.push(vehiculo);
+        responder(actual ? 200 : 201, { success: true, data: vehiculo });
+      }
+    } else {
+      fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
+    }
+    return;
   }
 
   const id = pathname.match(/^\/api\/v1\/vehicles\/([^/]+)$/)?.[1];

@@ -16,6 +16,16 @@
         </li>
       }
     </ul>
+    @if (listaCargada()) {
+      <p class="panel__actions">
+        <button class="btn btn--ghost" type="button" (click)="formulario.abrir()">
+          <svg class="icon icon--md" aria-hidden="true">
+            <use href="/assets/icons/sprite.svg#icon-add"></use>
+          </svg>
+          Crear vehículo
+        </button>
+      </p>
+    }
   </header>
 
   <p class="dashboard__lead" role="status">{{ aviso() }}</p>
@@ -37,10 +47,11 @@
             <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Estado</th>
             <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Precio Mes</th>
             <th class="data-table__th fleet-cell fleet-cell--start" scope="col">Renting / Plazo</th>
+            <th class="data-table__th fleet-cell fleet-cell--end" scope="col">Acciones</th>
           </tr>
         </thead>
         <tbody>
-          @for (fila of filas(); track fila.id) {
+          @for (fila of filas(); track fila.vehiculo.id) {
             <tr class="data-table__row">
               <th class="data-table__td fleet-cell fleet-cell--head" scope="row">
                 <figure class="fleet-vehicle">
@@ -57,15 +68,17 @@
                 </figure>
               </th>
               <td class="data-table__td fleet-cell">
-                <span class="plate">{{ fila.matricula }}</span>
+                <span class="plate">{{ fila.vehiculo.matricula }}</span>
               </td>
               <td class="data-table__td fleet-cell">
                 @for (etiqueta of fila.etiquetas; track etiqueta) {
-                  <span class="badge status" [class]="etiqueta.clase">
-                    <span class="status__dot" aria-hidden="true"></span>
-                    {{ etiqueta.texto }}
-                  </span>
-                  {{ ' ' }}
+                  <!-- Una debajo de otra: así cabe la columna de acciones en un portátil. -->
+                  <div>
+                    <span class="badge status" [class]="etiqueta.clase">
+                      <span class="status__dot" aria-hidden="true"></span>
+                      {{ etiqueta.texto }}
+                    </span>
+                  </div>
                 }
               </td>
               <td class="data-table__td fleet-cell">
@@ -75,6 +88,20 @@
               <td class="data-table__td fleet-cell fleet-cell--muted">
                 {{ fila.textos.duracion }}
               </td>
+              <td class="data-table__td fleet-cell fleet-cell--end">
+                <button
+                  class="icon-button"
+                  type="button"
+                  [attr.aria-label]="
+                    'Editar ' + fila.textos.nombre + ', matrícula ' + fila.vehiculo.matricula
+                  "
+                  (click)="formulario.abrir(fila.vehiculo)"
+                >
+                  <svg class="icon icon--md" aria-hidden="true">
+                    <use href="/assets/icons/sprite.svg#icon-edit"></use>
+                  </svg>
+                </button>
+              </td>
             </tr>
           }
         </tbody>
@@ -82,3 +109,26 @@
     </div>
   }
 </section>
+
+<app-formulario-vehiculo #formulario (guardado)="alGuardar($event)" />
+
+<div class="toasts" role="status">
+  @if (confirmacion()) {
+    <p class="toast toast--success toast--visible">
+      <svg class="icon icon--md toast__icon" aria-hidden="true">
+        <use href="/assets/icons/sprite.svg#icon-check-circle"></use>
+      </svg>
+      <span>{{ confirmacion() }}</span>
+      <button
+        class="toast__close"
+        type="button"
+        aria-label="Cerrar aviso"
+        (click)="confirmacion.set('')"
+      >
+        <svg class="icon icon--sm" aria-hidden="true">
+          <use href="/assets/icons/sprite.svg#icon-close"></use>
+        </svg>
+      </button>
+    </p>
+  }
+</div>
