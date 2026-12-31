@@ -1,0 +1,45 @@
+@if (resumen(); as datos) {
+  <h1 class="dashboard__title">{{ datos.saludo }}</h1>
+
+  <section aria-labelledby="kpi-title">
+    <h2 class="u-visually-hidden" id="kpi-title">Resumen de tus rentings</h2>
+    <ul class="dashboard__kpis">
+      @for (cifra of datos.cifras; track cifra.ruta) {
+        <li class="kpi-card">
+          <div class="kpi-card__head">
+            <h3 class="kpi-card__label">{{ cifra.texto }}</h3>
+            <span class="kpi-card__icon kpi-card__icon--renting" aria-hidden="true">
+              <svg class="icon icon--lg">
+                <use [attr.href]="'/assets/icons/sprite.svg#icon-' + cifra.icono"></use>
+              </svg>
+            </span>
+          </div>
+          <p class="kpi-card__figure">
+            <strong class="kpi-card__value kpi-card__value--display">{{ cifra.total }}</strong>
+          </p>
+          <p class="kpi-card__foot">
+            <a class="kpi-card__link" [routerLink]="cifra.ruta">
+              {{ cifra.enlace }}
+              <svg class="icon icon--sm" aria-hidden="true">
+                <use href="/assets/icons/sprite.svg#icon-arrow-forward"></use>
+              </svg>
+            </a>
+          </p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (datos.sinNada) {
+    <p class="dashboard__lead">
+      Todavía no has pedido ningún renting. Elige un vehículo en el
+      <a href="/marketplace">marketplace</a> y solicítalo desde su ficha.
+    </p>
+  }
+} @else {
+  <h1 class="dashboard__title">Mi cuenta</h1>
+  <p class="dashboard__lead" role="status">{{ error() || 'Cargando tu cuenta…' }}</p>
+  @if (error()) {
+    <p><button class="btn btn--dark" type="button" (click)="cargar()">Reintentar</button></p>
+  }
+}

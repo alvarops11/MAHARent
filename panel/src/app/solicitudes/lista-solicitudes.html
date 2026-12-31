@@ -73,7 +73,9 @@
           } @else if (ficha.conContrato) {
             <p class="activity__actions">
               <strong class="activity__meta">Contrato creado</strong>
-              <a class="btn btn--outline activity__button" routerLink="/contratos">Ver contratos</a>
+              <a class="btn btn--outline activity__button" routerLink="/panel/contratos"
+                >Ver contratos</a
+              >
             </p>
           } @else if (ficha.solicitud.estado === 'aceptada') {
             <p class="activity__actions">

@@ -11,7 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { textosVehiculo } from '@web/paginas/vehiculo-comun.js';
 import { Aviso, TextoAviso } from '../aviso/aviso';
-import { nombreCliente, textoDia, textoDuracion } from '../comun/textos-renting';
+import { nombreCliente, textoDia, textoDiaHora, textoDuracion } from '../comun/textos-renting';
 import { Contratos } from '../contratos/contratos';
 import { Decision, Solicitud, Solicitudes } from './solicitudes';
 
@@ -50,8 +50,6 @@ const ACCIONES = {
   },
 };
 
-const formatoRecibida = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'short' });
-
 // Lo que se ve de cada solicitud.
 function crearFicha(solicitud: Solicitud, conContrato: boolean) {
   const { cliente, vehiculo, estado, precioMensual } = solicitud;
@@ -69,7 +67,7 @@ function crearFicha(solicitud: Solicitud, conContrato: boolean) {
     precio: conContrato ? undefined : `${precio}/mes`,
     duracion: textoDuracion(solicitud.duracionMeses),
     inicio: textoDia(solicitud.fechaInicioDeseada),
-    recibida: formatoRecibida.format(new Date(solicitud.creadoEn)),
+    recibida: textoDiaHora(solicitud.creadoEn),
     estado: ESTADOS[estado],
   };
 }

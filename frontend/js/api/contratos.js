@@ -1,5 +1,9 @@
 import { api } from './cliente.js';
 
+// ENCAJE CON LA API (ALV-04, #131). Rutas de la T-09 que ya usa la web; sus campos son los de la
+// T-11 (#108). Qué datos espera cada página está en panel/src/app/solicitudes/solicitudes.ts,
+// contratos/contratos.ts (empresa) y cuenta/cuenta.ts (cliente).
+
 // Solicitudes de renting.
 
 export function crearSolicitud(datos) {

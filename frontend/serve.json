@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/panel/**", "destination": "/panel/index.html" }]
+  "rewrites": [
+    { "source": "/panel/**", "destination": "/panel/index.html" },
+    { "source": "/mi-cuenta/**", "destination": "/panel/index.html" }
+  ]
 }

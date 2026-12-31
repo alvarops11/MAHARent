@@ -45,13 +45,13 @@ export class Inicio {
       {
         total: solicitudes,
         texto: solicitudes === 1 ? 'solicitud de renting' : 'solicitudes de renting',
-        ruta: '/solicitudes',
+        ruta: '/panel/solicitudes',
         enlace: 'Revisar solicitudes',
       },
       {
         total: cancelaciones,
         texto: cancelaciones === 1 ? 'cancelación anticipada' : 'cancelaciones anticipadas',
-        ruta: '/cancelaciones',
+        ruta: '/panel/cancelaciones',
         enlace: 'Revisar cancelaciones',
       },
     ].filter(({ total }) => total > 0);

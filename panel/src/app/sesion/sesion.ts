@@ -5,6 +5,8 @@ import { salir, usuarioActual } from '@web/sesion.js';
 export interface Usuario {
   email: string;
   rol: string;
+  // Solo en los clientes, y opcional (T-11).
+  nombre?: string;
 }
 
 export interface Empresa {
@@ -29,7 +31,7 @@ export class Sesion {
     return salir();
   }
 
-  // Sale del panel hacia otra página de la web, que ya no es de Angular.
+  // Sale hacia otra página de la web, que ya no es de Angular.
   irA(direccion: string): void {
     window.location.replace(direccion);
   }

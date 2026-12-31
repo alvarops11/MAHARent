@@ -27,7 +27,8 @@
               "base": "../frontend/panel",
               "browser": ""
             },
-            "baseHref": "/panel/"
+            "baseHref": "/",
+            "deployUrl": "/panel/"
           },
           "configurations": {
             "production": {

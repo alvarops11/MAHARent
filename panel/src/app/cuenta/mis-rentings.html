@@ -1,0 +1,90 @@
+<section class="panel" aria-labelledby="my-rentings-title">
+  <header class="panel__header">
+    <h1 class="panel__title" id="my-rentings-title">Mis rentings</h1>
+  </header>
+
+  <p class="dashboard__lead" role="status">{{ aviso() }}</p>
+  @if (error()) {
+    <p><button class="btn btn--dark" type="button" (click)="cargar()">Reintentar</button></p>
+  }
+
+  @if (fichas().length > 0) {
+    <ul class="activity">
+      @for (ficha of fichas(); track ficha.id) {
+        <li class="activity__item" tabindex="-1" [id]="ficha.id">
+          <h2 class="activity__name">
+            <span class="activity__applicant">{{ ficha.vehiculo }}</span>
+            <span class="badge status" [class]="ficha.estado.clase">{{ ficha.estado.texto }}</span>
+          </h2>
+          <p class="activity__meta">
+            <span class="activity__meta-item">{{ ficha.empresa }}</span>
+            <strong class="activity__meta-item">{{ ficha.precio }}</strong>
+            <span class="activity__meta-item">{{ ficha.duracion }}</span>
+          </p>
+          <p class="activity__meta">
+            <strong class="activity__meta-item">{{ ficha.seguimiento }}</strong>
+            @if (ficha.inicio) {
+              <span class="activity__meta-item">{{ ficha.inicio }}</span>
+            }
+            <span class="activity__meta-item">{{ ficha.fin }}</span>
+          </p>
+          @if (ficha.pedida) {
+            <p class="activity__meta">
+              Has pedido la cancelación. El contrato sigue activo hasta que la empresa la acepte.
+            </p>
+          }
+          @if (ficha.cancelable) {
+            <p class="activity__actions">
+              <button
+                class="btn btn--outline activity__button"
+                type="button"
+                (click)="abrir(ficha)"
+              >
+                Pedir la cancelación<span class="u-visually-hidden">
+                  del contrato del {{ ficha.vehiculo }}</span
+                >
+              </button>
+            </p>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<dialog #ventana class="modal" aria-labelledby="pedir-titulo" aria-describedby="pedir-texto">
+  @if (porCancelar(); as ficha) {
+    <header class="modal__header">
+      <h2 class="modal__title" id="pedir-titulo">¿Pedir la cancelación anticipada?</h2>
+    </header>
+    <div class="modal__body form">
+      <p id="pedir-texto">
+        {{ ficha.empresa }} recibirá tu petición para cancelar el contrato del
+        {{ ficha.vehiculo }} y tendrá que aceptarla. Hasta entonces, el contrato sigue activo.
+      </p>
+      <div class="field">
+        <label class="field__label" for="cancelacion-motivo">Motivo (opcional)</label>
+        <textarea
+          class="field__control field__control--textarea"
+          id="cancelacion-motivo"
+          rows="3"
+          [formControl]="motivo"
+        ></textarea>
+      </div>
+      <p class="form__status" role="alert" [hidden]="!errorAlPedir()">{{ errorAlPedir() }}</p>
+    </div>
+    <footer class="modal__footer">
+      <button class="btn btn--ghost" type="button" (click)="cerrar()">Volver</button>
+      <button
+        class="btn btn--dark"
+        type="button"
+        [attr.aria-disabled]="enviando() || null"
+        (click)="pedir()"
+      >
+        Pedir cancelación
+      </button>
+    </footer>
+  }
+</dialog>
+
+<app-aviso [(aviso)]="resultado" />
