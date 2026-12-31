@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Aviso, TextoAviso } from '../aviso/aviso';
+import { textoDiaHora } from '../comun/textos-renting';
 import { Contrato, Contratos } from '../contratos/contratos';
 import { crearFichaContrato } from '../contratos/ficha-contrato';
 import { Cancelacion, Cancelaciones, Decision } from './cancelaciones';
@@ -27,8 +28,6 @@ const FILTROS = [
   { nombre: 'Rechazadas', cumple: (c: Cancelacion) => c.estado === 'rechazada' },
 ];
 
-const formatoMomento = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'short' });
-
 // Lo que se ve de cada cancelación, junto a los datos de su contrato.
 function crearFicha(cancelacion: Cancelacion, contrato: Contrato) {
   const { id, estado, motivo, creadoEn, fechaResolucion } = cancelacion;
@@ -37,8 +36,8 @@ function crearFicha(cancelacion: Cancelacion, contrato: Contrato) {
     pendiente: estado === 'pendiente',
     estado: ESTADOS[estado],
     motivo: motivo || 'El cliente no ha indicado el motivo.',
-    recibida: `Recibida el ${formatoMomento.format(new Date(creadoEn))}`,
-    resuelta: fechaResolucion && `Resuelta el ${formatoMomento.format(new Date(fechaResolucion))}`,
+    recibida: `Recibida el ${textoDiaHora(creadoEn)}`,
+    resuelta: fechaResolucion && `Resuelta el ${textoDiaHora(fechaResolucion)}`,
     contrato: crearFichaContrato(contrato),
   };
 }

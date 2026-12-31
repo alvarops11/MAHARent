@@ -21,3 +21,10 @@ const formatoDia = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZon
 export function textoDia(fecha: string): string {
   return formatoDia.format(new Date(fecha));
 }
+
+// Para lo que pasa en un momento exacto, como el envío de una solicitud. En la hora local.
+const formatoDiaHora = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'short' });
+
+export function textoDiaHora(fecha: string): string {
+  return formatoDiaHora.format(new Date(fecha));
+}

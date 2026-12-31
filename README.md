@@ -5,7 +5,7 @@ Repositorio del proyecto MAHARent. La aplicación web se encuentra en [`frontend
 ## Contenido
 
 - [`frontend/`](frontend/README.md): páginas web, estilos, recursos y comandos del frontend.
-- [`panel/`](panel/README.md): panel de empresa, hecho con Angular. Se compila dentro de `frontend/`.
+- [`panel/`](panel/README.md): panel de empresa y zona del cliente, hechos con Angular. Se compilan dentro de `frontend/`.
 - [`backend/`](backend/): API REST con Node.js, Express y MongoDB.
 - [`docs/`](docs/README.md): memoria del proyecto y documentación organizada por sprint.
 

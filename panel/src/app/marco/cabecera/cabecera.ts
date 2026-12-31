@@ -4,6 +4,7 @@ import {
   ElementRef,
   inject,
   Injector,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
@@ -16,6 +17,9 @@ import { Sesion } from '../../sesion/sesion';
   host: { '(keydown.escape)': 'cerrarMenu()' },
 })
 export class Cabecera {
+  // En la zona del cliente se añade «Mi cuenta», como en el resto de la web.
+  readonly esCliente = input(false);
+
   private readonly sesion = inject(Sesion);
   private readonly injector = inject(Injector);
   private readonly navegacion = viewChild.required<ElementRef<HTMLElement>>('navegacion');

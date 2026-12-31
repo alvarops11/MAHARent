@@ -1,0 +1,44 @@
+<section class="panel" aria-labelledby="my-requests-title">
+  <header class="panel__header">
+    <h1 class="panel__title" id="my-requests-title">Mis solicitudes</h1>
+  </header>
+
+  <p class="dashboard__lead" role="status">{{ aviso() }}</p>
+  @if (error()) {
+    <p><button class="btn btn--dark" type="button" (click)="cargar()">Reintentar</button></p>
+  }
+
+  @if (fichas().length > 0) {
+    <ul class="activity">
+      @for (ficha of fichas(); track ficha.solicitud.id) {
+        <li class="activity__item">
+          <h2 class="activity__name">
+            <span class="activity__applicant">{{ ficha.vehiculo }}</span>
+            <span class="badge" [class]="ficha.estado.clase">{{ ficha.estado.texto }}</span>
+          </h2>
+          <p class="activity__meta">
+            <span class="activity__meta-item">{{ ficha.empresa }}</span>
+            <strong class="activity__meta-item">{{ ficha.precio }}</strong>
+            <span class="activity__meta-item">{{ ficha.duracion }}</span>
+            <span class="activity__meta-item">Desde el {{ ficha.inicio }}</span>
+          </p>
+          <p class="activity__meta">
+            <span class="activity__meta-item">Enviada el {{ ficha.enviada }}</span>
+            <span class="activity__meta-item">{{
+              ficha.conContrato ? 'Ya tiene contrato.' : ficha.estado.explicacion
+            }}</span>
+          </p>
+          @if (ficha.conContrato) {
+            <p class="activity__actions">
+              <a class="btn btn--outline activity__button" routerLink="/mi-cuenta/rentings"
+                >Ver mis rentings</a
+              >
+            </p>
+          }
+        </li>
+      }
+    </ul>
+  } @else if (aviso() && !error()) {
+    <p><a class="btn btn--outline" href="/marketplace">Ver vehículos</a></p>
+  }
+</section>

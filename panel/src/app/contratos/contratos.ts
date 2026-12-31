@@ -2,9 +2,8 @@ import { Injectable } from '@angular/core';
 import { crearContrato, listarContratosEmpresa } from '@web/api/contratos.js';
 import { Cliente } from '../comun/textos-renting';
 
-// Un contrato como lo recibe la empresa. Los campos son los de la T-11 (#108), con los datos del
-// cliente en lugar de su identificador.
-export interface Contrato {
+// Lo que tiene un contrato para cualquiera de las dos partes. Los campos son los de la T-11 (#108).
+export interface CondicionesContrato {
   id: string;
   solicitudId: string;
   estado: 'activo' | 'finalizado' | 'cancelado';
@@ -18,6 +17,11 @@ export interface Contrato {
   // No se guardan: los calcula la API al responder (T-09, apartado 8.7).
   diasTranscurridos: number;
   fechaFinPrevista: string;
+}
+
+// Un contrato como lo recibe la empresa: con los datos del cliente en lugar de su identificador.
+// El cliente recibe otros datos: están en cuenta/cuenta.ts.
+export interface Contrato extends CondicionesContrato {
   cliente: Cliente;
 }
 

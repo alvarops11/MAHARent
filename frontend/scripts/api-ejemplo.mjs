@@ -148,16 +148,36 @@ const cancelaciones = [
   cancelacion(4, contratos[3], 'aceptada', 'Cambio de trabajo.', '2026-09-28T08:40:00Z', '2026-09-30T00:00:00Z'),
 ];
 
-// Cómo lo recibe la empresa. Los días y el fin previsto no se guardan: se calculan aquí (T-09).
+// Los días y el fin previsto no se guardan: se calculan al responder (T-09).
+function calculos({ fechaInicio, fechaCierre, duracionMeses }) {
+  const hasta = fechaCierre ? new Date(fechaCierre) : new Date();
+  const dias = Math.floor((hasta - new Date(fechaInicio)) / 86_400_000);
+  return { diasTranscurridos: Math.max(0, dias), fechaFinPrevista: sumarMeses(fechaInicio, duracionMeses) };
+}
+
+// Cómo lo recibe la empresa.
 function contratoParaEmpresa({ cliente: { nombre, apellidos, email }, ...datos }) {
-  const hasta = datos.fechaCierre ? new Date(datos.fechaCierre) : new Date();
-  const dias = Math.floor((hasta - new Date(datos.fechaInicio)) / 86_400_000);
   return {
     ...datos,
     cliente: datos.estado === 'activo' ? { nombre, apellidos, email } : { nombre, apellidos },
-    diasTranscurridos: Math.max(0, dias),
-    fechaFinPrevista: sumarMeses(datos.fechaInicio, datos.duracionMeses),
+    ...calculos(datos),
   };
+}
+
+const empresaDe = ({ empresaId }) => {
+  const { nombreComercial } = empresas.find((e) => e.id === empresaId);
+  return { nombreComercial };
+};
+
+// Cómo lo recibe el cliente: con el nombre de la empresa.
+function contratoParaCliente({ cliente: quien, ...datos }) {
+  return { ...datos, empresa: empresaDe(datos), ...calculos(datos) };
+}
+
+// Cómo la recibe el cliente que la ha enviado.
+function solicitudParaCliente({ cliente: quien, vehiculoId, ...datos }) {
+  const { marca, modelo, anio } = vehiculos.find((v) => v.id === vehiculoId);
+  return { ...datos, empresa: empresaDe(datos), vehiculo: { marca, modelo, anio } };
 }
 
 // Cómo la recibe la empresa: en lugar de los identificadores, los datos que enseña el panel. El
@@ -491,6 +511,41 @@ createServer(async (peticion, respuesta) => {
       }
     } else {
       fallo(404, 'NOT_FOUND', 'No se ha encontrado lo que buscas.');
+    }
+    return;
+  }
+
+  // Zona del cliente: solo ve y cambia lo suyo. La API real responde 403 si es de otro (T-16); aquí, 404.
+  const verMisSolicitudes = peticion.method === 'GET' && pathname === '/api/v1/users/me/renting-requests';
+  const verMisContratos = peticion.method === 'GET' && pathname === '/api/v1/users/me/renting-contracts';
+  const idACancelar = pathname.match(/^\/api\/v1\/renting-contracts\/([^/]+)\/cancellation-requests$/)?.[1];
+  const pedirCancelacion = peticion.method === 'POST' && idACancelar;
+
+  if (verMisSolicitudes || verMisContratos || pedirCancelacion) {
+    const suyos = contratos.filter((c) => c.cliente.id === usuario?.id);
+
+    if (!usuario) {
+      fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+    } else if (usuario.rol !== 'cliente') {
+      fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+    } else if (verMisSolicitudes) {
+      correcto(solicitudes.filter((s) => s.cliente.id === usuario.id).map(solicitudParaCliente));
+    } else if (verMisContratos) {
+      correcto(suyos.map(contratoParaCliente));
+    } else {
+      const contrato = suyos.find((c) => c.id === idACancelar);
+      const { motivo } = await leerJson(peticion);
+      if (!contrato) {
+        fallo(404, 'NOT_FOUND', 'No se ha encontrado el contrato.');
+      } else if (contrato.estado !== 'activo') {
+        fallo(409, 'CONFLICT', 'Solo se puede cancelar un contrato activo.');
+      } else if (cancelaciones.some((c) => c.contratoId === contrato.id && c.estado === 'pendiente')) {
+        fallo(409, 'CONFLICT', 'Ya has pedido cancelar este contrato.');
+      } else {
+        const nueva = cancelacion(randomUUID(), contrato, 'pendiente', motivo ?? null, new Date().toISOString());
+        cancelaciones.push(nueva);
+        responder(201, { success: true, data: nueva });
+      }
     }
     return;
   }

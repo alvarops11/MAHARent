@@ -5,7 +5,7 @@ import { Component } from '@angular/core';
   selector: 'app-sin-conexion',
   template: `
     <main class="main dashboard__notice">
-      <h1 class="dashboard__title">No se ha podido abrir el panel</h1>
+      <h1 class="dashboard__title">No se ha podido abrir la página</h1>
       <p role="alert">El servidor no responde. Revisa tu conexión e inténtalo de nuevo.</p>
       <p>
         <button class="btn btn--dark" type="button" (click)="reintentar()">Reintentar</button>

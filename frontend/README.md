@@ -15,7 +15,7 @@ Frontend de renting de coches con **HTML5 semántico**, **SASS (arquitectura 7-1
 | `login.html` | Inicio de sesión con la API |
 | `contacto.html` | Formulario de contacto |
 
-El **panel de empresa** (`/panel`) está hecho con Angular en [`panel/`](../panel/README.md). Hay que compilarlo para verlo: sin `frontend/panel/`, el enlace «Empresas» y el inicio de sesión de una empresa dan un error 404.
+El **panel de empresa** (`/panel`) y la **zona del cliente** (`/mi-cuenta`) están hechos con Angular en [`panel/`](../panel/README.md). Hay que compilarlos para verlos: sin `frontend/panel/`, los enlaces «Empresas» y «Mi cuenta» y el inicio de sesión de una empresa dan un error 404.
 
 ## Estructura
 
@@ -63,7 +63,7 @@ El marketplace, la ficha, el registro, el inicio de sesión y los perfiles llama
 
 1. En una terminal, `npm run api:ejemplo`. El backend tiene que estar parado, porque usa el mismo puerto.
 2. En otra, `npm run serve`.
-3. Para ver también el panel de empresa, compilarlo antes: en `panel/`, `npm install` y `npm run build`.
+3. Para ver también el panel de empresa y la zona del cliente, compilarlos antes: en `panel/`, `npm install` y `npm run build`.
 4. Abrir `http://localhost:8000/marketplace`.
 
 Para iniciar sesión hay dos cuentas de ejemplo, una de cliente y otra de empresa; sus datos están en `scripts/api-ejemplo.mjs`.

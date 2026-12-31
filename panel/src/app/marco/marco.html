@@ -1,96 +1,58 @@
-<!-- El foco se mueve a mano: con <base href="/panel/">, un enlace a #panel podría cambiar de página. -->
-<a class="skip-link" href="#panel" (click)="contenido.focus(); $event.preventDefault()"
+<!-- El foco se mueve a mano: con <base href="/">, un enlace a #contenido cambiaría de página. -->
+<a class="skip-link" href="#contenido" (click)="contenido.focus(); $event.preventDefault()"
   >Saltar al contenido principal</a
 >
-<app-cabecera />
+<app-cabecera [esCliente]="esCliente" />
 
 <div class="main dashboard">
-  <aside class="sidebar" aria-label="Panel de empresa">
+  <aside class="sidebar" [attr.aria-label]="zona.nombre">
     <nav class="side-section" aria-labelledby="sidebar-operations">
-      <p class="side-section__title" id="sidebar-operations">Operaciones Flota</p>
+      <p class="side-section__title" id="sidebar-operations">{{ zona.tituloMenu }}</p>
       <ul class="sidebar__menu">
-        <li>
-          <a
-            class="sidebar__link"
-            routerLink="/"
-            routerLinkActive="sidebar__link--active"
-            [routerLinkActiveOptions]="{ exact: true }"
-            ariaCurrentWhenActive="page"
-          >
-            <svg class="icon icon--md" aria-hidden="true">
-              <use href="/assets/icons/sprite.svg#icon-dashboard"></use>
-            </svg>
-            Dashboard
-          </a>
-        </li>
-        <li>
-          <a
-            class="sidebar__link"
-            routerLink="/vehiculos"
-            routerLinkActive="sidebar__link--active"
-            ariaCurrentWhenActive="page"
-          >
-            <svg class="icon icon--md" aria-hidden="true">
-              <use href="/assets/icons/sprite.svg#icon-directions-car"></use>
-            </svg>
-            Mis vehículos
-          </a>
-        </li>
-        <li>
-          <a
-            class="sidebar__link"
-            routerLink="/solicitudes"
-            routerLinkActive="sidebar__link--active"
-            ariaCurrentWhenActive="page"
-          >
-            <svg class="icon icon--md" aria-hidden="true">
-              <use href="/assets/icons/sprite.svg#icon-assignment"></use>
-            </svg>
-            Solicitudes
-          </a>
-        </li>
-        <li>
-          <a
-            class="sidebar__link"
-            routerLink="/contratos"
-            routerLinkActive="sidebar__link--active"
-            ariaCurrentWhenActive="page"
-          >
-            <svg class="icon icon--md" aria-hidden="true">
-              <use href="/assets/icons/sprite.svg#icon-receipt-long"></use>
-            </svg>
-            Contratos
-          </a>
-        </li>
-        <li>
-          <a
-            class="sidebar__link"
-            routerLink="/cancelaciones"
-            routerLinkActive="sidebar__link--active"
-            ariaCurrentWhenActive="page"
-          >
-            <svg class="icon icon--md" aria-hidden="true">
-              <use href="/assets/icons/sprite.svg#icon-assignment-late"></use>
-            </svg>
-            Cancelaciones
-          </a>
-        </li>
-        <li>
-          <a class="sidebar__link" href="/perfil-empresa">
-            <svg class="icon icon--md" aria-hidden="true">
-              <use href="/assets/icons/sprite.svg#icon-manage-accounts"></use>
-            </svg>
-            Perfil de empresa
-          </a>
-        </li>
+        @for (enlace of zona.enlaces; track enlace.ruta) {
+          <li>
+            @if (enlace.fuera) {
+              <a class="sidebar__link" [href]="enlace.ruta">
+                <ng-container
+                  [ngTemplateOutlet]="interior"
+                  [ngTemplateOutletContext]="{ enlace }"
+                />
+              </a>
+            } @else {
+              <!-- exact: sin él, la primera página estaría marcada también en las demás. -->
+              <a
+                class="sidebar__link"
+                [routerLink]="enlace.ruta"
+                routerLinkActive="sidebar__link--active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                ariaCurrentWhenActive="page"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="interior"
+                  [ngTemplateOutletContext]="{ enlace }"
+                />
+              </a>
+            }
+          </li>
+        }
       </ul>
     </nav>
   </aside>
 
-  <main #contenido class="dashboard__main" id="panel" tabindex="-1">
-    <p><span class="badge badge--dark">Panel de Empresa</span></p>
+  <main #contenido class="dashboard__main" id="contenido" tabindex="-1">
+    <p>
+      <span class="badge badge--dark">{{ zona.nombre }}</span>
+    </p>
     <div>
       <router-outlet (activate)="alCambiarDePagina(contenido)" />
     </div>
   </main>
 </div>
+
+<!-- El icono y el texto de un enlace, iguales en los dos casos. -->
+<ng-template #interior let-enlace="enlace">
+  <svg class="icon icon--md" aria-hidden="true">
+    <use [attr.href]="'/assets/icons/sprite.svg#icon-' + enlace.icono"></use>
+  </svg>
+  {{ enlace.texto }}
+</ng-template>
