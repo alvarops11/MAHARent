@@ -55,14 +55,14 @@
   }
 
   &__user {
-    display: none;
+    display: none; // Se ve solo en pantallas anchas: un correo largo empujaba «Cerrar sesión» fuera
     max-width: 12rem;
     overflow: hidden;
     color: $color-on-surface;
     text-overflow: ellipsis;
     @include type('label-lg');
 
-    @include respond-to('lg') {
+    @include respond-to('xl') {
       display: block;
     }
   }
