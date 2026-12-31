@@ -55,6 +55,7 @@
     const validity = field.validity;
     if (validity.valueMissing) return field.dataset.msgRequired || 'Este campo es obligatorio.';
     if (validity.typeMismatch || validity.patternMismatch) return field.dataset.msgFormat || 'El valor no tiene el formato correcto.';
+    if (validity.rangeUnderflow && field.dataset.msgMin) return field.dataset.msgMin;
     return field.validationMessage;
   }
 
@@ -182,13 +183,6 @@
       const pressed = button.getAttribute('aria-pressed') !== 'true';
       button.setAttribute('aria-pressed', String(pressed));
       if (label) label.textContent = pressed ? 'En favoritos' : 'Añadir a favoritos';
-    });
-  });
-
-  // Solicitud de renting (demostración): <button data-request-cta data-request-message>
-  document.querySelectorAll('[data-request-cta]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      window.alert(button.dataset.requestMessage || 'Solicitud iniciada.');
     });
   });
 

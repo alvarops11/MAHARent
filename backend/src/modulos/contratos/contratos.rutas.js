@@ -31,18 +31,19 @@ export const rutasContratos = Router();
 //                                   vehiculo { marca, modelo, anio }.
 // GET  /users/me/renting-contracts  Campos de la T-11, empresa { nombreComercial },
 //                                   diasTranscurridos y fechaFinPrevista.
-// POST /renting-requests            La función está en contratos.js, pero «Solicitar renting» sigue
-//                                   siendo una demostración: falta conectarlo.
+// POST /renting-requests            { vehiculoId, fechaInicioDeseada, duracionMeses }. Responde 201.
+//   La envía «Solicitar renting», en la ficha: frontend/js/paginas/vehiculo.js. La empresa y el precio
+//   los pone la API, copiados del vehículo (T-11). Si ya no está disponible, 409.
 // GET  /renting-contracts/:id       Un contrato (cliente o empresa). Ninguna página la usa.
 //
 // YA DECIDIDO:
 // - Los nombres de los estados son los de la T-11 (#108), aunque la #126 proponga otros.
 // - El cliente puede cancelar su solicitud mientras esté pendiente; después, 409 (T-01 y T-10).
 //   Falta añadir la ruta a la T-09.
-// - En la solicitud, el cliente indica fechaInicioDeseada y duracionMeses (T-10 y T-11).
+// - En la solicitud, el cliente indica fechaInicioDeseada y duracionMeses (T-10 y T-11). El precio es
+//   el del vehículo, aunque pida otra duración.
 //
 // PENDIENTE DE DECIDIR EN GRUPO:
-// - Qué precio se aplica si pide una duración distinta de la del anuncio.
 // - Si puede repetir una solicitud pendiente del mismo vehículo. La T-12 lo impedía; la T-11 no lo dice.
 // - El nombre fechaFinPrevista, que no está en la T-11 (#131).
 //

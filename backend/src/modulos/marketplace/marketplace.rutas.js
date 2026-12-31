@@ -7,7 +7,7 @@ export const rutasMarketplace = Router();
 // La web ya llama a estas rutas desde frontend/js/api/vehiculos.js (MAN-04). Pintan la respuesta
 // marketplace.js, vehiculo.js y vehiculo-comun.js, en frontend/js/paginas/ (MAN-05, #138).
 //
-// GET /vehicles      Lista de los vehículos publicados. Filtros opcionales, que se combinan:
+// GET /vehicles      Los vehículos publicados y disponibles. Filtros opcionales, que se combinan:
 //                    precioMin, precioMax, disponibilidad y duracionRenting. Sin resultados, [].
 // GET /vehicles/:id  Un vehículo. Si no existe o no está publicado, 404.
 //
@@ -16,7 +16,7 @@ export const rutasMarketplace = Router();
 // Si llegan version, combustible, transmision, potencia, numeroPlazas o kilometraje (T-12), también
 // se enseñan; si no, la página quita su hueco.
 //
-// PENDIENTE DE DECIDIR EN GRUPO: si se envían también los vehículos ocupados. El RF-06,
-// la T-10 y la T-11 dicen que solo los disponibles; la web (MAN-05) enseña también los ocupados.
+// Los vehículos ocupados no van en la lista (RF-06, T-10 y T-11), pero su ficha sí se puede abrir: la
+// web enseña «No disponible» y no deja solicitarlos.
 //
 // La marca, el modelo y el orden los resuelve el navegador.

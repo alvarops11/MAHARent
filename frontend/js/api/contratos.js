@@ -6,6 +6,9 @@ import { api } from './cliente.js';
 
 // Solicitudes de renting.
 
+// datos: { vehiculoId, fechaInicioDeseada, duracionMeses }, con la fecha como «2027-02-01». El precio
+// no se envía: la API lo copia del vehículo (T-11), para que el cliente no pueda cambiarlo.
+// 409 si el vehículo ya no está disponible.
 export function crearSolicitud(datos) {
   return api.post('/renting-requests', datos);
 }
