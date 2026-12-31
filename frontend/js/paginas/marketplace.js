@@ -21,12 +21,12 @@ let ultimaPeticion = 0;
 
 // --- Filtros ---
 
-// Los tres filtros de la T-09. Con el precio al máximo no se envía límite.
+// Filtros de la T-09. Con el precio al máximo no se envía límite. El de disponibilidad no hace falta:
+// el catálogo solo lleva vehículos disponibles (RF-06).
 function filtrosApi() {
-  const { cuota, disponibilidad, duracion } = filtros.elements;
+  const { cuota, duracion } = filtros.elements;
   return {
     precioMax: cuota.value === cuota.max ? '' : cuota.value,
-    disponibilidad: disponibilidad.value,
     duracionRenting: duracion.value,
   };
 }

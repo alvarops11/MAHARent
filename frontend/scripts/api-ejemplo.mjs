@@ -235,7 +235,8 @@ function modificar(recurso, cambios, permitidos) {
 
 const sinPassword = ({ password, ...usuario }) => usuario;
 
-// Lo que ve cualquiera en el marketplace: solo lo publicado y sin los datos internos de la empresa.
+// Lo que ve cualquiera: solo lo publicado y sin los datos internos de la empresa. El listado, además,
+// solo lleva los disponibles (RF-06); la ficha de uno ocupado se puede abrir con su dirección.
 const catalogo = () =>
   vehiculos
     .filter((v) => v.estadoPublicacion === 'publicado')
@@ -244,14 +245,13 @@ const catalogo = () =>
 function filtrar(consulta) {
   const min = Number(consulta.get('precioMin') ?? 0);
   const max = Number(consulta.get('precioMax') ?? Infinity);
-  const disponibilidad = consulta.get('disponibilidad');
   const duracion = consulta.get('duracionRenting');
 
   return catalogo().filter(
     (v) =>
+      v.disponibilidad === 'disponible' &&
       v.precioMensual >= min &&
       v.precioMensual <= max &&
-      (!disponibilidad || v.disponibilidad === disponibilidad) &&
       (!duracion || v.duracionRenting === Number(duracion)),
   );
 }
