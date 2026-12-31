@@ -374,7 +374,7 @@ b {
   letter-spacing: 0.01em;
   font-weight: 600;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .header__user {
     display: block;
   }
