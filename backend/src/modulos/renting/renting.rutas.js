@@ -11,8 +11,8 @@ export const rutasRenting = Router();
 // PATCH /companies/me/cancellation-requests/:id/status  { estado: 'aceptada' | 'rechazada' }
 //
 // POST  /renting-contracts/:id/cancellation-requests    { motivo }, que puede ser null.
-//   La pide el cliente desde «Mi cuenta», que está en desarrollo (MAN-07, #140). Si el contrato no
-//   está activo o ya tiene una cancelación pendiente, 409.
+//   La pide el cliente desde «Mis rentings»: panel/src/app/cuenta/ (MAN-07, #140). Si el contrato
+//   no está activo o ya tiene una cancelación pendiente, 409.
 //
 // Se envía: id, contratoId, estado, motivo, creadoEn y fechaResolucion. motivo y fechaResolucion
 // pueden ser null. No hace falta repetir el cliente ni el vehículo: el panel los saca del contrato.
@@ -22,5 +22,6 @@ export const rutasRenting = Router();
 // con fechaCierre igual a fechaResolucion) y el vehículo ('disponible').
 // Si ya no está pendiente, 409: el panel lo explica y vuelve a pedir la lista.
 //
-// PENDIENTE DE DECIDIR EN GRUPO: los nombres de los estados (la #126 propone 'aprobada') y cómo ve el
-// cliente la respuesta a su cancelación (RF-20), porque la T-09 no tiene ruta para ello.
+// Los estados son los de la T-11 (#108), aunque la #126 proponga otros.
+// PENDIENTE DE DECIDIR EN GRUPO: cómo ve el cliente la respuesta a su cancelación. El RF-20 pide que
+// pueda consultarla, pero la T-09 no tiene ruta para ello.

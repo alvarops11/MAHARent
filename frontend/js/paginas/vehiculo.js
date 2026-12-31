@@ -66,8 +66,8 @@ function pintarFicha(vehiculo) {
 
   // Un vehículo ocupado se puede consultar, pero no solicitar.
   // PENDIENTE DE DECIDIR EN GRUPO: el botón es de demostración. Para enviar la solicitud ya existe
-  // crearSolicitud() (js/api/contratos.js, HU-14 y ALV-04, #131), pero falta acordar si el cliente
-  // elige solo la fecha de inicio o también la duración (T-11: fechaInicioDeseada y duracionMeses).
+  // crearSolicitud() (js/api/contratos.js, HU-14 y ALV-04, #131), con fechaInicioDeseada y
+  // duracionMeses (T-10 y T-11). Falta acordar el precio si la duración no es la del anuncio.
   ficha.querySelectorAll('[data-request-cta]').forEach((boton) => {
     boton.disabled = vehiculo.disponibilidad !== 'disponible';
     boton.dataset.requestMessage = `Solicitud de demostración para el ${textos.nombre}. Todavía no se envía.`;
