@@ -194,8 +194,9 @@
             </ul>
           </section>
 
-          <form class="booking__form" action="#" method="post" data-demo-form>
-            <button class="btn btn--cta btn--lg booking__submit" type="submit" aria-describedby="vehicle-title vehicle-price" data-request-cta>
+          <div class="booking__form">
+            <!-- js/paginas/vehiculo.js abre la ventana #request-dialog. -->
+            <button class="btn btn--cta btn--lg booking__submit" type="button" aria-describedby="vehicle-title vehicle-price" data-request-cta>
               Solicitar renting
               <svg class="icon icon--md" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-arrow-forward"></use></svg>
             </button>
@@ -203,7 +204,7 @@
               <svg class="icon icon--md booking__favorite-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-favorite"></use></svg>
               <span data-fav-label>Añadir a favoritos</span>
             </button>
-          </form>
+          </div>
 
           <ul class="booking__perks">
             <li class="booking__perk">
@@ -391,6 +392,55 @@
       </div>
     </section>
     </div>
+
+    <!-- Solicitar renting (HU-14). js/paginas/vehiculo.js la abre si ha entrado un cliente; si no, lleva
+         al login. El cliente elige la fecha y la duración (T-10); el precio lo pone la API. -->
+    <dialog class="modal" id="request-dialog" aria-labelledby="request-dialog-title">
+      <form id="request-form" method="post" data-api-form novalidate>
+        <header class="modal__header">
+          <h2 class="modal__title" id="request-dialog-title">Solicitar renting</h2>
+        </header>
+        <div class="modal__body form">
+          <p id="request-summary"></p>
+          <div class="field">
+            <label class="field__label" for="request-start">¿Cuándo quieres empezar?</label>
+            <input class="field__control" id="request-start" name="fechaInicioDeseada" type="date" required
+              aria-describedby="request-start-error"
+              data-msg-required="Elige la fecha en la que quieres empezar."
+              data-msg-min="La fecha no puede ser anterior a hoy.">
+            <p class="field__error" id="request-start-error" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="request-duration">¿Durante cuánto tiempo?</label>
+            <span class="field__wrapper">
+              <select class="field__control field__control--select" id="request-duration" name="duracionMeses" required
+                aria-describedby="request-duration-error"></select>
+              <svg class="icon icon--md field__icon field__icon--end" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-expand-more"></use></svg>
+            </span>
+            <p class="field__error" id="request-duration-error" hidden></p>
+          </div>
+          <p class="form__status" role="alert" data-form-status hidden></p>
+        </div>
+        <footer class="modal__footer">
+          <button class="btn btn--ghost" type="button" data-request-close>Volver</button>
+          <button class="btn btn--dark" type="submit">Enviar solicitud</button>
+        </footer>
+      </form>
+
+      <!-- Sustituye al formulario cuando ya se ha enviado o si no se puede pedir. -->
+      <section id="request-result" hidden>
+        <header class="modal__header">
+          <h2 class="modal__title" id="request-result-title" tabindex="-1"></h2>
+        </header>
+        <div class="modal__body">
+          <p id="request-result-text"></p>
+        </div>
+        <footer class="modal__footer">
+          <button class="btn btn--ghost" type="button" data-request-close>Cerrar</button>
+          <a class="btn btn--dark" id="request-result-link" href="mi-cuenta/solicitudes">Ver mis solicitudes</a>
+        </footer>
+      </section>
+    </dialog>
   </main>
 
   <footer class="footer">

@@ -515,6 +515,42 @@ createServer(async (peticion, respuesta) => {
     return;
   }
 
+  // Solicitar un renting desde la ficha del vehículo (HU-14).
+  if (peticion.method === 'POST' && pathname === '/api/v1/renting-requests') {
+    const { vehiculoId, fechaInicioDeseada, duracionMeses } = await leerJson(peticion);
+    const pedido = vehiculos.find((v) => v.id === vehiculoId && v.estadoPublicacion === 'publicado');
+    const hoy = new Date().toISOString().slice(0, 10);
+
+    if (!usuario) {
+      fallo(401, 'UNAUTHENTICATED', 'Inicia sesión para continuar.');
+    } else if (usuario.rol !== 'cliente') {
+      fallo(403, 'FORBIDDEN', 'No tienes permiso para realizar esta acción.');
+    } else if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaInicioDeseada ?? '')) {
+      const campo = { field: 'fechaInicioDeseada', message: 'La fecha no es válida.' };
+      fallo(400, 'INVALID_BODY', 'Revisa los campos marcados.', [campo]);
+    } else if (fechaInicioDeseada < hoy) {
+      const campo = { field: 'fechaInicioDeseada', message: 'La fecha no puede ser anterior a hoy.' };
+      fallo(422, 'UNPROCESSABLE_CONTENT', 'Revisa los campos marcados.', [campo]);
+    } else if (!Number.isInteger(duracionMeses) || duracionMeses < 1) {
+      const campo = { field: 'duracionMeses', message: 'La duración no es válida.' };
+      fallo(400, 'INVALID_BODY', 'Revisa los campos marcados.', [campo]);
+    } else if (!pedido) {
+      fallo(404, 'NOT_FOUND', 'Este vehículo no existe o ya no está publicado.');
+    } else if (pedido.disponibilidad !== 'disponible') {
+      fallo(409, 'CONFLICT', 'Este vehículo ya no está disponible.');
+    } else {
+      // La empresa y el precio salen del vehículo, no de lo que envía el navegador (T-11).
+      const nueva = {
+        id: randomUUID(), empresaId: pedido.empresaId, cliente: usuario, vehiculoId, estado: 'pendiente',
+        creadoEn: new Date().toISOString(), fechaInicioDeseada: `${fechaInicioDeseada}T00:00:00.000Z`,
+        duracionMeses, precioMensual: pedido.precioMensual,
+      };
+      solicitudes.push(nueva);
+      responder(201, { success: true, data: solicitudParaCliente(nueva) });
+    }
+    return;
+  }
+
   // Zona del cliente: solo ve y cambia lo suyo. La API real responde 403 si es de otro (T-16); aquí, 404.
   const verMisSolicitudes = peticion.method === 'GET' && pathname === '/api/v1/users/me/renting-requests';
   const verMisContratos = peticion.method === 'GET' && pathname === '/api/v1/users/me/renting-contracts';

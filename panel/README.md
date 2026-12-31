@@ -10,7 +10,6 @@ Panel de empresa (`/panel`) y zona del cliente (`/mi-cuenta`), hechos con **Angu
 - **Publicarlo en Vercel:** el panel compilado no va en Git, así que Vercel tiene que compilar esta carpeta y redirigir `/panel` y `/mi-cuenta`. Hasta entonces, no llevarlo a `main`.
 
 **Pendiente de decidir en grupo:**
-- **Solicitar un renting:** el botón de la ficha del vehículo es de demostración. El cliente indica la fecha y la duración (T-10). Falta acordar el precio si la duración no es la del anuncio.
 - **Ver si la empresa ha aceptado una cancelación** (RF-20): la T-09 no tiene ruta. Al recargar «Mis rentings», no se sabe si ya se ha pedido.
 
 **Probado solo con la API de ejemplo.** Falta la API real.
