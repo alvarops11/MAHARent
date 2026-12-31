@@ -5,11 +5,13 @@ Panel de empresa (`/panel`) y zona del cliente (`/mi-cuenta`), hechos con **Angu
 **Estado:** están el control de acceso, la página inicial, «Mis vehículos» (con sus filtros, el formulario para crear y editar y el botón para publicar o retirar), «Solicitudes», «Contratos» y «Cancelaciones». Sustituye a `frontend/dashboard.html`, que se ha quitado.
  En la zona del cliente están el resumen, «Mis solicitudes» y «Mis rentings», donde se pide la cancelación anticipada.
 
+**Decidido, sin hacer:**
+- **Cancelar una solicitud pendiente:** el cliente puede (T-01 y T-10). Falta la ruta en la T-09.
+- **Publicarlo en Vercel:** el panel compilado no va en Git, así que Vercel tiene que compilar esta carpeta y redirigir `/panel` y `/mi-cuenta`. Hasta entonces, no llevarlo a `main`.
+
 **Pendiente de decidir en grupo:**
-- **Solicitar un renting:** el botón de la ficha del vehículo es de demostración. Falta acordar si el cliente elige solo la fecha o también la duración.
-- **Cancelar una solicitud pendiente** (T-01): la T-09 no tiene ruta para el cliente.
-- **Ver si la empresa ha aceptado una cancelación** (RF-20): tampoco tiene ruta. Al recargar «Mis rentings», no se sabe si ya se ha pedido.
-- **Publicarlo en Vercel:** hay que compilar esta carpeta y redirigir `/panel` y `/mi-cuenta`. Hasta entonces, no llevarlo a `main`.
+- **Solicitar un renting:** el botón de la ficha del vehículo es de demostración. El cliente indica la fecha y la duración (T-10). Falta acordar el precio si la duración no es la del anuncio.
+- **Ver si la empresa ha aceptado una cancelación** (RF-20): la T-09 no tiene ruta. Al recargar «Mis rentings», no se sabe si ya se ha pedido.
 
 **Probado solo con la API de ejemplo.** Falta la API real.
 

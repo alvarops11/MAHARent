@@ -13,7 +13,7 @@ mongoose.set('sanitizeFilter', true);
 //   empresas, vehiculos, solicitudesRenting, contratosRenting y solicitudesCancelacion.
 // - Usa timestamps: { createdAt: 'creadoEn', updatedAt: 'actualizadoEn' }, que son obligatorios.
 // - Pon los valores de cada estado con enum, según la T-11: MongoDB solo comprueba que sea un texto.
-//   PENDIENTE DE DECIDIR EN GRUPO: la #126 propone otros nombres. La web usa los de la T-11.
+//   La #126 propone otros nombres, pero los decididos son los de la T-11, que usa la web.
 // - La web espera id, no _id.
 // Las transacciones de contratos y cancelaciones necesitan un MongoDB con replica set.
 export async function conectarBaseDatos() {

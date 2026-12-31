@@ -26,19 +26,24 @@ export const rutasContratos = Router();
 //   'ocupado' en la misma transacción. Si la solicitud no está aceptada, ya tiene contrato o el
 //   vehículo está ocupado, 409.
 //
-// CLIENTE (T-09). Las dos listas son para «Mi cuenta», que está en desarrollo (MAN-07, #140):
+// CLIENTE (T-09). Las dos listas son para «Mi cuenta»: panel/src/app/cuenta/ (MAN-07, #140):
 // GET  /users/me/renting-requests   Campos de la T-11, empresa { nombreComercial } y
 //                                   vehiculo { marca, modelo, anio }.
 // GET  /users/me/renting-contracts  Campos de la T-11, empresa { nombreComercial },
 //                                   diasTranscurridos y fechaFinPrevista.
 // POST /renting-requests            La función está en contratos.js, pero «Solicitar renting» sigue
-//                                   siendo una demostración hasta que el equipo decida qué se envía.
+//                                   siendo una demostración: falta conectarlo.
 // GET  /renting-contracts/:id       Un contrato (cliente o empresa). Ninguna página la usa.
 //
+// YA DECIDIDO:
+// - Los nombres de los estados son los de la T-11 (#108), aunque la #126 proponga otros.
+// - El cliente puede cancelar su solicitud mientras esté pendiente; después, 409 (T-01 y T-10).
+//   Falta añadir la ruta a la T-09.
+// - En la solicitud, el cliente indica fechaInicioDeseada y duracionMeses (T-10 y T-11).
+//
 // PENDIENTE DE DECIDIR EN GRUPO:
-// - Los nombres de los estados: la #126 propone otros, como 'aprobada'.
-// - Qué rellena el cliente en la solicitud y si puede repetirla para el mismo vehículo.
-// - La ruta para que cancele una solicitud pendiente: la T-11 tiene el estado, la T-09 no la ruta.
+// - Qué precio se aplica si pide una duración distinta de la del anuncio.
+// - Si puede repetir una solicitud pendiente del mismo vehículo. La T-12 lo impedía; la T-11 no lo dice.
 // - El nombre fechaFinPrevista, que no está en la T-11 (#131).
 //
 // El correo del cliente solo se envía si hace falta: solicitud pendiente, o aceptada y sin contrato,

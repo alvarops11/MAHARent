@@ -19,7 +19,7 @@ export const rutasVehiculos = Router();
 //
 // Valores que entiende el panel (T-11): disponibilidad 'disponible' u 'ocupado'; estadoPublicacion
 // 'borrador', 'publicado', 'retirado' o 'archivado'. Con otro valor, la página falla.
-// PENDIENTE DE DECIDIR EN GRUPO: la #126 propone otros nombres, como 'alquilado' o 'pausado'.
+// No se usan los de la #126, como 'alquilado' o 'pausado': los decididos son los de la T-11.
 // Si la matrícula ya existe, 409. Si un campo no es válido, new DatosNoValidos([{ field, message }]):
 // el formulario enseña cada mensaje debajo de su campo.
 //

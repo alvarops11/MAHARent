@@ -19,5 +19,6 @@ export const rutasAutenticacion = Router();
 //   cliente.js la llama sola cuando otra ruta responde 401. Cambia las dos cookies o responde 401.
 //
 // Ya hechos en comun/ (MAN-02, #135): limitarLogin, solo para el login, y validar.
-// PENDIENTE DE DECIDIR EN GRUPO: dónde se guarda el token de renovación. La T-14 pide guardar su
-// hash en la base de datos, y ni la T-11 ni la ADR-01 (#125) tienen un campo para él.
+// La T-14 decide que se guarda el hash del token de renovación en la base de datos.
+// PENDIENTE DE DECIDIR EN GRUPO: en qué campo. Ni la T-11 ni la ADR-01 (#125) tienen uno para él.
+// Los usuarios suspendidos quedan fuera del MVP (T-10, #106): usuarios no tiene ese estado.

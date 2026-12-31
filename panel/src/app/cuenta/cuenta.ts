@@ -8,9 +8,10 @@ import { Solicitud } from '../solicitudes/solicitudes';
 // zona del cliente. Los campos son los de la T-11 (#108), con los datos de la empresa y del vehículo
 // en lugar de sus identificadores. frontend/scripts/api-ejemplo.mjs ya responde así.
 //
-// PENDIENTE DE DECIDIR EN GRUPO, porque la T-09 no tiene ruta para ninguna de las dos cosas:
-// - cómo cancela el cliente una solicitud pendiente (T-01);
-// - cómo consulta si la empresa ha aceptado o rechazado su cancelación (RF-20).
+// La T-09 no tiene ruta para dos cosas:
+// - Cancelar una solicitud pendiente. Está decidido que el cliente puede (T-01 y T-10): falta la ruta.
+// - Consultar si la empresa ha aceptado o rechazado su cancelación (RF-20). PENDIENTE DE DECIDIR EN
+//   GRUPO: cómo se le enseña.
 
 interface Empresa {
   nombreComercial: string;

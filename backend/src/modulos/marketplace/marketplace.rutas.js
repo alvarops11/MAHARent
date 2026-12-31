@@ -16,7 +16,7 @@ export const rutasMarketplace = Router();
 // Si llegan version, combustible, transmision, potencia, numeroPlazas o kilometraje (T-12), también
 // se enseñan; si no, la página quita su hueco.
 //
-// PENDIENTE DE DECIDIR EN GRUPO: si se envían también los vehículos ocupados. La T-09 habla de
-// publicados y disponibles; la web enseña los ocupados como «No disponible» y tiene un filtro.
+// PENDIENTE DE DECIDIR EN GRUPO: si se envían también los vehículos ocupados. El RF-06,
+// la T-10 y la T-11 dicen que solo los disponibles; la web (MAN-05) enseña también los ocupados.
 //
 // La marca, el modelo y el orden los resuelve el navegador.
